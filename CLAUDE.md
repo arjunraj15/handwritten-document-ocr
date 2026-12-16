@@ -15,7 +15,7 @@ Not a git repository. The `poc2_*.svg` files in the root are mockups, not code.
 Docker Compose runs four services: `db` (PostgreSQL 16), `backend` (FastAPI), `worker` (PaddleOCR consumer, same image as backend), `frontend` (React + Vite dev server). Copy `.env.example` to `.env` first (optional; defaults work for dev).
 
 ```bash
-docker compose up --build                      # everything; UI :5173, API :8000 (/docs), Postgres 127.0.0.1:5432
+docker compose up --build                      # everything; UI :5173, API :8000 (/docs), Postgres 127.0.0.1:5440
 docker compose run --rm backend pytest         # backend tests (in-container; uses SQLite, no Postgres/Paddle models needed)
 docker compose run --rm backend pytest tests/test_ocr.py::test_two_writers_separated   # single test
 docker compose exec backend alembic revision --autogenerate -m "msg"                   # new migration
@@ -38,3 +38,12 @@ The backend container runs `alembic upgrade head` before starting uvicorn. `./ba
 Frontend (`frontend/src`): Redux Toolkit slice `store/documentsSlice.ts` (async thunks), axios instance in `api/client.ts` with request interceptor (X-Request-ID, bearer token from localStorage) and response interceptor (normalises errors into `ApiError`, 401 handler injected from the store to avoid a circular import). Vite proxies `/api` to `VITE_PROXY_TARGET`. Backend has no auth yet.
 
 Settings live in `backend/app/core/config.py` (env-driven, pydantic-settings); the compose `x-backend-env` block is where env vars are passed to backend and worker.
+
+## Gotchas learned from running it
+
+- Paddle 3.x CPU inference crashes with oneDNN on (`ConvertPirAttribute2RuntimeAttribute not support`); `OCR_ENABLE_MKLDNN` defaults to false. Don't flip it without testing.
+- The `paddle_models` volume must be app-owned (Dockerfile creates `/home/app/.paddlex` after the pip layer so the volume inherits ownership); otherwise the worker dies with PermissionError.
+- Host ports: DB publishes on `DB_PORT` (default 5440) and API on `BACKEND_PORT` (default 8000). On this dev machine other projects hold 5432/5433/8000, so a git-ignored `.env` sets `BACKEND_PORT=8010`.
+- CPU speed is slow with the server models (about 16 s for 8 lines, about 106 s for a 65-line page on 16 cores). Use the mobile PP-OCRv5 models (`OCR_DET_MODEL`/`OCR_REC_MODEL`) or a GPU for throughput.
+- Writer clustering over-splits printed documents (it found 2 "writers" on a typed PO); it is meant for pages that really contain several hands.
+

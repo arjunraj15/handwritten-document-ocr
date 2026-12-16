@@ -19,6 +19,10 @@ WORKDIR /srv
 COPY requirements.txt requirements-dev.txt ./
 RUN pip install -r requirements.txt -r requirements-dev.txt
 
+# Model cache dir must exist and be app-owned so the named volume inherits that ownership.
+# (Placed after pip install on purpose: keeps the large dependency layer cached.)
+RUN mkdir -p /home/app/.paddlex && chown -R app:app /home/app
+
 COPY --chown=app:app . .
 
 USER app

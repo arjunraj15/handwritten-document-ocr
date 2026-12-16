@@ -1,8 +1,9 @@
 from functools import lru_cache
 from pathlib import Path
+from typing import Annotated
 
 from pydantic import Field, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -11,7 +12,8 @@ class Settings(BaseSettings):
     env: str = "development"
     log_level: str = "INFO"
     database_url: str = "postgresql+psycopg://poc:poc_dev_password@db:5432/poc"
-    cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
+    # NoDecode: accept a plain comma-separated env string; the validator below splits it.
+    cors_origins: Annotated[list[str], NoDecode] = Field(default_factory=lambda: ["http://localhost:5173"])
 
     # Uploads
     upload_dir: Path = Path("/data/uploads")
@@ -20,6 +22,8 @@ class Settings(BaseSettings):
 
     # OCR
     ocr_device: str = "cpu"
+    ocr_enable_mkldnn: bool = False  # oneDNN currently crashes Paddle 3.x CPU inference
+    ocr_cpu_threads: int = 8
     ocr_det_model: str = "PP-OCRv5_server_det"
     ocr_rec_model: str = "PP-OCRv5_server_rec"
     # Handwriting is irregular: lower box threshold + larger unclip keeps loose strokes together.

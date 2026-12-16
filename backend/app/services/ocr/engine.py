@@ -50,6 +50,9 @@ class PaddleEngine:
             use_doc_unwarping=False,
             use_textline_orientation=True,  # fixes upside-down / vertical lines
             device=s.ocr_device,
+            # oneDNN on Paddle 3.x CPU raises "ConvertPirAttribute2RuntimeAttribute not support"
+            enable_mkldnn=s.ocr_enable_mkldnn,
+            cpu_threads=s.ocr_cpu_threads,
         )
 
     def warmup(self) -> None:
