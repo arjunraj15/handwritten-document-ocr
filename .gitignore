@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+node_modules/
+dist/
+*.egg-info/
+AI_Enablement_POC.docx
+.~*
+Dataset/

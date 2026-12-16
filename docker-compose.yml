@@ -1,0 +1,90 @@
+name: poc
+
+x-backend-env: &backend-env
+  ENV: ${ENV:-development}
+  DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-poc}:${POSTGRES_PASSWORD:-poc_dev_password}@db:5432/${POSTGRES_DB:-poc}
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+  UPLOAD_DIR: /data/uploads
+  OCR_DEVICE: ${OCR_DEVICE:-cpu}
+  OCR_MIN_CONFIDENCE: ${OCR_MIN_CONFIDENCE:-0.80}
+  OCR_MAX_WRITERS: ${OCR_MAX_WRITERS:-6}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-poc}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-poc_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-poc}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000
+             --proxy-headers --forwarded-allow-ips='*'"
+    environment: *backend-env
+    volumes:
+      - uploads:/data/uploads
+      - ./backend/app:/srv/app # live reload source in dev; remove for prod
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health').status == 200 else 1)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # OCR worker: same image, loads PaddleOCR, consumes pending documents from Postgres.
+  worker:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    command: python -m app.worker
+    environment: *backend-env
+    volumes:
+      - uploads:/data/uploads
+      - paddle_models:/home/app/.paddlex
+      - ./backend/app:/srv/app
+    depends_on:
+      db:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      target: dev
+    restart: unless-stopped
+    environment:
+      VITE_PROXY_TARGET: http://backend:8000
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  uploads:
+  paddle_models:
+  frontend_node_modules:

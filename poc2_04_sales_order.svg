@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" font-family="Arial, Helvetica, sans-serif">
+  <title>POC 2 page 4: Draft sales order</title>
+  <desc>Draft sales order built from approved PO lines, with held lines, an approval checklist, and export actions. No write-back to FileMaker.</desc>
+  <rect width="1200" height="780" fill="#F4F6F9"/>
+
+  <rect width="1200" height="56" fill="#14213D"/>
+  <rect x="24" y="14" width="28" height="28" rx="6" fill="#4C8DF6"/>
+  <text x="38" y="34" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">PO</text>
+  <text x="64" y="34" font-size="17" font-weight="700" fill="#fff">PO to sales order matching</text>
+  <g font-size="13" fill="#B8C4DB"><text x="330" y="34">Dashboard</text><text x="416" y="34">Intake</text><text x="482" y="34">Review</text><text x="552" y="34" font-weight="700" fill="#fff">Sales orders</text><text x="656" y="34">Audit &amp; metrics</text></g>
+  <rect x="552" y="50" width="76" height="3" fill="#4C8DF6"/>
+  <rect x="780" y="16" width="140" height="24" rx="12" fill="#243456"/>
+  <text x="850" y="32" font-size="12" fill="#DCE4F5" text-anchor="middle">Read-only mode</text>
+  <circle cx="1030" cy="28" r="14" fill="#4C8DF6"/>
+  <text x="1030" y="33" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">AR</text>
+  <text x="1054" y="33" font-size="13" fill="#DCE4F5">Reviewer</text>
+
+  <text x="24" y="90" font-size="20" font-weight="700" fill="#1B2433">Draft sales order SO-DRAFT-0915</text>
+  <rect x="368" y="73" width="62" height="22" rx="11" fill="#EEF2F8"/><text x="399" y="88" font-size="11" font-weight="700" fill="#4A566B" text-anchor="middle">DRAFT</text>
+  <text x="24" y="110" font-size="13" fill="#6B7585">From PO 77-0915 and quote Q-20418  |  Priority customer A</text>
+
+  <rect x="24" y="128" width="860" height="500" rx="10" fill="#fff" stroke="#DDE2EA"/>
+  <rect x="40" y="144" width="828" height="30" rx="4" fill="#EEF2F8"/>
+  <g font-size="12" font-weight="700" fill="#4A566B">
+    <text x="52" y="164">Line</text><text x="92" y="164">Part number</text><text x="206" y="164">Description</text>
+    <text x="520" y="164" text-anchor="end">Qty</text><text x="610" y="164" text-anchor="end">Unit price</text><text x="704" y="164" text-anchor="end">Amount</text>
+    <text x="722" y="164">Decision</text>
+  </g>
+  <g font-size="13" fill="#1B2433">
+    <text x="52" y="204">1</text><text x="92" y="204">BRK-2207-A</text><text x="206" y="204">Seat rail bracket</text><text x="520" y="204" text-anchor="end">40</text><text x="610" y="204" text-anchor="end">38.50</text><text x="704" y="204" text-anchor="end">1,540.00</text>
+    <rect x="722" y="188" width="140" height="24" rx="12" fill="#E3F4EA"/><text x="792" y="205" font-size="12" font-weight="700" fill="#1D7A4D" text-anchor="middle">Approved</text>
+    <line x1="40" y1="222" x2="868" y2="222" stroke="#EDF0F5"/>
+
+    <text x="52" y="252">2</text><text x="92" y="252">BRK-2210-B</text><text x="206" y="252">Seat rail bracket B</text><text x="520" y="252" text-anchor="end">24</text><text x="610" y="252" text-anchor="end">52.00</text><text x="704" y="252" text-anchor="end">1,248.00</text>
+    <rect x="722" y="236" width="140" height="24" rx="12" fill="#E3F4EA"/><text x="792" y="253" font-size="12" font-weight="700" fill="#1D7A4D" text-anchor="middle">Approved</text>
+    <line x1="40" y1="270" x2="868" y2="270" stroke="#EDF0F5"/>
+
+    <rect x="40" y="274" width="828" height="44" fill="#FFFBF0"/>
+    <text x="52" y="300">3</text><text x="92" y="300">FSN-0831</text><text x="206" y="300">Fastener kit</text><text x="520" y="300" text-anchor="end" fill="#8A93A3">100 / 120</text><text x="610" y="300" text-anchor="end" fill="#8A93A3">6.25</text><text x="704" y="300" text-anchor="end" fill="#8A93A3">pending</text>
+    <rect x="722" y="284" width="140" height="24" rx="12" fill="#FFF1CC"/><text x="792" y="301" font-size="12" font-weight="700" fill="#9A6700" text-anchor="middle">Held: qty changed</text>
+    <line x1="40" y1="318" x2="868" y2="318" stroke="#EDF0F5"/>
+
+    <text x="52" y="348">4</text><text x="92" y="348">PNL-5502</text><text x="206" y="348">Side panel (2 x 20, split)</text><text x="520" y="348" text-anchor="end">40</text><text x="610" y="348" text-anchor="end">71.25</text><text x="704" y="348" text-anchor="end">2,850.00</text>
+    <rect x="722" y="332" width="140" height="24" rx="12" fill="#E3F4EA"/><text x="792" y="349" font-size="12" font-weight="700" fill="#1D7A4D" text-anchor="middle">Approved</text>
+    <line x1="40" y1="366" x2="868" y2="366" stroke="#EDF0F5"/>
+
+    <rect x="40" y="370" width="828" height="44" fill="#FFF6F5"/>
+    <text x="52" y="396">5</text><text x="92" y="396">HNG-1190</text><text x="206" y="396">Hinge assembly</text><text x="520" y="396" text-anchor="end" fill="#8A93A3">12</text><text x="610" y="396" text-anchor="end" fill="#8A93A3">none</text><text x="704" y="396" text-anchor="end" fill="#8A93A3">pending</text>
+    <rect x="722" y="380" width="140" height="24" rx="12" fill="#FDE7E5"/><text x="792" y="397" font-size="12" font-weight="700" fill="#B42318" text-anchor="middle">Held: not on quote</text>
+    <line x1="40" y1="414" x2="868" y2="414" stroke="#EDF0F5"/>
+
+    <rect x="40" y="418" width="828" height="44" fill="#FFFBF0"/>
+    <text x="52" y="444">6</text><text x="92" y="444">CLP-3340</text><text x="206" y="444">Cable clamp</text><text x="520" y="444" text-anchor="end" fill="#8A93A3">8</text><text x="610" y="444" text-anchor="end" fill="#8A93A3">14.80</text><text x="704" y="444" text-anchor="end" fill="#8A93A3">pending</text>
+    <rect x="722" y="428" width="140" height="24" rx="12" fill="#FFF1CC"/><text x="792" y="445" font-size="12" font-weight="700" fill="#9A6700" text-anchor="middle">Held: low confidence</text>
+  </g>
+
+  <line x1="440" y1="486" x2="868" y2="486" stroke="#C5CCD8"/>
+  <g font-size="13" fill="#1B2433">
+    <text x="520" y="512" text-anchor="end" fill="#6B7585">Approved lines subtotal</text><text x="704" y="512" text-anchor="end" font-weight="700">5,638.00</text>
+    <text x="520" y="538" text-anchor="end" fill="#6B7585">Held lines (3), not included</text><text x="704" y="538" text-anchor="end" fill="#8A93A3">excluded</text>
+  </g>
+  <text x="52" y="596" font-size="12" fill="#6B7585">Prices come from the quote in FileMaker. The sample figures here are placeholders for the design.</text>
+
+  <rect x="24" y="644" width="860" height="100" rx="10" fill="#fff" stroke="#DDE2EA"/>
+  <text x="44" y="672" font-size="14" font-weight="700" fill="#1B2433">Traceability</text>
+  <text x="44" y="696" font-size="12" fill="#6B7585">Source: PO_77-0915.pdf, 2 pages, detected in Inbox / Purchase orders on 11 Apr 2026, 10:33</text>
+  <text x="44" y="716" font-size="12" fill="#6B7585">Each line keeps its page reference, extraction confidence and review decision.</text>
+  <text x="852" y="716" font-size="12" font-weight="700" fill="#1F5FBF" text-anchor="end">View audit log</text>
+
+  <rect x="904" y="128" width="272" height="212" rx="10" fill="#fff" stroke="#DDE2EA"/>
+  <text x="920" y="156" font-size="14" font-weight="700" fill="#1B2433">Approval checklist</text>
+  <g font-size="12" fill="#1B2433">
+    <circle cx="930" cy="184" r="9" fill="#E3F4EA"/><path d="M925 184 l4 4 l7 -8" stroke="#1D7A4D" stroke-width="2" fill="none"/>
+    <text x="950" y="188">Named reviewer: A. Raj</text>
+    <circle cx="930" cy="220" r="9" fill="#E3F4EA"/><path d="M925 220 l4 4 l7 -8" stroke="#1D7A4D" stroke-width="2" fill="none"/>
+    <text x="950" y="224">Every value linked to its source</text>
+    <circle cx="930" cy="256" r="9" fill="#FFF1CC"/><rect x="925" y="255" width="10" height="2.5" fill="#9A6700"/>
+    <text x="950" y="260">3 lines still held for review</text>
+    <circle cx="930" cy="292" r="9" fill="#E3F4EA"/><path d="M925 292 l4 4 l7 -8" stroke="#1D7A4D" stroke-width="2" fill="none"/>
+    <text x="950" y="296">Read-only: nothing written to FileMaker</text>
+  </g>
+  <text x="920" y="324" font-size="11" fill="#6B7585">Write-back arrives in Phase 2 after acceptance.</text>
+
+  <rect x="904" y="356" width="272" height="168" rx="10" fill="#fff" stroke="#DDE2EA"/>
+  <text x="920" y="384" font-size="14" font-weight="700" fill="#1B2433">Actions</text>
+  <rect x="920" y="398" width="240" height="34" rx="6" fill="#1F5FBF"/>
+  <text x="1040" y="420" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Approve matched lines</text>
+  <rect x="920" y="440" width="240" height="34" rx="6" fill="#fff" stroke="#9FB2D3"/>
+  <text x="1040" y="462" font-size="13" font-weight="700" fill="#1F5FBF" text-anchor="middle">Export draft (CSV or PDF)</text>
+  <rect x="920" y="482" width="240" height="30" rx="6" fill="#fff"/>
+  <text x="1040" y="502" font-size="13" font-weight="700" fill="#4A566B" text-anchor="middle">Back to review</text>
+
+  <rect x="904" y="540" width="272" height="204" rx="10" fill="#fff" stroke="#DDE2EA"/>
+  <text x="920" y="568" font-size="14" font-weight="700" fill="#1B2433">Held lines</text>
+  <g font-size="12" fill="#1B2433">
+    <text x="920" y="598" font-weight="700">3  FSN-0831</text><text x="920" y="614" fill="#6B7585">PO 100, quote 120</text><text x="1160" y="606" text-anchor="end" font-weight="700" fill="#1F5FBF">Resolve</text>
+    <line x1="920" y1="626" x2="1160" y2="626" stroke="#EDF0F5"/>
+    <text x="920" y="652" font-weight="700">5  HNG-1190</text><text x="920" y="668" fill="#6B7585">Not on the quote</text><text x="1160" y="660" text-anchor="end" font-weight="700" fill="#1F5FBF">Resolve</text>
+    <line x1="920" y1="680" x2="1160" y2="680" stroke="#EDF0F5"/>
+    <text x="920" y="706" font-weight="700">6  CLP-3340</text><text x="920" y="722" fill="#6B7585">Handwriting confidence 62%</text><text x="1160" y="714" text-anchor="end" font-weight="700" fill="#1F5FBF">Resolve</text>
+  </g>
+</svg>
