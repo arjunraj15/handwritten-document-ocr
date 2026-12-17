@@ -1,20 +1,61 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { api } from "../api/client";
 import type { DocumentDetail, DocumentSummary } from "../api/types";
 
-const WRITER_COLORS = ["#2563eb", "#dc2626", "#16a34a", "#d97706", "#9333ea", "#0891b2"];
-const color = (writer: number | null) => (writer ? WRITER_COLORS[(writer - 1) % WRITER_COLORS.length] : "#6b7280");
+const LINE_COLOR = "#2563eb";
+const REVIEW_COLOR = "#dc2626";
 
 interface Props {
   summary: DocumentSummary;
   detail: DocumentDetail | null;
 }
 
+type Tab = "lines" | "json";
+
 export default function DocumentViewer({ summary, detail }: Props) {
-  const [writerFilter, setWriterFilter] = useState<number | null>(null);
+  const [tab, setTab] = useState<Tab>("lines");
+  const [record, setRecord] = useState<unknown>(null);
+  const [recordError, setRecordError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
   const done = summary.status === "completed" && detail;
-  const lines = (detail?.lines ?? []).filter((l) => writerFilter === null || l.writer_id === writerFilter);
+  const isSheet = summary.document_type === "routing_sheet";
+  const lines = detail?.lines ?? [];
   const w = summary.width ?? 1;
   const h = summary.height ?? 1;
+
+  // Routing sheets: the extracted record (typed fields + checks). Other documents: the OCR result.
+  useEffect(() => {
+    setRecord(null);
+    setRecordError(null);
+    if (!isSheet || summary.status !== "completed") return;
+    let live = true;
+    api
+      .get(`/documents/${summary.id}/record`)
+      .then((r) => live && setRecord(r.data))
+      .catch((e: Error) => live && setRecordError(e.message));
+    return () => {
+      live = false;
+    };
+  }, [summary.id, summary.status, isSheet]);
+
+  const json = isSheet ? record : detail;
+  const text = json ? JSON.stringify(json, null, 2) : "";
+  const baseName = summary.filename.replace(/\.[^.]+$/, "");
+
+  const copy = async () => {
+    await navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${baseName}${isSheet ? ".record" : ".ocr"}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   return (
     <section>
@@ -22,7 +63,7 @@ export default function DocumentViewer({ summary, detail }: Props) {
       <p className="muted">
         <span className={`badge ${summary.status}`}>{summary.status}</span>
         {summary.status === "completed" &&
-          ` ${summary.line_count} lines · ${summary.writer_count} writer(s) · ${summary.review_count} need review · ${summary.processing_ms} ms`}
+          ` ${summary.line_count} lines · ${summary.review_count} need review · ${summary.processing_ms} ms`}
         {summary.error && ` ${summary.error}`}
       </p>
 
@@ -31,16 +72,19 @@ export default function DocumentViewer({ summary, detail }: Props) {
           <img src={`/api/v1/documents/${summary.id}/image`} alt={summary.filename} />
           {done && (
             <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none">
-              {lines.map((l) => (
-                <polygon
-                  key={l.id}
-                  points={l.polygon.map((p) => p.join(",")).join(" ")}
-                  fill={color(l.writer_id) + "22"}
-                  stroke={color(l.writer_id)}
-                  strokeWidth={Math.max(w, h) / 600}
-                  strokeDasharray={l.needs_review ? `${Math.max(w, h) / 200}` : undefined}
-                />
-              ))}
+              {lines.map((l) => {
+                const c = l.needs_review ? REVIEW_COLOR : LINE_COLOR;
+                return (
+                  <polygon
+                    key={l.id}
+                    points={l.polygon.map((p) => p.join(",")).join(" ")}
+                    fill={c + "22"}
+                    stroke={c}
+                    strokeWidth={Math.max(w, h) / 600}
+                    strokeDasharray={l.needs_review ? `${Math.max(w, h) / 200}` : undefined}
+                  />
+                );
+              })}
             </svg>
           )}
         </div>
@@ -48,33 +92,43 @@ export default function DocumentViewer({ summary, detail }: Props) {
         {done && (
           <div className="lines">
             <div className="filters">
-              <button className={writerFilter === null ? "on" : ""} onClick={() => setWriterFilter(null)}>All</button>
-              {Array.from({ length: summary.writer_count }, (_, i) => i + 1).map((n) => (
-                <button
-                  key={n}
-                  className={writerFilter === n ? "on" : ""}
-                  style={{ borderColor: color(n) }}
-                  onClick={() => setWriterFilter(n)}
-                >
-                  Writer {n}
-                </button>
-              ))}
+              <button className={tab === "lines" ? "on" : ""} onClick={() => setTab("lines")}>Lines</button>
+              <button className={tab === "json" ? "on" : ""} onClick={() => setTab("json")}>
+                {isSheet ? "Extracted JSON" : "OCR JSON"}
+              </button>
+              {tab === "json" && json != null && (
+                <>
+                  <button onClick={copy}>{copied ? "Copied" : "Copy"}</button>
+                  <button onClick={download}>Download</button>
+                </>
+              )}
             </div>
-            <table>
-              <thead>
-                <tr><th>#</th><th>Writer</th><th>Text</th><th>Conf.</th></tr>
-              </thead>
-              <tbody>
-                {lines.map((l) => (
-                  <tr key={l.id} className={l.needs_review ? "review" : ""}>
-                    <td>{l.position + 1}</td>
-                    <td style={{ color: color(l.writer_id) }}>{l.writer_id ?? "–"}</td>
-                    <td>{l.text}</td>
-                    <td>{(l.confidence * 100).toFixed(0)}%</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+
+            {tab === "lines" && (
+              <table>
+                <thead>
+                  <tr><th>#</th><th>Text</th><th>Conf.</th></tr>
+                </thead>
+                <tbody>
+                  {lines.map((l) => (
+                    <tr key={l.id} className={l.needs_review ? "review" : ""}>
+                      <td>{l.position + 1}</td>
+                      <td>{l.text}</td>
+                      <td>{(l.confidence * 100).toFixed(0)}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+
+            {tab === "json" &&
+              (recordError ? (
+                <p className="error">{recordError}</p>
+              ) : json == null ? (
+                <p className="muted">Loading…</p>
+              ) : (
+                <pre className="json-view">{text}</pre>
+              ))}
           </div>
         )}
       </div>

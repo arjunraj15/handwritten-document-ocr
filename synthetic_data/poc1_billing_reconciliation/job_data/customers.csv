@@ -1,0 +1,4 @@
+customer_id,customer_name,priority_customer,billing_terms,salesperson
+C100,Meridian Jet Services,Y,Net 30,D. Reyes
+C101,Halcyon Aviation,N,Net 45,M. Okafor
+C102,Aurelia Private Air,N,Net 30,D. Reyes

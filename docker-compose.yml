@@ -5,9 +5,23 @@ x-backend-env: &backend-env
   DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-poc}:${POSTGRES_PASSWORD:-poc_dev_password}@db:5432/${POSTGRES_DB:-poc}
   CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
   UPLOAD_DIR: /data/uploads
-  OCR_DEVICE: ${OCR_DEVICE:-cpu}
+  OCR_DEVICE: ${OCR_DEVICE:-gpu:0}
   OCR_MIN_CONFIDENCE: ${OCR_MIN_CONFIDENCE:-0.80}
   OCR_MAX_WRITERS: ${OCR_MAX_WRITERS:-6}
+  # Extraction workflow default (ocr | vlm) and the local Ollama server for the VLM workflow.
+  EXTRACTION_ENGINE: ${EXTRACTION_ENGINE:-ocr}
+  VLM_BASE_URL: ${VLM_BASE_URL:-http://host.docker.internal:11434}
+  VLM_MODEL: ${VLM_MODEL:-qwen3-vl:4b-instruct-q4_K_M}
+  # POC 1: watched folder for "Fetch new documents" (mounted below), reviewers, manual baseline.
+  INTAKE_DIR: /data/inbox
+  INTAKE_MOVE_FILES: ${INTAKE_MOVE_FILES:-false}
+  REVIEWERS: ${REVIEWERS:-Billing Reviewer}
+  BASELINE_MINUTES_PER_SHEET: ${BASELINE_MINUTES_PER_SHEET:-12}
+  # POC 2 (PO matching): watched folder for customer PO scans, reviewers, manual baseline.
+  PO_INTAKE_DIR: /data/inbox-po
+  PO_REVIEWERS: ${PO_REVIEWERS:-Order Reviewer}
+  BASELINE_MINUTES_PER_PO: ${BASELINE_MINUTES_PER_PO:-10}
+  OCR_CPU_THREADS: ${OCR_CPU_THREADS:-8}
   LOG_LEVEL: ${LOG_LEVEL:-INFO}
 
 services:
@@ -37,9 +51,18 @@ services:
              uvicorn app.main:app --host 0.0.0.0 --port 8000
              --proxy-headers --forwarded-allow-ips='*'"
     environment: *backend-env
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # Ollama on the host (VLM workflow)
     volumes:
       - uploads:/data/uploads
+      - ${INTAKE_HOST_DIR:-./inbox}:/data/inbox # the shared folder the source application drops scans into
+      - ${PO_INTAKE_HOST_DIR:-./inbox-po}:/data/inbox-po # POC 2: where handwritten purchase order scans are dropped
+      - ./synthetic_data:/synthetic_data:ro # test data for the in-container test run and evaluation scripts
       - ./backend/app:/srv/app # live reload source in dev; remove for prod
+      - ./backend/migrations:/srv/migrations # dev: new migrations apply without rebuilding the image
+      - ./backend/tests:/srv/tests
+      - ./backend/scripts:/srv/scripts
+      - paddle_models:/home/app/.paddlex
     ports:
       - "${BACKEND_PORT:-8000}:8000"
     depends_on:
@@ -58,6 +81,15 @@ services:
     restart: unless-stopped
     command: python -m app.worker
     environment: *backend-env
+    deploy: # the NVIDIA GPU, for PaddleOCR (OCR_DEVICE=gpu:0)
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - uploads:/data/uploads
       - paddle_models:/home/app/.paddlex
@@ -75,6 +107,8 @@ services:
     restart: unless-stopped
     environment:
       VITE_PROXY_TARGET: http://backend:8000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./frontend:/app
       - frontend_node_modules:/app/node_modules

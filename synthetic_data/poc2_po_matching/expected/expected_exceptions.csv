@@ -1,0 +1,54 @@
+exception_id,file,po_id,po_line,so_line,field,po_value,so_value,exception_type,severity,expected_resolution,resolved_value,set
+B-001,PO-9001.jpg,PO-9001,2,2,qty,8,6,QTY_CHANGED,ERROR,use_po,8,baseline
+B-002,PO-9001.jpg,PO-9001,2,2,requested_date,2026-12-29,2026-12-27,DATE_CHANGED,WARN,use_po,2026-12-29,baseline
+B-003,PO-9002.jpg,PO-9002,1,2,line_no,1,2,REORDERED,INFO,,,baseline
+B-004,PO-9002.jpg,PO-9002,2,1,line_no,2,1,REORDERED,INFO,,,baseline
+B-005,PO-9003.jpg,PO-9003,1,1,qty,5,12,SPLIT,INFO,,,baseline
+B-006,PO-9003.jpg,PO-9003,2,1,qty,7,12,SPLIT,INFO,,,baseline
+B-007,PO-9102.jpg,PO-9102,1,1,qty,25,20,QTY_CHANGED,ERROR,use_po,25,full
+B-008,PO-9103.jpg,PO-9103,1,1,unit_price,1180,1250,PRICE_CHANGED,ERROR,keep_order,1180,full
+B-009,PO-9103.jpg,PO-9103,1,1,unit_price,"1,180.00",1180,VALUE_NORMALIZED,INFO,,,full
+B-010,PO-9104.jpg,PO-9104,1,1,requested_date,2026-12-29,2027-01-05,DATE_CHANGED,WARN,use_po,2026-12-29,full
+B-011,PO-9104.jpg,PO-9104,1,1,requested_date,12/29,2026-12-29,VALUE_NORMALIZED,INFO,,,full
+B-012,PO-9104.jpg,PO-9104,3,3,requested_date,2027-02-02,2027-01-19,DATE_CHANGED,WARN,use_po,2027-02-02,full
+B-013,PO-9105.jpg,PO-9105,,,terms,Net 45,Net 30,TERMS_CHANGED,WARN,keep_order,Net 45,full
+B-014,PO-9106.jpg,PO-9106,1,4,line_no,1,4,REORDERED,INFO,,,full
+B-015,PO-9106.jpg,PO-9106,2,3,line_no,2,3,REORDERED,INFO,,,full
+B-016,PO-9106.jpg,PO-9106,3,2,line_no,3,2,REORDERED,INFO,,,full
+B-017,PO-9106.jpg,PO-9106,4,1,line_no,4,1,REORDERED,INFO,,,full
+B-018,PO-9107.jpg,PO-9107,1,1,qty,5,12,SPLIT,INFO,,,full
+B-019,PO-9107.jpg,PO-9107,3,1,qty,7,12,SPLIT,INFO,,,full
+B-020,PO-9108.jpg,PO-9108,1,1,qty,100,300,SPLIT,INFO,,,full
+B-021,PO-9108.jpg,PO-9108,2,1,qty,100,300,SPLIT,INFO,,,full
+B-022,PO-9108.jpg,PO-9108,3,1,qty,100,300,SPLIT,INFO,,,full
+B-023,PO-9109.jpg,PO-9109,1,1,qty,5,12,SPLIT,INFO,,,full
+B-024,PO-9109.jpg,PO-9109,1,1,qty,11 (5+6),12,QTY_CHANGED,ERROR,use_po,11,full
+B-025,PO-9109.jpg,PO-9109,2,1,qty,6,12,SPLIT,INFO,,,full
+B-026,PO-9110.jpg,PO-9110,3,,part_no,PN-90,,PART_NOT_ON_ORDER,ERROR,reject_line,,full
+B-027,PO-9111.jpg,PO-9111,,2,part_no,,PN-18,SO_LINE_NOT_ORDERED,WARN,keep_order,,full
+B-028,PO-9112.jpg,PO-9112,,,quote_no,QT-2999,,QUOTE_NOT_FOUND,ERROR,hold,,full
+B-029,PO-9113.jpg,PO-9113,,,quote_no,,QT-2113,QUOTE_NOT_REFERENCED,ERROR,enter,QT-2113,full
+B-030,PO-9115.jpg,PO-9115,1,1,qty,1O,10,AMBIGUOUS_CHARACTER,WARN,accept_sheet,10,full
+B-031,PO-9115.jpg,PO-9115,2,2,unit_price,125O,1250,AMBIGUOUS_CHARACTER,WARN,accept_sheet,1250,full
+B-032,PO-9115.jpg,PO-9115,3,3,part_no,PN-7l,PN-71,AMBIGUOUS_CHARACTER,WARN,accept_sheet,PN-71,full
+B-033,PO-9116.jpg,PO-9116,1,1,qty,12 -> 10,10,CORRECTION_ON_PO,WARN,accept_sheet,10,full
+B-034,PO-9117.jpg,PO-9117,2,2,unit_price,"""",310,DITTO_MARK,WARN,accept_sheet,310,full
+B-035,PO-9117.jpg,PO-9117,3,3,unit_price,"""",310,DITTO_MARK,WARN,accept_sheet,310,full
+B-036,PO-9118.jpg,PO-9118,1,4,line_no,1,4,REORDERED,INFO,,,full
+B-037,PO-9118.jpg,PO-9118,2,3,line_no,2,3,REORDERED,INFO,,,full
+B-038,PO-9118.jpg,PO-9118,3,1,unit_price,1300,1250,PRICE_CHANGED,ERROR,keep_order,1300,full
+B-039,PO-9118.jpg,PO-9118,3,1,line_no,3,1,REORDERED,INFO,,,full
+B-040,PO-9118.jpg,PO-9118,4,2,qty,12,10,QTY_CHANGED,ERROR,use_po,12,full
+B-041,PO-9118.jpg,PO-9118,4,2,line_no,4,2,REORDERED,INFO,,,full
+B-042,PO-9118.jpg,PO-9118,5,5,requested_date,2027-02-01,2027-01-25,DATE_CHANGED,WARN,keep_order,2027-02-01,full
+B-043,PO-9120.jpg,PO-9120,1,1,part_no,PN44,PN-44,VALUE_NORMALIZED,INFO,,,full
+B-044,PO-9120.jpg,PO-9120,1,1,requested_date,2/12,2027-02-12,VALUE_NORMALIZED,INFO,,,full
+B-045,PO-9120.jpg,PO-9120,,,po_no,9120,PO-9120,VALUE_NORMALIZED,INFO,,,full
+B-046,PO-9120.jpg,PO-9120,,,quote_no,QT2120,QT-2120,VALUE_NORMALIZED,INFO,,,full
+B-047,PO-9121.jpg,PO-9121,1,1,part_no,PN-17,PN-71,PART_NO_NEAR_MATCH,ERROR,enter,PN-71,full
+B-048,PO-9122.jpg,PO-9122,8,8,qty,4,3,QTY_CHANGED,ERROR,use_po,4,full
+B-049,PO-9101_resend.jpg,PO-9101,,,po_no,PO-9101,already on file: PO-9101.jpg,DUPLICATE_PO,ERROR,hold,,full
+B-050,PO-9202.jpg,PO-9202,1,1,qty,5,4,QTY_CHANGED,ERROR,use_po,5,holdout
+B-051,PO-9202.jpg,PO-9202,2,2,unit_price,2000,2100,PRICE_CHANGED,ERROR,keep_order,2000,holdout
+B-052,PO-9203.jpg,PO-9203,1,1,qty,15,40,SPLIT,INFO,,,holdout
+B-053,PO-9203.jpg,PO-9203,2,1,qty,25,40,SPLIT,INFO,,,holdout

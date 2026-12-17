@@ -11,10 +11,16 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 RUN useradd --create-home --uid 1000 app \
-    && mkdir -p /data/uploads /srv \
+    && mkdir -p /data/uploads /data/inbox-po /srv \
     && chown -R app:app /data /srv
 
 WORKDIR /srv
+
+# PaddlePaddle: the CUDA 12.6 GPU wheel by default (needs only the NVIDIA driver on the host plus the compose GPU reservation).
+# CPU only: docker compose build --build-arg PADDLE_PKG=paddlepaddle==3.3.1 --build-arg PADDLE_INDEX=https://pypi.org/simple
+ARG PADDLE_PKG=paddlepaddle-gpu==3.3.1
+ARG PADDLE_INDEX=https://www.paddlepaddle.org.cn/packages/stable/cu126/
+RUN pip install --index-url ${PADDLE_INDEX} --extra-index-url https://pypi.org/simple ${PADDLE_PKG}
 
 COPY requirements.txt requirements-dev.txt ./
 RUN pip install -r requirements.txt -r requirements-dev.txt

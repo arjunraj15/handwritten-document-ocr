@@ -1,0 +1,1782 @@
+{
+  "file": "routing_sheets/routing_48267.jpg",
+  "document_type": "routing_sheet",
+  "image_size": [
+    2200,
+    1700
+  ],
+  "job_no_on_sheet": "48267",
+  "job_no_in_job_data": "48267",
+  "job_exists_in_job_data": true,
+  "customer_id": "C102",
+  "scenario": "A crossed-out value: OP 20 hours 4.5 struck through, 5.0 written beside it.",
+  "scan_effects": {
+    "angle": -0.13,
+    "blur": 0.55,
+    "noise": 0.04,
+    "speckle": 187
+  },
+  "writers_on_page": {
+    "A": "Ink Free style, blue ballpoint",
+    "B": "Segoe Print style, black felt-tip",
+    "D": "Segoe Script style, dark-green gel pen"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "op_seq": 10,
+      "pre_printed": true,
+      "operation": "Cut material",
+      "work_center": "SAW-01",
+      "date": "2026-12-11",
+      "operator": "OW",
+      "hours": 0.9,
+      "hours_written_as": "0.9",
+      "qty_good": 30,
+      "qty_scrap": 0,
+      "writer": "B",
+      "left_blank": false,
+      "repeat_of_earlier_row": false
+    },
+    {
+      "row": 2,
+      "op_seq": 20,
+      "pre_printed": true,
+      "operation": "Turn part",
+      "work_center": "LTH-01",
+      "date": "2026-12-14",
+      "operator": "DK",
+      "hours": 5.0,
+      "hours_written_as": "5.0",
+      "qty_good": 30,
+      "qty_scrap": 0,
+      "writer": "A",
+      "left_blank": false,
+      "repeat_of_earlier_row": false
+    },
+    {
+      "row": 3,
+      "op_seq": 30,
+      "pre_printed": true,
+      "operation": "Remove sharp edges",
+      "work_center": "DEB-01",
+      "date": "2026-12-14",
+      "operator": "MA",
+      "hours": 1.1,
+      "hours_written_as": "1.1",
+      "qty_good": 30,
+      "qty_scrap": 0,
+      "writer": "B",
+      "left_blank": false,
+      "repeat_of_earlier_row": false
+    },
+    {
+      "row": 4,
+      "op_seq": 40,
+      "pre_printed": true,
+      "operation": "Coat parts",
+      "work_center": "FIN-01",
+      "date": "2026-12-15",
+      "operator": "TP",
+      "hours": 1.6,
+      "hours_written_as": "1.6",
+      "qty_good": 30,
+      "qty_scrap": 0,
+      "writer": "B",
+      "left_blank": false,
+      "repeat_of_earlier_row": false
+    },
+    {
+      "row": 5,
+      "op_seq": 50,
+      "pre_printed": true,
+      "operation": "Final inspection",
+      "work_center": "QC-FI",
+      "date": "2026-12-16",
+      "operator": "LB",
+      "hours": 0.9,
+      "hours_written_as": "0.9",
+      "qty_good": 30,
+      "qty_scrap": 0,
+      "writer": "D",
+      "left_blank": false,
+      "repeat_of_earlier_row": false
+    }
+  ],
+  "expected_exceptions": [
+    {
+      "exception_id": "E-010",
+      "file": "routing_48267.jpg",
+      "job_no": "48267",
+      "row": 2,
+      "op_seq": 20,
+      "field": "hours",
+      "sheet_value": "~~4.5~~ 5.0",
+      "job_data_value": "5.0",
+      "exception_type": "CORRECTION_ON_SHEET",
+      "severity": "WARN",
+      "expected_resolution": "4.5 crossed out, 5.0 written beside it. Use 5.0 (matches the job data).",
+      "resolved_value": 5.0
+    }
+  ],
+  "fields": [
+    {
+      "field": "part_no",
+      "value": "LMP-0811",
+      "written_as": "LMP-0811",
+      "source": "printed",
+      "polygon": [
+        [
+          435.4,
+          211.5
+        ],
+        [
+          559.4,
+          211.8
+        ],
+        [
+          559.4,
+          231.8
+        ],
+        [
+          435.4,
+          231.5
+        ]
+      ]
+    },
+    {
+      "field": "rev",
+      "value": "A",
+      "written_as": "A",
+      "source": "printed",
+      "polygon": [
+        [
+          774.4,
+          212.3
+        ],
+        [
+          794.4,
+          212.3
+        ],
+        [
+          794.4,
+          232.3
+        ],
+        [
+          774.4,
+          232.3
+        ]
+      ]
+    },
+    {
+      "field": "drawing_no",
+      "value": "DWG-LMP-0811",
+      "written_as": "DWG-LMP-0811",
+      "source": "printed",
+      "polygon": [
+        [
+          875.4,
+          212.5
+        ],
+        [
+          1074.4,
+          212.9
+        ],
+        [
+          1074.4,
+          232.9
+        ],
+        [
+          875.4,
+          232.5
+        ]
+      ]
+    },
+    {
+      "field": "customer",
+      "value": "Aurelia Private Air",
+      "written_as": "Aurelia Private Air",
+      "source": "printed",
+      "polygon": [
+        [
+          1214.4,
+          213.3
+        ],
+        [
+          1434.4,
+          213.8
+        ],
+        [
+          1434.4,
+          233.8
+        ],
+        [
+          1214.4,
+          233.3
+        ]
+      ]
+    },
+    {
+      "field": "customer_po",
+      "value": "APA-3329",
+      "written_as": "APA-3329",
+      "source": "printed",
+      "polygon": [
+        [
+          1714.4,
+          214.4
+        ],
+        [
+          1838.4,
+          214.7
+        ],
+        [
+          1838.4,
+          234.7
+        ],
+        [
+          1714.4,
+          234.4
+        ]
+      ]
+    },
+    {
+      "field": "description",
+      "value": "Housing, reading lamp",
+      "written_as": "Housing, reading lamp",
+      "source": "printed",
+      "polygon": [
+        [
+          95.3,
+          295.7
+        ],
+        [
+          367.3,
+          296.3
+        ],
+        [
+          367.2,
+          321.3
+        ],
+        [
+          95.2,
+          320.7
+        ]
+      ]
+    },
+    {
+      "field": "material",
+      "value": "AL 6061-T6 bar",
+      "written_as": "AL 6061-T6 bar",
+      "source": "printed",
+      "polygon": [
+        [
+          874.3,
+          297.5
+        ],
+        [
+          1065.3,
+          297.9
+        ],
+        [
+          1065.2,
+          317.9
+        ],
+        [
+          874.2,
+          317.5
+        ]
+      ]
+    },
+    {
+      "field": "qty_ordered",
+      "value": "30",
+      "written_as": "30",
+      "source": "printed",
+      "polygon": [
+        [
+          1495.3,
+          298.9
+        ],
+        [
+          1525.3,
+          299.0
+        ],
+        [
+          1525.2,
+          319.0
+        ],
+        [
+          1495.2,
+          318.9
+        ]
+      ]
+    },
+    {
+      "field": "uom",
+      "value": "EA",
+      "written_as": "EA",
+      "source": "printed",
+      "polygon": [
+        [
+          1735.3,
+          299.4
+        ],
+        [
+          1772.3,
+          299.5
+        ],
+        [
+          1772.2,
+          319.5
+        ],
+        [
+          1735.2,
+          319.4
+        ]
+      ]
+    },
+    {
+      "field": "quote_no",
+      "value": "Q-19894",
+      "written_as": "Q-19894",
+      "source": "printed",
+      "polygon": [
+        [
+          1875.3,
+          299.8
+        ],
+        [
+          1980.3,
+          300.0
+        ],
+        [
+          1980.2,
+          321.0
+        ],
+        [
+          1875.2,
+          320.8
+        ]
+      ]
+    },
+    {
+      "field": "date_released",
+      "value": "12/10",
+      "written_as": "12/10",
+      "source": "printed",
+      "polygon": [
+        [
+          95.1,
+          380.7
+        ],
+        [
+          163.1,
+          380.9
+        ],
+        [
+          163.0,
+          400.9
+        ],
+        [
+          95.0,
+          400.7
+        ]
+      ]
+    },
+    {
+      "field": "due_date",
+      "value": "12/23",
+      "written_as": "12/23",
+      "source": "printed",
+      "polygon": [
+        [
+          695.1,
+          382.1
+        ],
+        [
+          763.1,
+          382.2
+        ],
+        [
+          763.0,
+          402.2
+        ],
+        [
+          695.0,
+          402.1
+        ]
+      ]
+    },
+    {
+      "field": "planner",
+      "value": "J. Whitfield",
+      "written_as": "J. Whitfield",
+      "source": "printed",
+      "polygon": [
+        [
+          995.1,
+          382.8
+        ],
+        [
+          1129.1,
+          383.1
+        ],
+        [
+          1129.0,
+          403.1
+        ],
+        [
+          995.0,
+          402.8
+        ]
+      ]
+    },
+    {
+      "field": "salesperson",
+      "value": "D. Reyes",
+      "written_as": "D. Reyes",
+      "source": "printed",
+      "polygon": [
+        [
+          1315.1,
+          383.5
+        ],
+        [
+          1429.1,
+          383.7
+        ],
+        [
+          1429.0,
+          408.7
+        ],
+        [
+          1315.0,
+          408.5
+        ]
+      ]
+    },
+    {
+      "field": "priority",
+      "value": "Standard",
+      "written_as": "Standard",
+      "source": "printed",
+      "polygon": [
+        [
+          1635.1,
+          384.2
+        ],
+        [
+          1745.1,
+          384.5
+        ],
+        [
+          1745.0,
+          404.5
+        ],
+        [
+          1635.0,
+          404.2
+        ]
+      ]
+    },
+    {
+      "field": "customer_id",
+      "value": "C102",
+      "written_as": "C102",
+      "source": "printed",
+      "polygon": [
+        [
+          1875.1,
+          384.8
+        ],
+        [
+          1940.1,
+          384.9
+        ],
+        [
+          1940.0,
+          404.9
+        ],
+        [
+          1875.0,
+          404.8
+        ]
+      ]
+    },
+    {
+      "field": "job_no",
+      "value": "48267",
+      "written_as": "48267",
+      "source": "handwritten",
+      "writer": "A",
+      "polygon": [
+        [
+          109.5,
+          205.8
+        ],
+        [
+          250.5,
+          206.1
+        ],
+        [
+          250.4,
+          245.1
+        ],
+        [
+          109.4,
+          244.8
+        ]
+      ]
+    },
+    {
+      "field": "date_started",
+      "value": "2026-12-11",
+      "written_as": "12/11",
+      "source": "handwritten",
+      "writer": "A",
+      "polygon": [
+        [
+          400.1,
+          376.4
+        ],
+        [
+          484.1,
+          376.6
+        ],
+        [
+          484.0,
+          410.6
+        ],
+        [
+          400.0,
+          410.4
+        ]
+      ]
+    },
+    {
+      "field": "op_seq",
+      "row": 1,
+      "op_seq": 10,
+      "value": 10,
+      "written_as": "10",
+      "source": "printed",
+      "polygon": [
+        [
+          96.5,
+          644.7
+        ],
+        [
+          126.5,
+          644.8
+        ],
+        [
+          126.4,
+          664.8
+        ],
+        [
+          96.4,
+          664.7
+        ]
+      ]
+    },
+    {
+      "field": "op_description",
+      "row": 1,
+      "op_seq": 10,
+      "value": "Cut material",
+      "written_as": "Cut material",
+      "source": "printed",
+      "polygon": [
+        [
+          180.5,
+          627.9
+        ],
+        [
+          313.5,
+          628.2
+        ],
+        [
+          313.5,
+          645.2
+        ],
+        [
+          180.5,
+          644.9
+        ]
+      ]
+    },
+    {
+      "field": "work_center",
+      "row": 1,
+      "op_seq": 10,
+      "value": "SAW-01",
+      "written_as": "SAW-01",
+      "source": "printed",
+      "polygon": [
+        [
+          660.5,
+          646.0
+        ],
+        [
+          754.5,
+          646.2
+        ],
+        [
+          754.4,
+          664.2
+        ],
+        [
+          660.4,
+          664.0
+        ]
+      ]
+    },
+    {
+      "field": "date",
+      "row": 1,
+      "op_seq": 10,
+      "value": "2026-12-11",
+      "written_as": "12/11",
+      "source": "handwritten",
+      "writer": "B",
+      "polygon": [
+        [
+          841.5,
+          641.4
+        ],
+        [
+          931.5,
+          641.6
+        ],
+        [
+          931.4,
+          666.6
+        ],
+        [
+          841.4,
+          666.4
+        ]
+      ]
+    },
+    {
+      "field": "operator",
+      "row": 1,
+      "op_seq": 10,
+      "value": "OW",
+      "written_as": "O. Whitaker",
+      "source": "handwritten",
+      "writer": "B",
+      "polygon": [
+        [
+          975.5,
+          643.7
+        ],
+        [
+          1134.5,
+          644.1
+        ],
+        [
+          1134.4,
+          670.1
+        ],
+        [
+          975.4,
+          669.7
+        ]
+      ]
+    },
+    {
+      "field": "hours",
+      "row": 1,
+      "op_seq": 10,
+      "value": 0.9,
+      "written_as": "0.9",
+      "source": "handwritten",
+      "writer": "B",
+      "polygon": [
+        [
+          1265.4,
+          656.4
+        ],
+        [
+          1322.4,
+          656.5
+        ],
+        [
+          1322.4,
+          682.5
+        ],
+        [
+          1265.4,
+          682.4
+        ]
+      ]
+    },
+    {
+      "field": "qty_good",
+      "row": 1,
+      "op_seq": 10,
+      "value": 30,
+      "written_as": "30",
+      "source": "handwritten",
+      "writer": "B",
+      "polygon": [
+        [
+          1410.4,
+          654.7
+        ],
+        [
+          1459.4,
+          654.8
+        ],
+        [
+          1459.4,
+          680.8
+        ],
+        [
+          1410.4,
+          680.7
+        ]
+      ]
+    },
+    {
+      "field": "qty_scrap",
+      "row": 1,
+      "op_seq": 10,
+      "value": 0,
+      "written_as": "0",
+      "source": "handwritten",
+      "writer": "B",
+      "polygon": [
+        [
+          1556.5,
+          651.0
+        ],
+        [
+          1580.5,
+          651.1
+        ],
+        [
+          1580.4,
+          675.1
+        ],
+        [
+          1556.4,
+          675.0
+        ]
+      ]
+    },
+    {
+      "field": "op_seq",
+      "row": 2,
+      "op_seq": 20,
+      "value": 20,
+      "written_as": "20",
+      "source": "printed",
+      "polygon": [
+        [
+          96.3,
+          736.7
+        ],
+        [
+          126.3,
+          736.8
+        ],
+        [
+          126.2,
+          756.8
+        ],
+        [
+          96.2,
+          756.7
+        ]
+      ]
+    },
+    {
+      "field": "op_description",
+      "row": 2,
+      "op_seq": 20,
+      "value": "Turn part",
+      "written_as": "Turn part",
+      "source": "printed",
+      "polygon": [
+        [
+          180.3,
+          719.9
+        ],
+        [
+          281.3,
+          720.1
+        ],
+        [
+          281.2,
+          742.1
+        ],
+        [
+          180.2,
+          741.9
+        ]
+      ]
+    },
+    {
+      "field": "work_center",
+      "row": 2,
+      "op_seq": 20,
+      "value": "LTH-01",
+      "written_as": "LTH-01",
+      "source": "printed",
+      "polygon": [
+        [
+          660.3,
+          738.0
+        ],
+        [
+          743.3,
+          738.2
+        ],
+        [
+          743.2,
+          756.2
+        ],
+        [
+          660.2,
+          756.0
+        ]
+      ]
+    },
+    {
+      "field": "date",
+      "row": 2,
+      "op_seq": 20,
+      "value": "2026-12-14",
+      "written_as": "12/14",
+      "source": "handwritten",
+      "writer": "A",
+      "polygon": [
+        [
+          837.3,
+          727.4
+        ],
+        [
+          928.3,
+          727.6
+        ],
+        [
+          928.2,
+          761.6
+        ],
+        [
+          837.2,
+          761.4
+        ]
+      ]
+    },
+    {
+      "field": "operator",
+      "row": 2,
+      "op_seq": 20,
+      "value": "DK",
+      "written_as": "D. Kowalski",
+      "source": "handwritten",
+      "writer": "A",
+      "polygon": [
+        [
+          970.3,
+          726.7
+        ],
+        [
+          1136.3,
+          727.1
+        ],
+        [
+          1136.2,
+          760.1
+        ],
+        [
+          970.2,
+          759.7
+        ]
+      ]
+    },
+    {
+      "field": "hours_struck",
+      "row": 2,
+      "op_seq": 20,
+      "value": 4.5,
+      "flags": [
+        "struck_through"
+      ],
+      "written_as": "4.5",
+      "source": "handwritten",
+      "writer": "A",
+      "polygon": [
+        [
+          1253.3,
+          730.3
+        ],
+        [
+          1303.3,
+          730.5
+        ],
+        [
+          1303.2,
+          759.5
+        ],
+        [
+          1253.2,
+          759.3
+        ]
+      ]
+    },
+    {
+      "field": "hours",
+      "row": 2,
+      "op_seq": 20,
+      "value": 5.0,
+      "flags": [
+        "correction"
+      ],
+      "written_as": "5.0",
+      "source": "handwritten",
+      "writer": "A",
+      "polygon": [
+        [
+          1313.3,
+          731.5
+        ],
+        [
+          1357.3,
+          731.6
+        ],
+        [
+          1357.2,
+          760.6
+        ],
+        [
+          1313.2,
+          760.5
+        ]
+      ]
+    },
+    {
+      "field": "qty_good",
+      "row": 2,
+      "op_seq": 20,
+      "value": 30,
+      "written_as": "30",
+      "source": "handwritten",
+      "writer": "A",
+      "polygon": [
+        [
+          1405.3,
+          735.7
+        ],
+        [
+          1460.3,
+          735.8
+        ],
+        [
+          1460.2,
+          770.8
+        ],
+        [
+          1405.2,
+          770.7
+        ]
+      ]
+    },
+    {
+      "field": "qty_scrap",
+      "row": 2,
+      "op_seq": 20,
+      "value": 0,
+      "written_as": "0",
+      "source": "handwritten",
+      "writer": "A",
+      "polygon": [
+        [
+          1559.3,
+          737.0
+        ],
+        [
+          1584.3,
+          737.1
+        ],
+        [
+          1584.2,
+          771.1
+        ],
+        [
+          1559.2,
+          771.0
+        ]
+      ]
+    },
+    {
+      "field": "op_seq",
+      "row": 3,
+      "op_seq": 30,
+      "value": 30,
+      "written_as": "30",
+      "source": "printed",
+      "polygon": [
+        [
+          96.0,
+          828.7
+        ],
+        [
+          126.0,
+          828.8
+        ],
+        [
+          126.0,
+          848.8
+        ],
+        [
+          96.0,
+          848.7
+        ]
+      ]
+    },
+    {
+      "field": "op_description",
+      "row": 3,
+      "op_seq": 30,
+      "value": "Remove sharp edges",
+      "written_as": "Remove sharp edges",
+      "source": "printed",
+      "polygon": [
+        [
+          180.1,
+          811.9
+        ],
+        [
+          412.1,
+          812.4
+        ],
+        [
+          412.0,
+          834.4
+        ],
+        [
+          180.0,
+          833.9
+        ]
+      ]
+    },
+    {
+      "field": "work_center",
+      "row": 3,
+      "op_seq": 30,
+      "value": "DEB-01",
+      "written_as": "DEB-01",
+      "source": "printed",
+      "polygon": [
+        [
+          660.0,
+          830.0
+        ],
+        [
+          748.0,
+          830.2
+        ],
+        [
+          748.0,
+          848.2
+        ],
+        [
+          660.0,
+          848.0
+        ]
+      ]
+    },
+    {
+      "field": "date",
+      "row": 3,
+      "op_seq": 30,
+      "value": "2026-12-14",
+      "written_as": "12/14",
+      "source": "handwritten",
+      "writer": "B",
+      "polygon": [
+        [
+          843.0,
+          831.4
+        ],
+        [
+          933.0,
+          831.6
+        ],
+        [
+          933.0,
+          855.6
+        ],
+        [
+          843.0,
+          855.4
+        ]
+      ]
+    },
+    {
+      "field": "operator",
+      "row": 3,
+      "op_seq": 30,
+      "value": "MA",
+      "written_as": "M. Alvarez",
+      "source": "handwritten",
+      "writer": "B",
+      "polygon": [
+        [
+          978.1,
+          824.7
+        ],
+        [
+          1117.1,
+          825.0
+        ],
+        [
+          1117.0,
+          854.0
+        ],
+        [
+          978.0,
+          853.7
+        ]
+      ]
+    },
+    {
+      "field": "hours",
+      "row": 3,
+      "op_seq": 30,
+      "value": 1.1,
+      "written_as": "1.1",
+      "source": "handwritten",
+      "writer": "B",
+      "polygon": [
+        [
+          1266.0,
+          837.4
+        ],
+        [
+          1321.0,
+          837.5
+        ],
+        [
+          1321.0,
+          862.5
+        ],
+        [
+          1266.0,
+          862.4
+        ]
+      ]
+    },
+    {
+      "field": "qty_good",
+      "row": 3,
+      "op_seq": 30,
+      "value": 30,
+      "written_as": "30",
+      "source": "handwritten",
+      "writer": "B",
+      "polygon": [
+        [
+          1409.0,
+          836.7
+        ],
+        [
+          1456.0,
+          836.8
+        ],
+        [
+          1456.0,
+          861.8
+        ],
+        [
+          1409.0,
+          861.7
+        ]
+      ]
+    },
+    {
+      "field": "qty_scrap",
+      "row": 3,
+      "op_seq": 30,
+      "value": 0,
+      "written_as": "0",
+      "source": "handwritten",
+      "writer": "B",
+      "polygon": [
+        [
+          1556.0,
+          835.0
+        ],
+        [
+          1582.0,
+          835.1
+        ],
+        [
+          1582.0,
+          861.1
+        ],
+        [
+          1556.0,
+          861.0
+        ]
+      ]
+    },
+    {
+      "field": "op_seq",
+      "row": 4,
+      "op_seq": 40,
+      "value": 40,
+      "written_as": "40",
+      "source": "printed",
+      "polygon": [
+        [
+          95.8,
+          920.7
+        ],
+        [
+          125.8,
+          920.8
+        ],
+        [
+          125.8,
+          940.8
+        ],
+        [
+          95.8,
+          940.7
+        ]
+      ]
+    },
+    {
+      "field": "op_description",
+      "row": 4,
+      "op_seq": 40,
+      "value": "Coat parts",
+      "written_as": "Coat parts",
+      "source": "printed",
+      "polygon": [
+        [
+          179.9,
+          903.9
+        ],
+        [
+          294.9,
+          904.2
+        ],
+        [
+          294.8,
+          926.2
+        ],
+        [
+          179.8,
+          925.9
+        ]
+      ]
+    },
+    {
+      "field": "work_center",
+      "row": 4,
+      "op_seq": 40,
+      "value": "FIN-01",
+      "written_as": "FIN-01",
+      "source": "printed",
+      "polygon": [
+        [
+          659.8,
+          922.0
+        ],
+        [
+          735.8,
+          922.2
+        ],
+        [
+          735.8,
+          940.2
+        ],
+        [
+          659.8,
+          940.0
+        ]
+      ]
+    },
+    {
+      "field": "date",
+      "row": 4,
+      "op_seq": 40,
+      "value": "2026-12-15",
+      "written_as": "12/15",
+      "source": "handwritten",
+      "writer": "B",
+      "polygon": [
+        [
+          841.8,
+          922.4
+        ],
+        [
+          931.8,
+          922.6
+        ],
+        [
+          931.8,
+          947.6
+        ],
+        [
+          841.8,
+          947.4
+        ]
+      ]
+    },
+    {
+      "field": "operator",
+      "row": 4,
+      "op_seq": 40,
+      "value": "TP",
+      "written_as": "T. Pham",
+      "source": "handwritten",
+      "writer": "B",
+      "polygon": [
+        [
+          967.8,
+          916.7
+        ],
+        [
+          1086.8,
+          917.0
+        ],
+        [
+          1086.8,
+          942.0
+        ],
+        [
+          967.8,
+          941.7
+        ]
+      ]
+    },
+    {
+      "field": "hours",
+      "row": 4,
+      "op_seq": 40,
+      "value": 1.6,
+      "written_as": "1.6",
+      "source": "handwritten",
+      "writer": "B",
+      "polygon": [
+        [
+          1268.8,
+          931.4
+        ],
+        [
+          1325.8,
+          931.5
+        ],
+        [
+          1325.8,
+          959.5
+        ],
+        [
+          1268.8,
+          959.4
+        ]
+      ]
+    },
+    {
+      "field": "qty_good",
+      "row": 4,
+      "op_seq": 40,
+      "value": 30,
+      "written_as": "30",
+      "source": "handwritten",
+      "writer": "B",
+      "polygon": [
+        [
+          1409.8,
+          930.7
+        ],
+        [
+          1459.8,
+          930.8
+        ],
+        [
+          1459.8,
+          956.8
+        ],
+        [
+          1409.8,
+          956.7
+        ]
+      ]
+    },
+    {
+      "field": "qty_scrap",
+      "row": 4,
+      "op_seq": 40,
+      "value": 0,
+      "written_as": "0",
+      "source": "handwritten",
+      "writer": "B",
+      "polygon": [
+        [
+          1560.8,
+          932.0
+        ],
+        [
+          1586.8,
+          932.1
+        ],
+        [
+          1586.8,
+          958.1
+        ],
+        [
+          1560.8,
+          958.0
+        ]
+      ]
+    },
+    {
+      "field": "op_seq",
+      "row": 5,
+      "op_seq": 50,
+      "value": 50,
+      "written_as": "50",
+      "source": "printed",
+      "polygon": [
+        [
+          95.6,
+          1012.7
+        ],
+        [
+          125.6,
+          1012.8
+        ],
+        [
+          125.6,
+          1032.8
+        ],
+        [
+          95.6,
+          1032.7
+        ]
+      ]
+    },
+    {
+      "field": "op_description",
+      "row": 5,
+      "op_seq": 50,
+      "value": "Final inspection",
+      "written_as": "Final inspection",
+      "source": "printed",
+      "polygon": [
+        [
+          179.7,
+          995.9
+        ],
+        [
+          353.7,
+          996.3
+        ],
+        [
+          353.6,
+          1018.3
+        ],
+        [
+          179.6,
+          1017.9
+        ]
+      ]
+    },
+    {
+      "field": "work_center",
+      "row": 5,
+      "op_seq": 50,
+      "value": "QC-FI",
+      "written_as": "QC-FI",
+      "source": "printed",
+      "polygon": [
+        [
+          659.6,
+          1014.0
+        ],
+        [
+          726.6,
+          1014.2
+        ],
+        [
+          726.6,
+          1033.2
+        ],
+        [
+          659.6,
+          1033.0
+        ]
+      ]
+    },
+    {
+      "field": "date",
+      "row": 5,
+      "op_seq": 50,
+      "value": "2026-12-16",
+      "written_as": "12/16",
+      "source": "handwritten",
+      "writer": "D",
+      "polygon": [
+        [
+          836.6,
+          1004.4
+        ],
+        [
+          933.6,
+          1004.6
+        ],
+        [
+          933.6,
+          1032.6
+        ],
+        [
+          836.6,
+          1032.4
+        ]
+      ]
+    },
+    {
+      "field": "operator",
+      "row": 5,
+      "op_seq": 50,
+      "value": "LB",
+      "written_as": "L. Baptiste",
+      "source": "handwritten",
+      "writer": "D",
+      "polygon": [
+        [
+          977.6,
+          1009.7
+        ],
+        [
+          1158.6,
+          1010.1
+        ],
+        [
+          1158.6,
+          1047.1
+        ],
+        [
+          977.6,
+          1046.7
+        ]
+      ]
+    },
+    {
+      "field": "hours",
+      "row": 5,
+      "op_seq": 50,
+      "value": 0.9,
+      "written_as": "0.9",
+      "source": "handwritten",
+      "writer": "D",
+      "polygon": [
+        [
+          1271.6,
+          1015.4
+        ],
+        [
+          1339.6,
+          1015.5
+        ],
+        [
+          1339.6,
+          1046.5
+        ],
+        [
+          1271.6,
+          1046.4
+        ]
+      ]
+    },
+    {
+      "field": "qty_good",
+      "row": 5,
+      "op_seq": 50,
+      "value": 30,
+      "written_as": "30",
+      "source": "handwritten",
+      "writer": "D",
+      "polygon": [
+        [
+          1407.6,
+          1017.7
+        ],
+        [
+          1467.6,
+          1017.8
+        ],
+        [
+          1467.6,
+          1047.8
+        ],
+        [
+          1407.6,
+          1047.7
+        ]
+      ]
+    },
+    {
+      "field": "qty_scrap",
+      "row": 5,
+      "op_seq": 50,
+      "value": 0,
+      "written_as": "0",
+      "source": "handwritten",
+      "writer": "D",
+      "polygon": [
+        [
+          1554.6,
+          1016.0
+        ],
+        [
+          1586.6,
+          1016.1
+        ],
+        [
+          1586.6,
+          1044.1
+        ],
+        [
+          1554.6,
+          1044.0
+        ]
+      ]
+    },
+    {
+      "row": 5,
+      "op_seq": 50,
+      "field": "inspector",
+      "value": "Q14",
+      "written_as": "Q14",
+      "source": "stamp",
+      "polygon": [
+        [
+          1718.7,
+          1002.4
+        ],
+        [
+          1812.7,
+          1002.6
+        ],
+        [
+          1812.5,
+          1062.6
+        ],
+        [
+          1718.5,
+          1062.4
+        ]
+      ]
+    },
+    {
+      "field": "supervisor",
+      "value": "R. Mills",
+      "written_as": "R. Mills",
+      "source": "handwritten",
+      "writer": "B",
+      "polygon": [
+        [
+          110.5,
+          1506.8
+        ],
+        [
+          231.5,
+          1507.0
+        ],
+        [
+          231.4,
+          1542.0
+        ],
+        [
+          110.4,
+          1541.8
+        ]
+      ]
+    },
+    {
+      "field": "date_completed",
+      "value": "2026-12-16",
+      "written_as": "12/16",
+      "source": "handwritten",
+      "writer": "A",
+      "polygon": [
+        [
+          666.5,
+          1505.0
+        ],
+        [
+          767.5,
+          1505.2
+        ],
+        [
+          767.4,
+          1545.2
+        ],
+        [
+          666.4,
+          1545.0
+        ]
+      ]
+    },
+    {
+      "field": "total_hours",
+      "value": 9.5,
+      "written_as": "9.5",
+      "source": "handwritten",
+      "writer": "A",
+      "polygon": [
+        [
+          948.5,
+          1508.7
+        ],
+        [
+          1011.5,
+          1508.8
+        ],
+        [
+          1011.4,
+          1544.8
+        ],
+        [
+          948.4,
+          1544.7
+        ]
+      ]
+    },
+    {
+      "field": "coc_no",
+      "value": "CoC-48267",
+      "written_as": "CoC-48267",
+      "source": "handwritten",
+      "writer": "D",
+      "polygon": [
+        [
+          1339.5,
+          1510.5
+        ],
+        [
+          1544.5,
+          1511.0
+        ],
+        [
+          1544.4,
+          1543.0
+        ],
+        [
+          1339.4,
+          1542.5
+        ]
+      ]
+    }
+  ]
+}

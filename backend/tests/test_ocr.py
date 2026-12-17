@@ -2,10 +2,10 @@ import cv2
 import numpy as np
 import pytest
 
-from app.services.ocr import OcrPipeline
-from app.services.ocr.pipeline import reading_order
-from app.services.ocr.preprocess import InvalidImageError, load_image, preprocess
-from app.services.ocr.writers import cluster_writers
+from app.ocr import OcrPipeline
+from app.ocr.pipeline import reading_order
+from app.ocr.preprocess import InvalidImageError, load_image, preprocess
+from app.ocr.writers import cluster_writers
 
 from conftest import FakeEngine, LINES, make_page
 
@@ -37,7 +37,7 @@ def test_deskew_reduces_tilt():
         cv2.putText(img, "invoice routing sheet entry number", (80, y), cv2.FONT_HERSHEY_SIMPLEX, 1.8, (0, 0, 0), 3)
     rot = cv2.warpAffine(img, cv2.getRotationMatrix2D((700, 450), 5, 1.0), (1400, 900), borderValue=(255, 255, 255))
 
-    from app.services.ocr.preprocess import _estimate_skew
+    from app.ocr.preprocess import _estimate_skew
 
     before = _estimate_skew(cv2.cvtColor(rot, cv2.COLOR_BGR2GRAY))
     after = _estimate_skew(cv2.cvtColor(preprocess(rot, 2000).ocr_input, cv2.COLOR_BGR2GRAY))

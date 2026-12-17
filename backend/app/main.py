@@ -5,9 +5,9 @@ import uuid
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import documents, health
-from app.core.config import get_settings
-from app.core.logging import configure_logging
+from app.routers import documents, exports, health, job_data, operations, reconciliation, review, sales_orders, purchase_orders, po_matching, po_review
+from app.config import get_settings
+from app.logging_setup import configure_logging
 
 settings = get_settings()
 configure_logging(settings.log_level)
@@ -38,4 +38,14 @@ async def request_context(request: Request, call_next):
 
 
 app.include_router(health.router)
+app.include_router(exports.router, prefix="/api/v1")  # before documents: /documents/records.csv
 app.include_router(documents.router, prefix="/api/v1")
+app.include_router(documents.engines_router, prefix="/api/v1")
+app.include_router(job_data.router, prefix="/api/v1")
+app.include_router(reconciliation.router, prefix="/api/v1")
+app.include_router(review.router, prefix="/api/v1")
+app.include_router(operations.router, prefix="/api/v1")
+app.include_router(sales_orders.router, prefix="/api/v1")  # POC 2
+app.include_router(purchase_orders.router, prefix="/api/v1")
+app.include_router(po_matching.router, prefix="/api/v1")
+app.include_router(po_review.router, prefix="/api/v1")

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter></defs>
+  <g id="Page-04-Review-queue">
+  <rect width="1440" height="900" fill="#F4F4F5"/>
+  <rect width="240" height="900" fill="#0F172A"/>
+  <rect x="24" y="20" width="32" height="32" rx="9" fill="#6366F1"/>
+  <text x="40" y="41" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">DR</text>
+  <text x="68" y="33" font-size="16" font-weight="700" fill="#fff" text-anchor="start">DocReconcile</text>
+  <text x="68" y="49" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="start">Billing reconciliation</text>
+  <rect x="30" y="107" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="120" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Dashboard</text>
+  <rect x="30" y="151" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="164" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Inbox sync</text>
+  <rect x="30" y="195" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="208" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Documents</text>
+  <rect x="12" y="228" width="216" height="38" rx="9" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+  <rect x="12" y="236" width="3" height="22" rx="1.5" fill="#6366F1"/>
+  <rect x="30" y="239" width="16" height="16" rx="4" fill="none" stroke="#A5B4FC" stroke-width="1.8"/>
+  <text x="58" y="252" font-size="13.5" font-weight="600" fill="#FFFFFF" text-anchor="start">Review queue</text>
+  <rect x="30" y="283" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="296" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Audit &amp; metrics</text>
+  <rect x="16" y="820" width="208" height="64" rx="10" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="46" cy="852" r="16" fill="#6366F1"/>
+  <text x="46" y="857" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">AR</text>
+  <text x="72" y="849" font-size="13" font-weight="600" fill="#fff" text-anchor="start">Arjun</text>
+  <text x="72" y="866" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="start">Reviewer · Microsoft SSO</text>
+  <rect x="240" width="1200" height="64" fill="#FFFFFF"/>
+  <rect x="240" y="63" width="1200" height="1" fill="#E4E4E7"/>
+  <text x="272" y="28" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="start">Review / Billing exceptions</text>
+  <text x="272" y="50" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start">Review queue</text>
+  <rect x="1150" y="21" width="200" height="24" rx="12.0" fill="#ECFDF5"/><text x="1250.0" y="37.0" font-size="11" font-weight="600" fill="#047857" text-anchor="middle">Tenant-controlled · Local OCR</text>
+  <circle cx="1394" cy="32" r="16" fill="#E0E7FF"/>
+  <text x="1394" y="37" font-size="11" font-weight="700" fill="#4338CA" text-anchor="middle">AR</text>
+  <rect x="272" y="84" width="59.599999999999994" height="22" rx="11.0" fill="#FEF3C7"/><text x="301.8" y="99.0" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">7 open</text>
+  <text x="340" y="100" font-size="12.5" font-weight="500" fill="#71717A" text-anchor="start">Sorted by lowest confidence</text>
+  <rect x="272" y="124" width="300" height="746" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="292" y="158" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Exceptions</text>
+  <rect x="284" y="176" width="276" height="78" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+  <text x="300" y="204" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">Job 48213 · line 5</text>
+  <rect x="300" y="216" width="112.39999999999999" height="22" rx="11.0" fill="#FEE2E2"/><text x="356.2" y="231.0" font-size="10.5" font-weight="600" fill="#B91C1C" text-anchor="middle">Hours mismatch</text>
+  <rect x="284" y="266" width="276" height="78" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="300" y="294" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">Job 48213 · line 6</text>
+  <rect x="300" y="306" width="112.39999999999999" height="22" rx="11.0" fill="#FEE2E2"/><text x="356.2" y="321.0" font-size="10.5" font-weight="600" fill="#B91C1C" text-anchor="middle">Low confidence</text>
+  <rect x="284" y="356" width="276" height="78" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="300" y="384" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">Job 48207 · line 2</text>
+  <rect x="300" y="396" width="152.0" height="22" rx="11.0" fill="#FEE2E2"/><text x="376.0" y="411.0" font-size="10.5" font-weight="600" fill="#B91C1C" text-anchor="middle">Missing in job data</text>
+  <rect x="284" y="446" width="276" height="78" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="300" y="474" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">Job 48190 · line 4</text>
+  <rect x="300" y="486" width="119.0" height="22" rx="11.0" fill="#FEF3C7"/><text x="359.5" y="501.0" font-size="10.5" font-weight="600" fill="#B45309" text-anchor="middle">Duplicate entry</text>
+  <rect x="284" y="536" width="276" height="78" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="300" y="564" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">Job 48199 · line 1</text>
+  <rect x="300" y="576" width="132.2" height="22" rx="11.0" fill="#FEF3C7"/><text x="366.1" y="591.0" font-size="10.5" font-weight="600" fill="#B45309" text-anchor="middle">Implausible hours</text>
+  <rect x="596" y="124" width="400" height="746" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="620" y="158" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Source document</text>
+  <rect x="620" y="176" width="352" height="260" rx="8" fill="#F8FAFC" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="636" y="204" font-size="11" font-weight="700" fill="#94A3B8" text-anchor="start" letter-spacing="1.5">ROUTING SHEET · line 5</text>
+  <path d="M640 270 q7.0 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round"/>
+  <path d="M640 330 q7.0 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round"/>
+  <rect x="628" y="238" width="190" height="56" rx="6" fill="#EF4444" fill-opacity="0.08" stroke="#EF4444" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="826" y="258" width="44" height="18" rx="9.0" fill="#FEE2E2"/><text x="848.0" y="271.0" font-size="10" font-weight="600" fill="#B91C1C" text-anchor="middle">54%</text>
+  <text x="620" y="470" font-size="12" font-weight="600" fill="#64748B" text-anchor="start">OCR read</text>
+  <text x="620" y="496" font-size="24" font-weight="700" fill="#B91C1C" text-anchor="start">7.0 h</text>
+  <text x="620" y="540" font-size="12" font-weight="500" fill="#71717A" text-anchor="start">Confidence below threshold (60%)</text>
+  <text x="620" y="580" font-size="12" font-weight="600" fill="#64748B" text-anchor="start">Writer</text>
+  <rect x="620" y="590" width="64" height="22" rx="11.0" fill="#FEF3C7"/><text x="652.0" y="605.0" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">Hand 2</text>
+  <text x="620" y="650" font-size="12" font-weight="600" fill="#64748B" text-anchor="start">Source link</text>
+  <text x="620" y="672" font-size="12.5" font-weight="500" fill="#6366F1" text-anchor="start">routing_48213.jpg · polygon #5</text>
+  <rect x="1020" y="124" width="388" height="746" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="1044" y="158" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Compare with job data CSV</text>
+  <rect x="1290" y="140" width="82" height="22" rx="11.0" fill="#ECFDF5"/><text x="1331.0" y="155.0" font-size="10" font-weight="600" fill="#047857" text-anchor="middle">READ-ONLY</text>
+  <rect x="1044" y="176" width="340" height="36" rx="8" fill="#F8FAFC" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="1060" y="199" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">FIELD</text>
+  <text x="1160" y="199" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">ROUTING</text>
+  <text x="1270" y="199" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">JOB DATA CSV</text>
+  <rect x="1044" y="216" width="340" height="44" rx="8" fill="#FFFFFF" stroke="#F4F4F5" stroke-width="1"/>
+  <text x="1060" y="242" font-size="13" font-weight="600" fill="#52525B" text-anchor="start">Job #</text>
+  <text x="1160" y="242" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">48213</text>
+  <text x="1270" y="242" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">48213</text>
+  <rect x="1044" y="268" width="340" height="44" rx="8" fill="#FFFFFF" stroke="#F4F4F5" stroke-width="1"/>
+  <text x="1060" y="294" font-size="13" font-weight="600" fill="#52525B" text-anchor="start">Operation</text>
+  <text x="1160" y="294" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">OP 20</text>
+  <text x="1270" y="294" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">OP 20</text>
+  <rect x="1044" y="320" width="340" height="44" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <text x="1060" y="346" font-size="13" font-weight="600" fill="#52525B" text-anchor="start">Hours</text>
+  <text x="1160" y="346" font-size="13.5" font-weight="700" fill="#B91C1C" text-anchor="start">7.0</text>
+  <text x="1270" y="346" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">3.5</text>
+  <rect x="1044" y="372" width="340" height="44" rx="8" fill="#FFFFFF" stroke="#F4F4F5" stroke-width="1"/>
+  <text x="1060" y="398" font-size="13" font-weight="600" fill="#52525B" text-anchor="start">Qty</text>
+  <text x="1160" y="398" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">120</text>
+  <text x="1270" y="398" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">120</text>
+  <text x="1044" y="462" font-size="12.5" font-weight="600" fill="#B91C1C" text-anchor="start">Difference: +3.5 h on one operation</text>
+  <text x="1044" y="510" font-size="12" font-weight="600" fill="#64748B" text-anchor="start">Corrected value</text>
+  <rect x="1044" y="520" width="340" height="42" rx="10" fill="#FFFFFF" stroke="#6366F1" stroke-width="1.5"/>
+  <text x="1060" y="546" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">3.5</text>
+  <text x="1044" y="600" font-size="12" font-weight="600" fill="#64748B" text-anchor="start">Note (optional)</text>
+  <rect x="1044" y="610" width="340" height="70" rx="10" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1"/>
+  <text x="1060" y="636" font-size="13" font-weight="400" fill="#A1A1AA" text-anchor="start">Handwriting reads 3.5, not 7.0</text>
+  <rect x="1044" y="712" width="106" height="40" rx="10" fill="#16A34A" stroke="#16A34A" stroke-width="1"/><text x="1097.0" y="737.0" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Approve</text>
+  <rect x="1160" y="712" width="114" height="40" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1"/><text x="1217.0" y="737.0" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Correct</text>
+  <rect x="1284" y="712" width="100" height="40" rx="10" fill="#DC2626" stroke="#DC2626" stroke-width="1"/><text x="1334.0" y="737.0" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Reject</text>
+  <text x="1044" y="780" font-size="11.5" font-weight="400" fill="#71717A" text-anchor="start">Decision is saved with your name, time and the</text>
+  <text x="1044" y="796" font-size="11.5" font-weight="400" fill="#71717A" text-anchor="start">source reference in the audit log.</text>
+  </g>
+</svg>

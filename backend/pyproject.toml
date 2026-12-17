@@ -1,0 +1,9 @@
+[project]
+name = "docreconcile-backend"
+version = "0.1.0"
+description = "DocReconcile API and workers: handwritten document extraction and reconciliation"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

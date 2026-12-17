@@ -1,55 +1,58 @@
-import { useEffect } from "react";
-import DocumentList from "./components/DocumentList";
-import DocumentViewer from "./components/DocumentViewer";
-import UploadPanel from "./components/UploadPanel";
-import { clearError, fetchDocument, fetchDocuments } from "./store/documentsSlice";
-import { useAppDispatch, useAppSelector } from "./store";
-
-const POLL_MS = 2500;
+import { Navigate, Route, Routes } from "react-router-dom";
+import Toaster from "./components/Toast";
+import TopNav from "./components/TopNav";
+import OcrWorkbench from "./pages/OcrWorkbench";
+import AddSheets from "./pages/poc1/AddSheets";
+import Audit from "./pages/poc1/Audit";
+import Billing from "./pages/poc1/Billing";
+import Dashboard from "./pages/poc1/Dashboard";
+import JobData from "./pages/poc1/JobData";
+import Poc1Layout from "./pages/poc1/Poc1Layout";
+import ReviewQueue from "./pages/poc1/ReviewQueue";
+import RoutingDocuments from "./pages/poc1/RoutingDocuments";
+import Poc2AddPos from "./pages/poc2/AddPos";
+import Poc2Approved from "./pages/poc2/ApprovedOrders";
+import Poc2Audit from "./pages/poc2/Audit";
+import Poc2Reading from "./pages/poc2/CheckReading";
+import Poc2Layout from "./pages/poc2/Poc2Wizard";
+import Poc2Overview from "./pages/poc2/Overview";
+import Poc2Review from "./pages/poc2/Review";
+import SalesOrders from "./pages/poc2/SalesOrders";
 
 export default function App() {
-  const dispatch = useAppDispatch();
-  const { items, selectedId, selected, error } = useAppSelector((s) => s.documents);
-
-  useEffect(() => {
-    dispatch(fetchDocuments());
-  }, [dispatch]);
-
-  const selectedSummary = items.find((d) => d.id === selectedId);
-  const inFlight = items.some((d) => d.status === "pending" || d.status === "processing");
-
-  // Poll the list while anything is queued/processing.
-  useEffect(() => {
-    if (!inFlight) return;
-    const t = setInterval(() => dispatch(fetchDocuments()), POLL_MS);
-    return () => clearInterval(t);
-  }, [inFlight, dispatch]);
-
-  // Load line detail once the selected document finishes (or when selected).
-  const status = selectedSummary?.status;
-  useEffect(() => {
-    if (selectedId && (status === "completed" || status === "failed")) dispatch(fetchDocument(selectedId));
-  }, [selectedId, status, dispatch]);
-
   return (
-    <div className="layout">
-      <aside>
-        <h1>Handwriting OCR</h1>
-        <UploadPanel />
-        <DocumentList />
-      </aside>
-      <main>
-        {error && (
-          <div className="error" role="alert" onClick={() => dispatch(clearError())}>
-            {error} (click to dismiss)
-          </div>
-        )}
-        {selectedSummary ? (
-          <DocumentViewer summary={selectedSummary} detail={selected} />
-        ) : (
-          <p className="muted">Upload or select a document.</p>
-        )}
-      </main>
+    <div className="app">
+      <TopNav />
+      <Toaster />
+      <div className="app-body">
+        <Routes>
+          <Route path="/" element={<OcrWorkbench />} />
+          {/* data coming from outside the application: its own top-bar section, not a wizard step */}
+          <Route path="/job-data" element={<main className="page"><JobData /></main>} />
+          <Route path="/poc1" element={<Poc1Layout />}>
+            <Route index element={<Dashboard />} />
+            {/* the wizard steps, in order (see pages/poc1/Wizard.tsx) */}
+            <Route path="add" element={<AddSheets />} />
+            <Route path="documents" element={<RoutingDocuments />} />
+            <Route path="review" element={<ReviewQueue />} />
+            <Route path="billing" element={<Billing />} />
+            <Route path="audit" element={<Audit />} />
+            <Route path="inbox" element={<Navigate to="/poc1/add" replace />} />
+            <Route path="job-data" element={<Navigate to="/job-data" replace />} />
+          </Route>
+          {/* POC 2: purchase-order matching; the sales order CSV is data from outside, so also a top-bar section */}
+          <Route path="/sales-orders" element={<main className="page"><SalesOrders /></main>} />
+          <Route path="/poc2" element={<Poc2Layout />}>
+            <Route index element={<Poc2Overview />} />
+            <Route path="add" element={<Poc2AddPos />} />
+            <Route path="reading" element={<Poc2Reading />} />
+            <Route path="review" element={<Poc2Review />} />
+            <Route path="approved" element={<Poc2Approved />} />
+            <Route path="audit" element={<Poc2Audit />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
     </div>
   );
 }

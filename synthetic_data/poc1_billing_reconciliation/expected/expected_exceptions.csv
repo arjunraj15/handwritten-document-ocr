@@ -1,0 +1,21 @@
+exception_id,file,job_no,row,op_seq,field,sheet_value,job_data_value,exception_type,severity,expected_resolution,resolved_value
+A-001,routing_48185.jpg,48185,3,20,hours,2:15,2.25,UNIT_NORMALIZED,INFO,2:15 (h:mm) = 2.25 h; matches the job data,2.25
+A-002,routing_48185.jpg,48185,5,90,hours,45 min,0.75,UNIT_NORMALIZED,INFO,45 min = 0.75 h; matches the job data,0.75
+A-003,routing_48190.jpg,48190,6,30,hours,4.0 (repeat of row 2; sheet total for OP 30 = 8.0),4.0,DUPLICATE_ENTRY,ERROR,"Same op, date, operator, hours and qty as row 2. Bill once.",0.0
+A-004,routing_48199.jpg,48199,2,40,hours,26.0,2.6,IMPLAUSIBLE_HOURS,ERROR,26 h on one operation in one day exceeds a shift; decimal point likely missed,2.6
+A-005,routing_48199.jpg,48199,2,40,hours,26.0,2.6,HOURS_MISMATCH,ERROR,Reviewer corrects to time scan 2.6 h,2.6
+A-006,routing_48199.jpg,48199,3,20,hours,0.2,0.2,IMPLAUSIBLE_HOURS,ERROR,"0.2 h for 300 pcs (0.04 min/pc) vs 5.0 h estimate; sheet and scan agree, so check with shop",0.2
+A-007,routing_48207.jpg,48207,4,70,hours,3.0,(no scan),MISSED_SCAN,WARN,No time scan for OP 70. Accept the sheet value after confirming with the operator.,3.0
+A-008,routing_48207.jpg,48207,7,55,hours,1.5,(op not in job data),MISSING_IN_JOB_DATA,ERROR,OP 55 is not in the job's operation list. Reviewer decides; suggested: reject as non-billable internal rework.,0.0
+A-009,routing_48210.jpg,48210,,,job_no,48210,(no job 48210),JOB_NOT_FOUND,ERROR,"Suggest job 48201 (same customer, part DRW-2280 and qty); reviewer confirms",48201
+A-010,routing_48213.jpg,48213,2,20,hours,7.0,3.5,HOURS_MISMATCH,ERROR,Sheet 7.0 h vs job data 3.5 h. Reviewer corrects to 3.5.,3.5
+A-011,routing_48213.jpg,48213,2,20,qty_good,12O,120,AMBIGUOUS_CHARACTER,WARN,Written '12O' (letter O). Expect low confidence; value is 120.,120
+A-012,routing_48216.jpg,48216,2,30,qty_good,95,100,QTY_MISMATCH,ERROR,Sheet 95 good + 5 scrap; time scan 100 good. Reviewer accepts 95.,95
+A-013,routing_48220.jpg,48220,3,60,hours,~~4.5~~ 5.0,5,CORRECTION_ON_SHEET,WARN,"4.5 crossed out, 5.0 written beside it. Use 5.0 (matches the job data).",5.0
+A-014,routing_48220.jpg,48220,5,80,hours,6.0,6,LOW_CONTRAST_INK,WARN,Light pencil. Expect low confidence; value 6.0 matches the job data.,6.0
+A-015,routing_48224.jpg,48224,,,job_no,482?? (smudged),48224,JOB_REF_UNCLEAR,WARN,Smudge over last digits. Confirm 48224 from part SPK-1209 / customer.,48224
+A-016,routing_48224.jpg,48224,2,30,hours,(blank),3,MISSING_VALUE,ERROR,Hours left blank. time scan has 3.0 h; reviewer confirms.,3.0
+A-017,routing_48228.jpg,48228,3,60,hours,(row empty),2.5,MISSING_ON_ROUTING,WARN,Pre-printed OP 60 row left empty but the job data has a 2.5 h scan. Confirm with shop.,2.5
+A-018,routing_48231.jpg,48231,1,10,hours,l.7,1.7,AMBIGUOUS_CHARACTER,WARN,Written 'l.7' (lowercase L). Expect low confidence; value 1.7 matches the job data.,1.7
+A-019,routing_48231.jpg,48231,2,30,hours,S.5,5.5,AMBIGUOUS_CHARACTER,WARN,Written 'S.5' (S for 5). Expect low confidence; value 5.5 matches the job data.,5.5
+A-020,routing_48235.jpg,48235,2,30,hours,4.0 + 3.5,4.0 + 3.5,MULTI_DAY_SPLIT,INFO,"OP 30 on two days (4.0 + 3.5 = 7.5 h). Different dates and hours, so NOT a duplicate.",7.5

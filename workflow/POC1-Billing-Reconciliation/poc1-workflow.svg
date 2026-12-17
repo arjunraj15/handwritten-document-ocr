@@ -1,0 +1,646 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4920 2430" width="4920" height="2430" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#6366F1"/></marker>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.8" fill="#D4D4D8"/></pattern>
+  </defs>
+<rect width="4920" height="2430" fill="#E4E4E7"/><rect width="4920" height="2430" fill="url(#dots)"/>
+<text x="100" y="100" font-size="52" font-weight="700" fill="#0F172A" text-anchor="start">POC 1 — Time-and-Material Billing Reconciliation</text>
+<text x="100" y="150" font-size="24" font-weight="400" fill="#52525B" text-anchor="start">DocReconcile · Chouffani Air AI Enablement · 5 screens · documents arrive from a shared folder and are fetched with a sync button</text>
+<text x="100" y="190" font-size="20" font-weight="400" fill="#71717A" text-anchor="start">Each screen is a named group (Page-XX). The same screens are also exported as separate SVG files in /pages.</text>
+<text x="100" y="208" font-size="28" font-weight="700" fill="#334155" text-anchor="start">01 · Dashboard</text>
+<g id="Page-01-Dashboard" transform="translate(100,230)">
+  <rect width="1440" height="900" rx="6" fill="#FFFFFF"/>
+  <rect width="1440" height="900" fill="#F4F4F5"/>
+  <rect width="240" height="900" fill="#0F172A"/>
+  <rect x="24" y="20" width="32" height="32" rx="9" fill="#6366F1"/>
+  <text x="40" y="41" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">DR</text>
+  <text x="68" y="33" font-size="16" font-weight="700" fill="#fff" text-anchor="start">DocReconcile</text>
+  <text x="68" y="49" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="start">Billing reconciliation</text>
+  <rect x="12" y="96" width="216" height="38" rx="9" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+  <rect x="12" y="104" width="3" height="22" rx="1.5" fill="#6366F1"/>
+  <rect x="30" y="107" width="16" height="16" rx="4" fill="none" stroke="#A5B4FC" stroke-width="1.8"/>
+  <text x="58" y="120" font-size="13.5" font-weight="600" fill="#FFFFFF" text-anchor="start">Dashboard</text>
+  <rect x="30" y="151" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="164" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Inbox sync</text>
+  <rect x="30" y="195" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="208" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Documents</text>
+  <rect x="30" y="239" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="252" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Review queue</text>
+  <rect x="30" y="283" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="296" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Audit &amp; metrics</text>
+  <rect x="16" y="820" width="208" height="64" rx="10" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="46" cy="852" r="16" fill="#6366F1"/>
+  <text x="46" y="857" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">AR</text>
+  <text x="72" y="849" font-size="13" font-weight="600" fill="#fff" text-anchor="start">Arjun</text>
+  <text x="72" y="866" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="start">Reviewer · Microsoft SSO</text>
+  <rect x="240" width="1200" height="64" fill="#FFFFFF"/>
+  <rect x="240" y="63" width="1200" height="1" fill="#E4E4E7"/>
+  <text x="272" y="28" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="start">Home / Dashboard</text>
+  <text x="272" y="50" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start">Dashboard</text>
+  <rect x="1150" y="21" width="200" height="24" rx="12.0" fill="#ECFDF5"/><text x="1250.0" y="37.0" font-size="11" font-weight="600" fill="#047857" text-anchor="middle">Tenant-controlled · Local OCR</text>
+  <circle cx="1394" cy="32" r="16" fill="#E0E7FF"/>
+  <text x="1394" y="37" font-size="11" font-weight="700" fill="#4338CA" text-anchor="middle">AR</text>
+  <text x="1198" y="105" font-size="12" font-weight="500" fill="#71717A" text-anchor="end">Last sync 09:10 · 5 waiting</text>
+  <rect x="1208" y="84" width="200" height="38" rx="10" fill="#6366F1" stroke="#6366F1" stroke-width="1"/><text x="1308.0" y="108.0" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Fetch new documents</text>
+  <rect x="272" y="140" width="268" height="104" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <rect x="272" y="158" width="4" height="30" rx="2" fill="#6366F1"/>
+  <text x="292" y="174" font-size="12" font-weight="600" fill="#71717A" text-anchor="start">Routing sheets today</text>
+  <text x="292" y="212" font-size="30" font-weight="700" fill="#0F172A" text-anchor="start">24</text>
+  <text x="292" y="232" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="start">+5 vs yesterday</text>
+  <rect x="560" y="140" width="268" height="104" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <rect x="560" y="158" width="4" height="30" rx="2" fill="#EC4899"/>
+  <text x="580" y="174" font-size="12" font-weight="600" fill="#71717A" text-anchor="start">Awaiting review</text>
+  <text x="580" y="212" font-size="30" font-weight="700" fill="#0F172A" text-anchor="start">6</text>
+  <text x="580" y="232" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="start">2 older than 1 day</text>
+  <rect x="848" y="140" width="268" height="104" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <rect x="848" y="158" width="4" height="30" rx="2" fill="#F59E0B"/>
+  <text x="868" y="174" font-size="12" font-weight="600" fill="#71717A" text-anchor="start">Open exceptions</text>
+  <text x="868" y="212" font-size="30" font-weight="700" fill="#0F172A" text-anchor="start">7</text>
+  <text x="868" y="232" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="start">Hours, qty, missing job</text>
+  <rect x="1136" y="140" width="268" height="104" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <rect x="1136" y="158" width="4" height="30" rx="2" fill="#14B8A6"/>
+  <text x="1156" y="174" font-size="12" font-weight="600" fill="#71717A" text-anchor="start">Avg review time</text>
+  <text x="1156" y="212" font-size="30" font-weight="700" fill="#0F172A" text-anchor="start">2m 14s</text>
+  <text x="1156" y="232" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="start">Target: under 3m</text>
+  <rect x="272" y="270" width="780" height="600" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="296" y="304" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">Recent documents</text>
+  <text x="1028" y="304" font-size="12.5" font-weight="600" fill="#6366F1" text-anchor="end">View all</text>
+  <rect x="296" y="324" width="732" height="36" rx="8" fill="#F8FAFC" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="312" y="347" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">DOCUMENT</text>
+  <text x="560" y="347" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">STATUS</text>
+  <text x="740" y="347" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">CONFIDENCE</text>
+  <text x="880" y="347" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">ACTION</text>
+  <text x="312" y="392" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">routing_48213.jpg</text>
+  <rect x="560" y="376" width="99.19999999999999" height="22" rx="11.0" fill="#FCE7F3"/><text x="609.6" y="391.0" font-size="11" font-weight="600" fill="#BE185D" text-anchor="middle">Needs review</text>
+  <text x="740" y="392" font-size="13" font-weight="600" fill="#334155" text-anchor="start">74%</text>
+  <text x="880" y="392" font-size="13" font-weight="600" fill="#6366F1" text-anchor="start">Open →</text>
+  <rect x="296" y="408" width="732" height="1" fill="#F4F4F5"/>
+  <text x="312" y="456" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">routing_48207.jpg</text>
+  <rect x="560" y="440" width="79.4" height="22" rx="11.0" fill="#DCFCE7"/><text x="599.7" y="455.0" font-size="11" font-weight="600" fill="#15803D" text-anchor="middle">Completed</text>
+  <text x="740" y="456" font-size="13" font-weight="600" fill="#334155" text-anchor="start">94%</text>
+  <text x="880" y="456" font-size="13" font-weight="600" fill="#6366F1" text-anchor="start">Open →</text>
+  <rect x="296" y="472" width="732" height="1" fill="#F4F4F5"/>
+  <text x="312" y="520" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">routing_48199.jpg</text>
+  <rect x="560" y="504" width="86.0" height="22" rx="11.0" fill="#DBEAFE"/><text x="603.0" y="519.0" font-size="11" font-weight="600" fill="#1D4ED8" text-anchor="middle">Processing</text>
+  <text x="740" y="520" font-size="13" font-weight="600" fill="#334155" text-anchor="start">—</text>
+  <text x="880" y="520" font-size="13" font-weight="600" fill="#6366F1" text-anchor="start">Open →</text>
+  <rect x="296" y="536" width="732" height="1" fill="#F4F4F5"/>
+  <text x="312" y="584" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">routing_48203.jpg</text>
+  <rect x="560" y="568" width="79.4" height="22" rx="11.0" fill="#DCFCE7"/><text x="599.7" y="583.0" font-size="11" font-weight="600" fill="#15803D" text-anchor="middle">Completed</text>
+  <text x="740" y="584" font-size="13" font-weight="600" fill="#334155" text-anchor="start">97%</text>
+  <text x="880" y="584" font-size="13" font-weight="600" fill="#6366F1" text-anchor="start">Open →</text>
+  <rect x="296" y="600" width="732" height="1" fill="#F4F4F5"/>
+  <text x="312" y="648" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">routing_48190.jpg</text>
+  <rect x="560" y="632" width="59.599999999999994" height="22" rx="11.0" fill="#FEE2E2"/><text x="589.8" y="647.0" font-size="11" font-weight="600" fill="#B91C1C" text-anchor="middle">Failed</text>
+  <text x="740" y="648" font-size="13" font-weight="600" fill="#334155" text-anchor="start">—</text>
+  <text x="880" y="648" font-size="13" font-weight="600" fill="#6366F1" text-anchor="start">Open →</text>
+  <rect x="296" y="664" width="732" height="1" fill="#F4F4F5"/>
+  <text x="312" y="712" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">routing_48185.jpg</text>
+  <rect x="560" y="696" width="79.4" height="22" rx="11.0" fill="#DCFCE7"/><text x="599.7" y="711.0" font-size="11" font-weight="600" fill="#15803D" text-anchor="middle">Completed</text>
+  <text x="740" y="712" font-size="13" font-weight="600" fill="#334155" text-anchor="start">92%</text>
+  <text x="880" y="712" font-size="13" font-weight="600" fill="#6366F1" text-anchor="start">Open →</text>
+  <rect x="296" y="728" width="732" height="1" fill="#F4F4F5"/>
+  <text x="312" y="776" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">routing_48180.jpg</text>
+  <rect x="560" y="760" width="79.4" height="22" rx="11.0" fill="#DCFCE7"/><text x="599.7" y="775.0" font-size="11" font-weight="600" fill="#15803D" text-anchor="middle">Completed</text>
+  <text x="740" y="776" font-size="13" font-weight="600" fill="#334155" text-anchor="start">95%</text>
+  <text x="880" y="776" font-size="13" font-weight="600" fill="#6366F1" text-anchor="start">Open →</text>
+  <rect x="296" y="792" width="732" height="1" fill="#F4F4F5"/>
+  <rect x="1076" y="270" width="332" height="290" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="1100" y="304" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">Processing queue</text>
+  <text x="1100" y="344" font-size="13" font-weight="500" fill="#334155" text-anchor="start">Pending</text>
+  <text x="1384" y="344" font-size="13" font-weight="700" fill="#0F172A" text-anchor="end">3</text>
+  <rect x="1100" y="354" width="284" height="8" rx="4" fill="#F4F4F5" stroke="#F4F4F5" stroke-width="1"/>
+  <rect x="1100" y="354" width="20.285714285714285" height="8" rx="4" fill="#F59E0B" stroke="#F59E0B" stroke-width="1"/>
+  <text x="1100" y="396" font-size="13" font-weight="500" fill="#334155" text-anchor="start">Processing</text>
+  <text x="1384" y="396" font-size="13" font-weight="700" fill="#0F172A" text-anchor="end">1</text>
+  <rect x="1100" y="406" width="284" height="8" rx="4" fill="#F4F4F5" stroke="#F4F4F5" stroke-width="1"/>
+  <rect x="1100" y="406" width="12" height="8" rx="4" fill="#3B82F6" stroke="#3B82F6" stroke-width="1"/>
+  <text x="1100" y="448" font-size="13" font-weight="500" fill="#334155" text-anchor="start">Completed</text>
+  <text x="1384" y="448" font-size="13" font-weight="700" fill="#0F172A" text-anchor="end">38</text>
+  <rect x="1100" y="458" width="284" height="8" rx="4" fill="#F4F4F5" stroke="#F4F4F5" stroke-width="1"/>
+  <rect x="1100" y="458" width="256.95238095238096" height="8" rx="4" fill="#22C55E" stroke="#22C55E" stroke-width="1"/>
+  <text x="1100" y="500" font-size="13" font-weight="500" fill="#334155" text-anchor="start">Failed</text>
+  <text x="1384" y="500" font-size="13" font-weight="700" fill="#0F172A" text-anchor="end">1</text>
+  <rect x="1100" y="510" width="284" height="8" rx="4" fill="#F4F4F5" stroke="#F4F4F5" stroke-width="1"/>
+  <rect x="1100" y="510" width="12" height="8" rx="4" fill="#EF4444" stroke="#EF4444" stroke-width="1"/>
+  <rect x="1076" y="584" width="332" height="286" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="1100" y="618" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">Progress</text>
+  <text x="1100" y="650" font-size="13" font-weight="600" fill="#0F172A" text-anchor="start">Hours saved vs baseline</text>
+  <rect x="1100" y="662" width="284" height="10" rx="5" fill="#E0E7FF" stroke="#E0E7FF" stroke-width="1"/>
+  <rect x="1100" y="662" width="190" height="10" rx="5" fill="#6366F1" stroke="#6366F1" stroke-width="1"/>
+  <text x="1100" y="692" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="start">67% (goal 50%+)</text>
+  <text x="1100" y="730" font-size="13" font-weight="600" fill="#0F172A" text-anchor="start">Exceptions reviewed</text>
+  <rect x="1100" y="742" width="284" height="10" rx="5" fill="#E0E7FF" stroke="#E0E7FF" stroke-width="1"/>
+  <rect x="1100" y="742" width="200" height="10" rx="5" fill="#6366F1" stroke="#6366F1" stroke-width="1"/>
+  <text x="1100" y="772" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="start">71% of 45</text>
+  <text x="1100" y="812" font-size="11" font-weight="400" fill="#A1A1AA" text-anchor="start">Mock figures, replaced by approved baselines</text>
+</g>
+<text x="1740" y="208" font-size="28" font-weight="700" fill="#334155" text-anchor="start">02 · Inbox sync</text>
+<g id="Page-02-Inbox-sync" transform="translate(1740,230)">
+  <rect width="1440" height="900" rx="6" fill="#FFFFFF"/>
+  <rect width="1440" height="900" fill="#F4F4F5"/>
+  <rect width="240" height="900" fill="#0F172A"/>
+  <rect x="24" y="20" width="32" height="32" rx="9" fill="#6366F1"/>
+  <text x="40" y="41" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">DR</text>
+  <text x="68" y="33" font-size="16" font-weight="700" fill="#fff" text-anchor="start">DocReconcile</text>
+  <text x="68" y="49" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="start">Billing reconciliation</text>
+  <rect x="30" y="107" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="120" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Dashboard</text>
+  <rect x="12" y="140" width="216" height="38" rx="9" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+  <rect x="12" y="148" width="3" height="22" rx="1.5" fill="#6366F1"/>
+  <rect x="30" y="151" width="16" height="16" rx="4" fill="none" stroke="#A5B4FC" stroke-width="1.8"/>
+  <text x="58" y="164" font-size="13.5" font-weight="600" fill="#FFFFFF" text-anchor="start">Inbox sync</text>
+  <rect x="30" y="195" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="208" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Documents</text>
+  <rect x="30" y="239" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="252" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Review queue</text>
+  <rect x="30" y="283" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="296" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Audit &amp; metrics</text>
+  <rect x="16" y="820" width="208" height="64" rx="10" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="46" cy="852" r="16" fill="#6366F1"/>
+  <text x="46" y="857" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">AR</text>
+  <text x="72" y="849" font-size="13" font-weight="600" fill="#fff" text-anchor="start">Arjun</text>
+  <text x="72" y="866" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="start">Reviewer · Microsoft SSO</text>
+  <rect x="240" width="1200" height="64" fill="#FFFFFF"/>
+  <rect x="240" y="63" width="1200" height="1" fill="#E4E4E7"/>
+  <text x="272" y="28" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="start">Home / Inbox sync</text>
+  <text x="272" y="50" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start">Inbox sync</text>
+  <rect x="1150" y="21" width="200" height="24" rx="12.0" fill="#ECFDF5"/><text x="1250.0" y="37.0" font-size="11" font-weight="600" fill="#047857" text-anchor="middle">Tenant-controlled · Local OCR</text>
+  <circle cx="1394" cy="32" r="16" fill="#E0E7FF"/>
+  <text x="1394" y="37" font-size="11" font-weight="700" fill="#4338CA" text-anchor="middle">AR</text>
+  <rect x="272" y="100" width="1136" height="124" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <path d="M296 130 h14 l5 6 h20 a4 4 0 0 1 4 4 v22 a4 4 0 0 1 -4 4 h-39 a4 4 0 0 1 -4 -4 v-28 a4 4 0 0 1 4 -4 z" fill="#E0E7FF" stroke="#6366F1" stroke-width="1.6"/>
+  <text x="352" y="138" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="1">WATCHED FOLDER</text>
+  <text x="352" y="162" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">\\fileserver\chouffani\inbox</text>
+  <rect x="352" y="176" width="130" height="24" rx="12.0" fill="#E0E7FF"/><text x="417.0" y="192.0" font-size="11" font-weight="600" fill="#4338CA" text-anchor="middle">/routing-sheets</text>
+  <rect x="492" y="176" width="220" height="24" rx="12.0" fill="#F4F4F5"/><text x="602.0" y="192.0" font-size="11" font-weight="600" fill="#52525B" text-anchor="middle">Files dropped by the source app</text>
+  <text x="836" y="138" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="1">LAST SYNC</text>
+  <text x="836" y="164" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">09:10 today</text>
+  <text x="980" y="138" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="1">WAITING IN FOLDER</text>
+  <text x="980" y="164" font-size="16" font-weight="700" fill="#B45309" text-anchor="start">5 files</text>
+  <rect x="1164" y="138" width="220" height="48" rx="10" fill="#6366F1" stroke="#6366F1" stroke-width="1"/><text x="1274.0" y="167.0" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Fetch new documents</text>
+  <text x="1274" y="124" font-size="11" font-weight="500" fill="#71717A" text-anchor="middle">Manual trigger</text>
+  <rect x="272" y="244" width="1136" height="112" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="296" y="274" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Current run</text>
+  <rect x="390" y="258" width="66.19999999999999" height="22" rx="11.0" fill="#DBEAFE"/><text x="423.1" y="273.0" font-size="11" font-weight="600" fill="#1D4ED8" text-anchor="middle">Running</text>
+  <rect x="346" y="313" width="223" height="3" rx="1.5" fill="#22C55E"/>
+  <circle cx="330" cy="314" r="13" fill="#22C55E"/>
+  <text x="330" y="319" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+  <text x="354" y="311" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">Scan folder</text>
+  <text x="354" y="328" font-size="11.5" font-weight="400" fill="#71717A" text-anchor="start">5 files found</text>
+  <rect x="601" y="313" width="223" height="3" rx="1.5" fill="#22C55E"/>
+  <circle cx="585" cy="314" r="13" fill="#22C55E"/>
+  <text x="585" y="319" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+  <text x="609" y="311" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">Detect new</text>
+  <text x="609" y="328" font-size="11.5" font-weight="400" fill="#71717A" text-anchor="start">4 new · 1 duplicate</text>
+  <rect x="856" y="313" width="223" height="3" rx="1.5" fill="#E4E4E7"/>
+  <circle cx="840" cy="314" r="13" fill="#6366F1"/>
+  <text x="840" y="319" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="864" y="311" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">Download</text>
+  <text x="864" y="328" font-size="11.5" font-weight="400" fill="#71717A" text-anchor="start">3 of 4 copied</text>
+  <rect x="1111" y="313" width="223" height="3" rx="1.5" fill="#E4E4E7"/>
+  <circle cx="1095" cy="314" r="13" fill="#E4E4E7"/>
+  <text x="1095" y="319" font-size="12" font-weight="700" fill="#71717A" text-anchor="middle">4</text>
+  <text x="1119" y="311" font-size="13" font-weight="700" fill="#A1A1AA" text-anchor="start">Validate</text>
+  <text x="1119" y="328" font-size="11.5" font-weight="400" fill="#71717A" text-anchor="start">Decode image / PDF</text>
+  <circle cx="1350" cy="314" r="13" fill="#E4E4E7"/>
+  <text x="1350" y="319" font-size="12" font-weight="700" fill="#71717A" text-anchor="middle">5</text>
+  <text x="1374" y="311" font-size="13" font-weight="700" fill="#A1A1AA" text-anchor="start">Queue for OCR</text>
+  <text x="1374" y="328" font-size="11.5" font-weight="400" fill="#71717A" text-anchor="start">Pipeline starts</text>
+  <rect x="272" y="376" width="1136" height="332" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="296" y="410" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">Files found in folder</text>
+  <text x="1384" y="410" font-size="12" font-weight="500" fill="#71717A" text-anchor="end">Documents arrive from the source application</text>
+  <rect x="296" y="424" width="1088" height="36" rx="8" fill="#F8FAFC" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="312" y="447" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">FILE</text>
+  <text x="620" y="447" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">SIZE</text>
+  <text x="760" y="447" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">MODIFIED</text>
+  <text x="920" y="447" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">RESULT</text>
+  <text x="312" y="487" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">routing_48213.jpg</text>
+  <text x="620" y="487" font-size="13" font-weight="500" fill="#52525B" text-anchor="start">1.8 MB</text>
+  <text x="760" y="487" font-size="13" font-weight="500" fill="#52525B" text-anchor="start">09:02</text>
+  <rect x="920" y="471" width="150" height="22" rx="11.0" fill="#DCFCE7"/><text x="995.0" y="486.0" font-size="11" font-weight="600" fill="#15803D" text-anchor="middle">Downloaded</text>
+  <text x="1384" y="487" font-size="12" font-weight="500" fill="#15803D" text-anchor="end">Queued → /processed</text>
+  <rect x="296" y="504" width="1088" height="1" fill="#F4F4F5"/>
+  <text x="312" y="525" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">routing_48199.jpg</text>
+  <text x="620" y="525" font-size="13" font-weight="500" fill="#52525B" text-anchor="start">2.1 MB</text>
+  <text x="760" y="525" font-size="13" font-weight="500" fill="#52525B" text-anchor="start">09:05</text>
+  <rect x="920" y="509" width="150" height="22" rx="11.0" fill="#DBEAFE"/><text x="995.0" y="524.0" font-size="11" font-weight="600" fill="#1D4ED8" text-anchor="middle">Downloading…</text>
+  <rect x="296" y="542" width="1088" height="1" fill="#F4F4F5"/>
+  <text x="312" y="563" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">routing_48203.jpg</text>
+  <text x="620" y="563" font-size="13" font-weight="500" fill="#52525B" text-anchor="start">1.7 MB</text>
+  <text x="760" y="563" font-size="13" font-weight="500" fill="#52525B" text-anchor="start">09:06</text>
+  <rect x="920" y="547" width="150" height="22" rx="11.0" fill="#FEF3C7"/><text x="995.0" y="562.0" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">New</text>
+  <rect x="296" y="580" width="1088" height="1" fill="#F4F4F5"/>
+  <text x="312" y="601" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">routing_48210.jpg</text>
+  <text x="620" y="601" font-size="13" font-weight="500" fill="#52525B" text-anchor="start">2.0 MB</text>
+  <text x="760" y="601" font-size="13" font-weight="500" fill="#52525B" text-anchor="start">09:06</text>
+  <rect x="920" y="585" width="150" height="22" rx="11.0" fill="#FEF3C7"/><text x="995.0" y="600.0" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">New</text>
+  <rect x="296" y="618" width="1088" height="1" fill="#F4F4F5"/>
+  <text x="312" y="639" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">routing_48207.jpg</text>
+  <text x="620" y="639" font-size="13" font-weight="500" fill="#52525B" text-anchor="start">1.9 MB</text>
+  <text x="760" y="639" font-size="13" font-weight="500" fill="#52525B" text-anchor="start">08:41</text>
+  <rect x="920" y="623" width="150" height="22" rx="11.0" fill="#F4F4F5"/><text x="995.0" y="638.0" font-size="11" font-weight="600" fill="#52525B" text-anchor="middle">Duplicate, skipped</text>
+  <rect x="296" y="656" width="1088" height="1" fill="#F4F4F5"/>
+  <text x="312" y="677" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">scan_0091.tiff</text>
+  <text x="620" y="677" font-size="13" font-weight="500" fill="#52525B" text-anchor="start">0 KB</text>
+  <text x="760" y="677" font-size="13" font-weight="500" fill="#52525B" text-anchor="start">09:07</text>
+  <rect x="920" y="661" width="150" height="22" rx="11.0" fill="#FEE2E2"/><text x="995.0" y="676.0" font-size="11" font-weight="600" fill="#B91C1C" text-anchor="middle">Invalid file</text>
+  <text x="1384" y="677" font-size="12" font-weight="500" fill="#B91C1C" text-anchor="end">Moved to /failed</text>
+  <rect x="296" y="694" width="1088" height="1" fill="#F4F4F5"/>
+  <rect x="272" y="728" width="1136" height="142" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="296" y="762" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">Sync history</text>
+  <rect x="296" y="776" width="1088" height="36" rx="8" fill="#F8FAFC" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="312" y="799" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">TIME</text>
+  <text x="430" y="799" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">TRIGGERED BY</text>
+  <text x="620" y="799" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">FOUND</text>
+  <text x="730" y="799" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">NEW</text>
+  <text x="830" y="799" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">FAILED</text>
+  <text x="940" y="799" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">NEXT STEP</text>
+  <text x="312" y="835" font-size="12.5" font-weight="500" fill="#71717A" text-anchor="start">09:10</text>
+  <text x="430" y="835" font-size="13" font-weight="600" fill="#0F172A" text-anchor="start">Arjun (manual)</text>
+  <text x="620" y="835" font-size="13" font-weight="600" fill="#0F172A" text-anchor="start">5</text>
+  <text x="730" y="835" font-size="13" font-weight="600" fill="#0F172A" text-anchor="start">4</text>
+  <text x="830" y="835" font-size="13" font-weight="600" fill="#B91C1C" text-anchor="start">1</text>
+  <text x="940" y="835" font-size="12.5" font-weight="500" fill="#6366F1" text-anchor="start">OCR pipeline running</text>
+  <text x="312" y="859" font-size="12.5" font-weight="500" fill="#71717A" text-anchor="start">08:30</text>
+  <text x="430" y="859" font-size="13" font-weight="600" fill="#0F172A" text-anchor="start">Dana (manual)</text>
+  <text x="620" y="859" font-size="13" font-weight="600" fill="#0F172A" text-anchor="start">3</text>
+  <text x="730" y="859" font-size="13" font-weight="600" fill="#0F172A" text-anchor="start">3</text>
+  <text x="830" y="859" font-size="13" font-weight="600" fill="#0F172A" text-anchor="start">0</text>
+  <text x="940" y="859" font-size="12.5" font-weight="500" fill="#6366F1" text-anchor="start">Completed</text>
+</g>
+<text x="3380" y="208" font-size="28" font-weight="700" fill="#334155" text-anchor="start">03 · Document viewer</text>
+<g id="Page-03-Document-viewer" transform="translate(3380,230)">
+  <rect width="1440" height="900" rx="6" fill="#FFFFFF"/>
+  <rect width="1440" height="900" fill="#F4F4F5"/>
+  <rect width="240" height="900" fill="#0F172A"/>
+  <rect x="24" y="20" width="32" height="32" rx="9" fill="#6366F1"/>
+  <text x="40" y="41" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">DR</text>
+  <text x="68" y="33" font-size="16" font-weight="700" fill="#fff" text-anchor="start">DocReconcile</text>
+  <text x="68" y="49" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="start">Billing reconciliation</text>
+  <rect x="30" y="107" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="120" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Dashboard</text>
+  <rect x="30" y="151" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="164" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Inbox sync</text>
+  <rect x="12" y="184" width="216" height="38" rx="9" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+  <rect x="12" y="192" width="3" height="22" rx="1.5" fill="#6366F1"/>
+  <rect x="30" y="195" width="16" height="16" rx="4" fill="none" stroke="#A5B4FC" stroke-width="1.8"/>
+  <text x="58" y="208" font-size="13.5" font-weight="600" fill="#FFFFFF" text-anchor="start">Documents</text>
+  <rect x="30" y="239" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="252" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Review queue</text>
+  <rect x="30" y="283" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="296" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Audit &amp; metrics</text>
+  <rect x="16" y="820" width="208" height="64" rx="10" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="46" cy="852" r="16" fill="#6366F1"/>
+  <text x="46" y="857" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">AR</text>
+  <text x="72" y="849" font-size="13" font-weight="600" fill="#fff" text-anchor="start">Arjun</text>
+  <text x="72" y="866" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="start">Reviewer · Microsoft SSO</text>
+  <rect x="240" width="1200" height="64" fill="#FFFFFF"/>
+  <rect x="240" y="63" width="1200" height="1" fill="#E4E4E7"/>
+  <text x="272" y="28" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="start">Documents / routing_48213.jpg</text>
+  <text x="272" y="50" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start">Document viewer</text>
+  <rect x="1150" y="21" width="200" height="24" rx="12.0" fill="#ECFDF5"/><text x="1250.0" y="37.0" font-size="11" font-weight="600" fill="#047857" text-anchor="middle">Tenant-controlled · Local OCR</text>
+  <circle cx="1394" cy="32" r="16" fill="#E0E7FF"/>
+  <text x="1394" y="37" font-size="11" font-weight="700" fill="#4338CA" text-anchor="middle">AR</text>
+  <rect x="272" y="84" width="79.4" height="22" rx="11.0" fill="#DCFCE7"/><text x="311.7" y="99.0" font-size="11" font-weight="600" fill="#15803D" text-anchor="middle">Completed</text>
+  <text x="364" y="100" font-size="12.5" font-weight="500" fill="#71717A" text-anchor="start">8 lines · 2 handwriting styles · 3 need review</text>
+  <rect x="272" y="124" width="600" height="746" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="300" y="162" font-size="15" font-weight="700" fill="#94A3B8" text-anchor="start" letter-spacing="2">ROUTING SHEET</text>
+  <text x="300" y="182" font-size="12" font-weight="400" fill="#CBD5E1" text-anchor="start">Job No. ______   Date ______</text>
+  <rect x="300" y="256" width="520" height="1" fill="#E4E4E7"/>
+  <path d="M316 238 q7.0 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round"/>
+  <rect x="304" y="212" width="170" height="42" rx="6" fill="#6366F1" fill-opacity="0.07" stroke="#6366F1" stroke-width="1.6"/>
+  <rect x="480" y="218" width="44" height="18" rx="9.0" fill="#DCFCE7"/><text x="502.0" y="231.0" font-size="10" font-weight="600" fill="#15803D" text-anchor="middle">98%</text>
+  <rect x="300" y="320" width="520" height="1" fill="#E4E4E7"/>
+  <path d="M316 302 q7.0 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round"/>
+  <rect x="304" y="276" width="268" height="42" rx="6" fill="#6366F1" fill-opacity="0.07" stroke="#6366F1" stroke-width="1.6"/>
+  <rect x="578" y="282" width="44" height="18" rx="9.0" fill="#DCFCE7"/><text x="600.0" y="295.0" font-size="10" font-weight="600" fill="#15803D" text-anchor="middle">96%</text>
+  <rect x="300" y="384" width="520" height="1" fill="#E4E4E7"/>
+  <path d="M316 366 q7.0 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round"/>
+  <rect x="304" y="340" width="170" height="42" rx="6" fill="#6366F1" fill-opacity="0.07" stroke="#6366F1" stroke-width="1.6"/>
+  <rect x="480" y="346" width="44" height="18" rx="9.0" fill="#DCFCE7"/><text x="502.0" y="359.0" font-size="10" font-weight="600" fill="#15803D" text-anchor="middle">91%</text>
+  <rect x="300" y="448" width="520" height="1" fill="#E4E4E7"/>
+  <path d="M316 430 q7.0 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round"/>
+  <rect x="304" y="404" width="198" height="42" rx="6" fill="#6366F1" fill-opacity="0.07" stroke="#6366F1" stroke-width="1.6"/>
+  <rect x="508" y="410" width="44" height="18" rx="9.0" fill="#DCFCE7"/><text x="530.0" y="423.0" font-size="10" font-weight="600" fill="#15803D" text-anchor="middle">88%</text>
+  <rect x="300" y="512" width="520" height="1" fill="#E4E4E7"/>
+  <path d="M316 494 q7.0 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round"/>
+  <rect x="304" y="468" width="170" height="42" rx="6" fill="#EF4444" fill-opacity="0.07" stroke="#EF4444" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <rect x="480" y="474" width="44" height="18" rx="9.0" fill="#FEE2E2"/><text x="502.0" y="487.0" font-size="10" font-weight="600" fill="#B91C1C" text-anchor="middle">54%</text>
+  <rect x="300" y="576" width="520" height="1" fill="#E4E4E7"/>
+  <path d="M316 558 q7.0 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round"/>
+  <rect x="304" y="532" width="198" height="42" rx="6" fill="#EF4444" fill-opacity="0.07" stroke="#EF4444" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <rect x="508" y="538" width="44" height="18" rx="9.0" fill="#FEE2E2"/><text x="530.0" y="551.0" font-size="10" font-weight="600" fill="#B91C1C" text-anchor="middle">41%</text>
+  <rect x="300" y="640" width="520" height="1" fill="#E4E4E7"/>
+  <path d="M316 622 q7.0 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round"/>
+  <rect x="304" y="596" width="212" height="42" rx="6" fill="#F59E0B" fill-opacity="0.07" stroke="#F59E0B" stroke-width="1.6"/>
+  <rect x="522" y="602" width="44" height="18" rx="9.0" fill="#DCFCE7"/><text x="544.0" y="615.0" font-size="10" font-weight="600" fill="#15803D" text-anchor="middle">93%</text>
+  <rect x="300" y="704" width="520" height="1" fill="#E4E4E7"/>
+  <path d="M316 686 q7.0 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round"/>
+  <rect x="304" y="660" width="170" height="42" rx="6" fill="#6366F1" fill-opacity="0.07" stroke="#6366F1" stroke-width="1.6"/>
+  <rect x="480" y="666" width="44" height="18" rx="9.0" fill="#DCFCE7"/><text x="502.0" y="679.0" font-size="10" font-weight="600" fill="#15803D" text-anchor="middle">89%</text>
+  <rect x="896" y="124" width="512" height="746" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="920" y="158" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">Extracted lines</text>
+  <text x="1384" y="158" font-size="12" font-weight="500" fill="#71717A" text-anchor="end">Sort: reading order</text>
+  <rect x="920" y="176" width="464" height="36" rx="8" fill="#F8FAFC" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="936" y="199" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">#</text>
+  <text x="972" y="199" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">TEXT</text>
+  <text x="1130" y="199" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">CONF.</text>
+  <text x="1220" y="199" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">WRITER</text>
+  <text x="1310" y="199" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">FLAG</text>
+  <text x="936" y="246" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="start">1</text>
+  <text x="972" y="246" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">48213</text>
+  <rect x="1130" y="230" width="52" height="22" rx="11.0" fill="#DCFCE7"/><text x="1156.0" y="245.0" font-size="11" font-weight="600" fill="#15803D" text-anchor="middle">98%</text>
+  <rect x="1220" y="230" width="60" height="22" rx="11.0" fill="#E0E7FF"/><text x="1250.0" y="245.0" font-size="11" font-weight="600" fill="#4338CA" text-anchor="middle">Hand 1</text>
+  <text x="1310" y="246" font-size="12" font-weight="600" fill="#15803D" text-anchor="start">OK</text>
+  <text x="936" y="302" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="start">2</text>
+  <text x="972" y="302" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">OP 20 Deburr</text>
+  <rect x="1130" y="286" width="52" height="22" rx="11.0" fill="#DCFCE7"/><text x="1156.0" y="301.0" font-size="11" font-weight="600" fill="#15803D" text-anchor="middle">96%</text>
+  <rect x="1220" y="286" width="60" height="22" rx="11.0" fill="#E0E7FF"/><text x="1250.0" y="301.0" font-size="11" font-weight="600" fill="#4338CA" text-anchor="middle">Hand 1</text>
+  <text x="1310" y="302" font-size="12" font-weight="600" fill="#15803D" text-anchor="start">OK</text>
+  <text x="936" y="358" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="start">3</text>
+  <text x="972" y="358" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">3.5 h</text>
+  <rect x="1130" y="342" width="52" height="22" rx="11.0" fill="#DCFCE7"/><text x="1156.0" y="357.0" font-size="11" font-weight="600" fill="#15803D" text-anchor="middle">91%</text>
+  <rect x="1220" y="342" width="60" height="22" rx="11.0" fill="#E0E7FF"/><text x="1250.0" y="357.0" font-size="11" font-weight="600" fill="#4338CA" text-anchor="middle">Hand 1</text>
+  <text x="1310" y="358" font-size="12" font-weight="600" fill="#15803D" text-anchor="start">OK</text>
+  <text x="936" y="414" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="start">4</text>
+  <text x="972" y="414" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">QTY 120</text>
+  <rect x="1130" y="398" width="52" height="22" rx="11.0" fill="#FEF3C7"/><text x="1156.0" y="413.0" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">88%</text>
+  <rect x="1220" y="398" width="60" height="22" rx="11.0" fill="#E0E7FF"/><text x="1250.0" y="413.0" font-size="11" font-weight="600" fill="#4338CA" text-anchor="middle">Hand 1</text>
+  <text x="1310" y="414" font-size="12" font-weight="600" fill="#15803D" text-anchor="start">OK</text>
+  <rect x="920" y="442" width="464" height="46" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="936" y="470" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="start">5</text>
+  <text x="972" y="470" font-size="14" font-weight="600" fill="#B91C1C" text-anchor="start">7.0 h</text>
+  <rect x="1130" y="454" width="52" height="22" rx="11.0" fill="#FEE2E2"/><text x="1156.0" y="469.0" font-size="11" font-weight="600" fill="#B91C1C" text-anchor="middle">54%</text>
+  <rect x="1220" y="454" width="60" height="22" rx="11.0" fill="#FEF3C7"/><text x="1250.0" y="469.0" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">Hand 2</text>
+  <text x="1310" y="470" font-size="12" font-weight="600" fill="#BE185D" text-anchor="start">Review</text>
+  <rect x="920" y="498" width="464" height="46" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
+  <text x="936" y="526" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="start">6</text>
+  <text x="972" y="526" font-size="14" font-weight="600" fill="#B91C1C" text-anchor="start">QTY 12O</text>
+  <rect x="1130" y="510" width="52" height="22" rx="11.0" fill="#FEE2E2"/><text x="1156.0" y="525.0" font-size="11" font-weight="600" fill="#B91C1C" text-anchor="middle">41%</text>
+  <rect x="1220" y="510" width="60" height="22" rx="11.0" fill="#FEF3C7"/><text x="1250.0" y="525.0" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">Hand 2</text>
+  <text x="1310" y="526" font-size="12" font-weight="600" fill="#BE185D" text-anchor="start">Review</text>
+  <text x="936" y="582" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="start">7</text>
+  <text x="972" y="582" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">R. Mills</text>
+  <rect x="1130" y="566" width="52" height="22" rx="11.0" fill="#DCFCE7"/><text x="1156.0" y="581.0" font-size="11" font-weight="600" fill="#15803D" text-anchor="middle">93%</text>
+  <rect x="1220" y="566" width="60" height="22" rx="11.0" fill="#FEF3C7"/><text x="1250.0" y="581.0" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">Hand 2</text>
+  <text x="1310" y="582" font-size="12" font-weight="600" fill="#15803D" text-anchor="start">OK</text>
+  <text x="936" y="638" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="start">8</text>
+  <text x="972" y="638" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">11/04</text>
+  <rect x="1130" y="622" width="52" height="22" rx="11.0" fill="#FEF3C7"/><text x="1156.0" y="637.0" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">89%</text>
+  <rect x="1220" y="622" width="60" height="22" rx="11.0" fill="#E0E7FF"/><text x="1250.0" y="637.0" font-size="11" font-weight="600" fill="#4338CA" text-anchor="middle">Hand 1</text>
+  <text x="1310" y="638" font-size="12" font-weight="600" fill="#15803D" text-anchor="start">OK</text>
+  <rect x="920" y="790" width="220" height="40" rx="10" fill="#6366F1" stroke="#6366F1" stroke-width="1"/><text x="1030.0" y="815.0" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Send to reconciliation (A)</text>
+  <rect x="1152" y="790" width="232" height="40" rx="10" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1"/><text x="1268.0" y="815.0" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">Match to quote (B)</text>
+</g>
+<text x="3380" y="1368" font-size="28" font-weight="700" fill="#334155" text-anchor="start">04 · Review queue</text>
+<g id="Page-04-Review-queue" transform="translate(3380,1390)">
+  <rect width="1440" height="900" rx="6" fill="#FFFFFF"/>
+  <rect width="1440" height="900" fill="#F4F4F5"/>
+  <rect width="240" height="900" fill="#0F172A"/>
+  <rect x="24" y="20" width="32" height="32" rx="9" fill="#6366F1"/>
+  <text x="40" y="41" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">DR</text>
+  <text x="68" y="33" font-size="16" font-weight="700" fill="#fff" text-anchor="start">DocReconcile</text>
+  <text x="68" y="49" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="start">Billing reconciliation</text>
+  <rect x="30" y="107" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="120" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Dashboard</text>
+  <rect x="30" y="151" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="164" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Inbox sync</text>
+  <rect x="30" y="195" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="208" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Documents</text>
+  <rect x="12" y="228" width="216" height="38" rx="9" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+  <rect x="12" y="236" width="3" height="22" rx="1.5" fill="#6366F1"/>
+  <rect x="30" y="239" width="16" height="16" rx="4" fill="none" stroke="#A5B4FC" stroke-width="1.8"/>
+  <text x="58" y="252" font-size="13.5" font-weight="600" fill="#FFFFFF" text-anchor="start">Review queue</text>
+  <rect x="30" y="283" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="296" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Audit &amp; metrics</text>
+  <rect x="16" y="820" width="208" height="64" rx="10" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="46" cy="852" r="16" fill="#6366F1"/>
+  <text x="46" y="857" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">AR</text>
+  <text x="72" y="849" font-size="13" font-weight="600" fill="#fff" text-anchor="start">Arjun</text>
+  <text x="72" y="866" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="start">Reviewer · Microsoft SSO</text>
+  <rect x="240" width="1200" height="64" fill="#FFFFFF"/>
+  <rect x="240" y="63" width="1200" height="1" fill="#E4E4E7"/>
+  <text x="272" y="28" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="start">Review / Billing exceptions</text>
+  <text x="272" y="50" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start">Review queue</text>
+  <rect x="1150" y="21" width="200" height="24" rx="12.0" fill="#ECFDF5"/><text x="1250.0" y="37.0" font-size="11" font-weight="600" fill="#047857" text-anchor="middle">Tenant-controlled · Local OCR</text>
+  <circle cx="1394" cy="32" r="16" fill="#E0E7FF"/>
+  <text x="1394" y="37" font-size="11" font-weight="700" fill="#4338CA" text-anchor="middle">AR</text>
+  <rect x="272" y="84" width="59.599999999999994" height="22" rx="11.0" fill="#FEF3C7"/><text x="301.8" y="99.0" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">7 open</text>
+  <text x="340" y="100" font-size="12.5" font-weight="500" fill="#71717A" text-anchor="start">Sorted by lowest confidence</text>
+  <rect x="272" y="124" width="300" height="746" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="292" y="158" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Exceptions</text>
+  <rect x="284" y="176" width="276" height="78" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+  <text x="300" y="204" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">Job 48213 · line 5</text>
+  <rect x="300" y="216" width="112.39999999999999" height="22" rx="11.0" fill="#FEE2E2"/><text x="356.2" y="231.0" font-size="10.5" font-weight="600" fill="#B91C1C" text-anchor="middle">Hours mismatch</text>
+  <rect x="284" y="266" width="276" height="78" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="300" y="294" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">Job 48213 · line 6</text>
+  <rect x="300" y="306" width="112.39999999999999" height="22" rx="11.0" fill="#FEE2E2"/><text x="356.2" y="321.0" font-size="10.5" font-weight="600" fill="#B91C1C" text-anchor="middle">Low confidence</text>
+  <rect x="284" y="356" width="276" height="78" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="300" y="384" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">Job 48207 · line 2</text>
+  <rect x="300" y="396" width="152.0" height="22" rx="11.0" fill="#FEE2E2"/><text x="376.0" y="411.0" font-size="10.5" font-weight="600" fill="#B91C1C" text-anchor="middle">Missing in job data</text>
+  <rect x="284" y="446" width="276" height="78" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="300" y="474" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">Job 48190 · line 4</text>
+  <rect x="300" y="486" width="119.0" height="22" rx="11.0" fill="#FEF3C7"/><text x="359.5" y="501.0" font-size="10.5" font-weight="600" fill="#B45309" text-anchor="middle">Duplicate entry</text>
+  <rect x="284" y="536" width="276" height="78" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="300" y="564" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">Job 48199 · line 1</text>
+  <rect x="300" y="576" width="132.2" height="22" rx="11.0" fill="#FEF3C7"/><text x="366.1" y="591.0" font-size="10.5" font-weight="600" fill="#B45309" text-anchor="middle">Implausible hours</text>
+  <rect x="596" y="124" width="400" height="746" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="620" y="158" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Source document</text>
+  <rect x="620" y="176" width="352" height="260" rx="8" fill="#F8FAFC" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="636" y="204" font-size="11" font-weight="700" fill="#94A3B8" text-anchor="start" letter-spacing="1.5">ROUTING SHEET · line 5</text>
+  <path d="M640 270 q7.0 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round"/>
+  <path d="M640 330 q7.0 -5 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round"/>
+  <rect x="628" y="238" width="190" height="56" rx="6" fill="#EF4444" fill-opacity="0.08" stroke="#EF4444" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="826" y="258" width="44" height="18" rx="9.0" fill="#FEE2E2"/><text x="848.0" y="271.0" font-size="10" font-weight="600" fill="#B91C1C" text-anchor="middle">54%</text>
+  <text x="620" y="470" font-size="12" font-weight="600" fill="#64748B" text-anchor="start">OCR read</text>
+  <text x="620" y="496" font-size="24" font-weight="700" fill="#B91C1C" text-anchor="start">7.0 h</text>
+  <text x="620" y="540" font-size="12" font-weight="500" fill="#71717A" text-anchor="start">Confidence below threshold (60%)</text>
+  <text x="620" y="580" font-size="12" font-weight="600" fill="#64748B" text-anchor="start">Writer</text>
+  <rect x="620" y="590" width="64" height="22" rx="11.0" fill="#FEF3C7"/><text x="652.0" y="605.0" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">Hand 2</text>
+  <text x="620" y="650" font-size="12" font-weight="600" fill="#64748B" text-anchor="start">Source link</text>
+  <text x="620" y="672" font-size="12.5" font-weight="500" fill="#6366F1" text-anchor="start">routing_48213.jpg · polygon #5</text>
+  <rect x="1020" y="124" width="388" height="746" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="1044" y="158" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Compare with job data CSV</text>
+  <rect x="1290" y="140" width="82" height="22" rx="11.0" fill="#ECFDF5"/><text x="1331.0" y="155.0" font-size="10" font-weight="600" fill="#047857" text-anchor="middle">READ-ONLY</text>
+  <rect x="1044" y="176" width="340" height="36" rx="8" fill="#F8FAFC" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="1060" y="199" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">FIELD</text>
+  <text x="1160" y="199" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">ROUTING</text>
+  <text x="1270" y="199" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">JOB DATA CSV</text>
+  <rect x="1044" y="216" width="340" height="44" rx="8" fill="#FFFFFF" stroke="#F4F4F5" stroke-width="1"/>
+  <text x="1060" y="242" font-size="13" font-weight="600" fill="#52525B" text-anchor="start">Job #</text>
+  <text x="1160" y="242" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">48213</text>
+  <text x="1270" y="242" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">48213</text>
+  <rect x="1044" y="268" width="340" height="44" rx="8" fill="#FFFFFF" stroke="#F4F4F5" stroke-width="1"/>
+  <text x="1060" y="294" font-size="13" font-weight="600" fill="#52525B" text-anchor="start">Operation</text>
+  <text x="1160" y="294" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">OP 20</text>
+  <text x="1270" y="294" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">OP 20</text>
+  <rect x="1044" y="320" width="340" height="44" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <text x="1060" y="346" font-size="13" font-weight="600" fill="#52525B" text-anchor="start">Hours</text>
+  <text x="1160" y="346" font-size="13.5" font-weight="700" fill="#B91C1C" text-anchor="start">7.0</text>
+  <text x="1270" y="346" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">3.5</text>
+  <rect x="1044" y="372" width="340" height="44" rx="8" fill="#FFFFFF" stroke="#F4F4F5" stroke-width="1"/>
+  <text x="1060" y="398" font-size="13" font-weight="600" fill="#52525B" text-anchor="start">Qty</text>
+  <text x="1160" y="398" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">120</text>
+  <text x="1270" y="398" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">120</text>
+  <text x="1044" y="462" font-size="12.5" font-weight="600" fill="#B91C1C" text-anchor="start">Difference: +3.5 h on one operation</text>
+  <text x="1044" y="510" font-size="12" font-weight="600" fill="#64748B" text-anchor="start">Corrected value</text>
+  <rect x="1044" y="520" width="340" height="42" rx="10" fill="#FFFFFF" stroke="#6366F1" stroke-width="1.5"/>
+  <text x="1060" y="546" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">3.5</text>
+  <text x="1044" y="600" font-size="12" font-weight="600" fill="#64748B" text-anchor="start">Note (optional)</text>
+  <rect x="1044" y="610" width="340" height="70" rx="10" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1"/>
+  <text x="1060" y="636" font-size="13" font-weight="400" fill="#A1A1AA" text-anchor="start">Handwriting reads 3.5, not 7.0</text>
+  <rect x="1044" y="712" width="106" height="40" rx="10" fill="#16A34A" stroke="#16A34A" stroke-width="1"/><text x="1097.0" y="737.0" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Approve</text>
+  <rect x="1160" y="712" width="114" height="40" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1"/><text x="1217.0" y="737.0" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Correct</text>
+  <rect x="1284" y="712" width="100" height="40" rx="10" fill="#DC2626" stroke="#DC2626" stroke-width="1"/><text x="1334.0" y="737.0" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Reject</text>
+  <text x="1044" y="780" font-size="11.5" font-weight="400" fill="#71717A" text-anchor="start">Decision is saved with your name, time and the</text>
+  <text x="1044" y="796" font-size="11.5" font-weight="400" fill="#71717A" text-anchor="start">source reference in the audit log.</text>
+</g>
+<text x="1740" y="1368" font-size="28" font-weight="700" fill="#334155" text-anchor="start">05 · Audit and metrics</text>
+<g id="Page-05-Audit-and-metrics" transform="translate(1740,1390)">
+  <rect width="1440" height="900" rx="6" fill="#FFFFFF"/>
+  <rect width="1440" height="900" fill="#F4F4F5"/>
+  <rect width="240" height="900" fill="#0F172A"/>
+  <rect x="24" y="20" width="32" height="32" rx="9" fill="#6366F1"/>
+  <text x="40" y="41" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">DR</text>
+  <text x="68" y="33" font-size="16" font-weight="700" fill="#fff" text-anchor="start">DocReconcile</text>
+  <text x="68" y="49" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="start">Billing reconciliation</text>
+  <rect x="30" y="107" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="120" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Dashboard</text>
+  <rect x="30" y="151" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="164" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Inbox sync</text>
+  <rect x="30" y="195" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="208" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Documents</text>
+  <rect x="30" y="239" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="252" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Review queue</text>
+  <rect x="12" y="272" width="216" height="38" rx="9" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+  <rect x="12" y="280" width="3" height="22" rx="1.5" fill="#6366F1"/>
+  <rect x="30" y="283" width="16" height="16" rx="4" fill="none" stroke="#A5B4FC" stroke-width="1.8"/>
+  <text x="58" y="296" font-size="13.5" font-weight="600" fill="#FFFFFF" text-anchor="start">Audit &amp; metrics</text>
+  <rect x="16" y="820" width="208" height="64" rx="10" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="46" cy="852" r="16" fill="#6366F1"/>
+  <text x="46" y="857" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">AR</text>
+  <text x="72" y="849" font-size="13" font-weight="600" fill="#fff" text-anchor="start">Arjun</text>
+  <text x="72" y="866" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="start">Reviewer · Microsoft SSO</text>
+  <rect x="240" width="1200" height="64" fill="#FFFFFF"/>
+  <rect x="240" y="63" width="1200" height="1" fill="#E4E4E7"/>
+  <text x="272" y="28" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="start">Governance / Audit &amp; metrics</text>
+  <text x="272" y="50" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start">Audit &amp; metrics</text>
+  <rect x="1150" y="21" width="200" height="24" rx="12.0" fill="#ECFDF5"/><text x="1250.0" y="37.0" font-size="11" font-weight="600" fill="#047857" text-anchor="middle">Tenant-controlled · Local OCR</text>
+  <circle cx="1394" cy="32" r="16" fill="#E0E7FF"/>
+  <text x="1394" y="37" font-size="11" font-weight="700" fill="#4338CA" text-anchor="middle">AR</text>
+  <rect x="1226" y="84" width="182" height="38" rx="10" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1"/><text x="1317.0" y="108.0" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">Export report</text>
+  <rect x="272" y="140" width="268" height="104" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <rect x="272" y="158" width="4" height="30" rx="2" fill="#22C55E"/>
+  <text x="292" y="174" font-size="12" font-weight="600" fill="#71717A" text-anchor="start">Billing-day hours saved</text>
+  <text x="292" y="212" font-size="30" font-weight="700" fill="#0F172A" text-anchor="start">67%</text>
+  <text x="292" y="232" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="start">Target 50%+</text>
+  <rect x="560" y="140" width="268" height="104" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <rect x="560" y="158" width="4" height="30" rx="2" fill="#14B8A6"/>
+  <text x="580" y="174" font-size="12" font-weight="600" fill="#71717A" text-anchor="start">Exceptions caught</text>
+  <text x="580" y="212" font-size="30" font-weight="700" fill="#0F172A" text-anchor="start">45</text>
+  <text x="580" y="232" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="start">Last 4 weeks</text>
+  <rect x="848" y="140" width="268" height="104" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <rect x="848" y="158" width="4" height="30" rx="2" fill="#6366F1"/>
+  <text x="868" y="174" font-size="12" font-weight="600" fill="#71717A" text-anchor="start">Active users</text>
+  <text x="868" y="212" font-size="30" font-weight="700" fill="#0F172A" text-anchor="start">4</text>
+  <text x="868" y="232" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="start">Includes non-champions</text>
+  <rect x="1136" y="140" width="268" height="104" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <rect x="1136" y="158" width="4" height="30" rx="2" fill="#EF4444"/>
+  <text x="1156" y="174" font-size="12" font-weight="600" fill="#71717A" text-anchor="start">Unapproved writes</text>
+  <text x="1156" y="212" font-size="30" font-weight="700" fill="#0F172A" text-anchor="start">0</text>
+  <text x="1156" y="232" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="start">Required: zero</text>
+  <rect x="272" y="270" width="560" height="330" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="296" y="304" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">Reconciliation time per billing day</text>
+  <text x="296" y="324" font-size="12" font-weight="400" fill="#71717A" text-anchor="start">Hours, baseline vs AI-assisted (mock data)</text>
+  <rect x="330" y="352" width="480" height="1" fill="#F4F4F5"/>
+  <text x="318" y="356" font-size="10.5" font-weight="500" fill="#A1A1AA" text-anchor="end">8</text>
+  <rect x="330" y="398" width="480" height="1" fill="#F4F4F5"/>
+  <text x="318" y="402" font-size="10.5" font-weight="500" fill="#A1A1AA" text-anchor="end">6</text>
+  <rect x="330" y="444" width="480" height="1" fill="#F4F4F5"/>
+  <text x="318" y="448" font-size="10.5" font-weight="500" fill="#A1A1AA" text-anchor="end">4</text>
+  <rect x="330" y="490" width="480" height="1" fill="#F4F4F5"/>
+  <text x="318" y="494" font-size="10.5" font-weight="500" fill="#A1A1AA" text-anchor="end">2</text>
+  <rect x="330" y="536" width="480" height="1" fill="#F4F4F5"/>
+  <text x="318" y="540" font-size="10.5" font-weight="500" fill="#A1A1AA" text-anchor="end">0</text>
+  <rect x="360" y="363.5" width="36" height="172.5" rx="4" fill="#CBD5E1" stroke="none" stroke-width="1"/>
+  <rect x="402" y="462.4" width="36" height="73.60000000000001" rx="4" fill="#6366F1" stroke="none" stroke-width="1"/>
+  <text x="399" y="560" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="middle">Week 1</text>
+  <rect x="472" y="375.0" width="36" height="161.0" rx="4" fill="#CBD5E1" stroke="none" stroke-width="1"/>
+  <rect x="514" y="476.2" width="36" height="59.800000000000004" rx="4" fill="#6366F1" stroke="none" stroke-width="1"/>
+  <text x="511" y="560" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="middle">Week 2</text>
+  <rect x="584" y="352.0" width="36" height="184.0" rx="4" fill="#CBD5E1" stroke="none" stroke-width="1"/>
+  <rect x="626" y="480.8" width="36" height="55.199999999999996" rx="4" fill="#6366F1" stroke="none" stroke-width="1"/>
+  <text x="623" y="560" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="middle">Week 3</text>
+  <rect x="696" y="379.6" width="36" height="156.4" rx="4" fill="#CBD5E1" stroke="none" stroke-width="1"/>
+  <rect x="738" y="485.4" width="36" height="50.6" rx="4" fill="#6366F1" stroke="none" stroke-width="1"/>
+  <text x="735" y="560" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="middle">Week 4</text>
+  <rect x="560" y="574" width="10" height="10" rx="2" fill="#CBD5E1" stroke="none" stroke-width="1"/>
+  <text x="576" y="583" font-size="11" font-weight="500" fill="#52525B" text-anchor="start">Baseline</text>
+  <rect x="650" y="574" width="10" height="10" rx="2" fill="#6366F1" stroke="none" stroke-width="1"/>
+  <text x="666" y="583" font-size="11" font-weight="500" fill="#52525B" text-anchor="start">AI-assisted</text>
+  <rect x="856" y="270" width="552" height="330" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="880" y="304" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">Exceptions by type</text>
+  <text x="880" y="350" font-size="13" font-weight="500" fill="#334155" text-anchor="start">Low confidence</text>
+  <rect x="1040" y="338" width="300" height="14" rx="7" fill="#F4F4F5" stroke="none" stroke-width="1"/>
+  <rect x="1040" y="338" width="300.0" height="14" rx="7" fill="#EF4444" stroke="none" stroke-width="1"/>
+  <text x="1384" y="350" font-size="13" font-weight="700" fill="#0F172A" text-anchor="end">18</text>
+  <text x="880" y="400" font-size="13" font-weight="500" fill="#334155" text-anchor="start">Hours mismatch</text>
+  <rect x="1040" y="388" width="300" height="14" rx="7" fill="#F4F4F5" stroke="none" stroke-width="1"/>
+  <rect x="1040" y="388" width="200.0" height="14" rx="7" fill="#F59E0B" stroke="none" stroke-width="1"/>
+  <text x="1384" y="400" font-size="13" font-weight="700" fill="#0F172A" text-anchor="end">12</text>
+  <text x="880" y="450" font-size="13" font-weight="500" fill="#334155" text-anchor="start">Missing in job data</text>
+  <rect x="1040" y="438" width="300" height="14" rx="7" fill="#F4F4F5" stroke="none" stroke-width="1"/>
+  <rect x="1040" y="438" width="133.33333333333331" height="14" rx="7" fill="#3B82F6" stroke="none" stroke-width="1"/>
+  <text x="1384" y="450" font-size="13" font-weight="700" fill="#0F172A" text-anchor="end">8</text>
+  <text x="880" y="500" font-size="13" font-weight="500" fill="#334155" text-anchor="start">Duplicate</text>
+  <rect x="1040" y="488" width="300" height="14" rx="7" fill="#F4F4F5" stroke="none" stroke-width="1"/>
+  <rect x="1040" y="488" width="66.66666666666666" height="14" rx="7" fill="#8B5CF6" stroke="none" stroke-width="1"/>
+  <text x="1384" y="500" font-size="13" font-weight="700" fill="#0F172A" text-anchor="end">4</text>
+  <text x="880" y="550" font-size="13" font-weight="500" fill="#334155" text-anchor="start">Implausible hours</text>
+  <rect x="1040" y="538" width="300" height="14" rx="7" fill="#F4F4F5" stroke="none" stroke-width="1"/>
+  <rect x="1040" y="538" width="50.0" height="14" rx="7" fill="#14B8A6" stroke="none" stroke-width="1"/>
+  <text x="1384" y="550" font-size="13" font-weight="700" fill="#0F172A" text-anchor="end">3</text>
+  <rect x="272" y="620" width="1136" height="250" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="296" y="654" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">Audit log</text>
+  <text x="1384" y="654" font-size="12" font-weight="500" fill="#71717A" text-anchor="end">Retention set in Design</text>
+  <rect x="296" y="668" width="1088" height="36" rx="8" fill="#F8FAFC" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="312" y="691" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">TIME</text>
+  <text x="430" y="691" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">USER</text>
+  <text x="540" y="691" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">VALUE</text>
+  <text x="720" y="691" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">SOURCE</text>
+  <text x="940" y="691" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">DECISION</text>
+  <text x="1100" y="691" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">NOTE</text>
+  <text x="312" y="731" font-size="12.5" font-weight="500" fill="#71717A" text-anchor="start">09:26</text>
+  <text x="430" y="731" font-size="13" font-weight="600" fill="#0F172A" text-anchor="start">Arjun</text>
+  <text x="540" y="731" font-size="13" font-weight="600" fill="#0F172A" text-anchor="start">Hours 7.0 → 3.5</text>
+  <text x="720" y="731" font-size="12.5" font-weight="500" fill="#6366F1" text-anchor="start">routing_48213.jpg #5</text>
+  <rect x="940" y="715" width="84" height="22" rx="11.0" fill="#FEF3C7"/><text x="982.0" y="730.0" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">Corrected</text>
+  <text x="1100" y="731" font-size="12.5" font-weight="400" fill="#52525B" text-anchor="start">Hand 2 misread</text>
+  <rect x="296" y="750" width="1088" height="1" fill="#F4F4F5"/>
+  <text x="312" y="775" font-size="12.5" font-weight="500" fill="#71717A" text-anchor="start">09:24</text>
+  <text x="430" y="775" font-size="13" font-weight="600" fill="#0F172A" text-anchor="start">Arjun</text>
+  <text x="540" y="775" font-size="13" font-weight="600" fill="#0F172A" text-anchor="start">Qty 120</text>
+  <text x="720" y="775" font-size="12.5" font-weight="500" fill="#6366F1" text-anchor="start">routing_48213.jpg #4</text>
+  <rect x="940" y="759" width="84" height="22" rx="11.0" fill="#DCFCE7"/><text x="982.0" y="774.0" font-size="11" font-weight="600" fill="#15803D" text-anchor="middle">Approved</text>
+  <text x="1100" y="775" font-size="12.5" font-weight="400" fill="#52525B" text-anchor="start">—</text>
+  <rect x="296" y="794" width="1088" height="1" fill="#F4F4F5"/>
+  <text x="312" y="819" font-size="12.5" font-weight="500" fill="#71717A" text-anchor="start">09:19</text>
+  <text x="430" y="819" font-size="13" font-weight="600" fill="#0F172A" text-anchor="start">Dana</text>
+  <text x="540" y="819" font-size="13" font-weight="600" fill="#0F172A" text-anchor="start">Job 48207 line 2</text>
+  <text x="720" y="819" font-size="12.5" font-weight="500" fill="#6366F1" text-anchor="start">routing_48207.jpg #2</text>
+  <rect x="940" y="803" width="84" height="22" rx="11.0" fill="#FEE2E2"/><text x="982.0" y="818.0" font-size="11" font-weight="600" fill="#B91C1C" text-anchor="middle">Rejected</text>
+  <text x="1100" y="819" font-size="12.5" font-weight="400" fill="#52525B" text-anchor="start">Not in job data</text>
+  <rect x="296" y="838" width="1088" height="1" fill="#F4F4F5"/>
+</g>
+<path d="M1552 680 H1728" fill="none" stroke="#6366F1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1555.0" y="656" width="170" height="44" rx="22" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2"/><text x="1640.0" y="686" font-size="20" font-weight="600" fill="#4338CA" text-anchor="middle">Open inbox</text>
+<path d="M3192 680 H3368" fill="none" stroke="#6366F1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="3177.0" y="656" width="206" height="44" rx="22" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2"/><text x="3280.0" y="686" font-size="20" font-weight="600" fill="#4338CA" text-anchor="middle">Fetch + OCR done</text>
+<path d="M4100 1142 V1378" fill="none" stroke="#6366F1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="3938.0" y="1236" width="324" height="44" rx="22" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2"/><text x="4100" y="1266" font-size="20" font-weight="600" fill="#4338CA" text-anchor="middle">Send to reconciliation</text>
+<path d="M3368 1840 H3192" fill="none" stroke="#6366F1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="3177.0" y="1816" width="206" height="44" rx="22" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="2"/><text x="3280.0" y="1846" font-size="20" font-weight="600" fill="#4338CA" text-anchor="middle">Decisions logged</text>
+</svg>

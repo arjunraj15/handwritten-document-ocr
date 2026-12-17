@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { toast } from "../components/Toast";
 import { ApiError, api } from "../api/client";
-import type { DocumentDetail, DocumentPage, DocumentSummary } from "../api/types";
+import type { DocumentDetail, DocumentPage, DocumentSummary, EngineId } from "../api/types";
 
 interface DocumentsState {
   items: DocumentSummary[];
@@ -46,18 +47,38 @@ export const fetchDocument = createAsyncThunk<DocumentDetail, string, { rejectVa
   },
 );
 
-export const uploadDocument = createAsyncThunk<DocumentSummary, File, { rejectValue: string }>(
+export const uploadDocument = createAsyncThunk<
+  DocumentSummary,
+  File | { file: File; engine?: EngineId; model?: string | null },
+  { rejectValue: string }
+>(
   "documents/upload",
-  async (file, { rejectWithValue }) => {
+  async (arg, { rejectWithValue }) => {
+    const { file, engine, model } = arg instanceof File ? { file: arg, engine: undefined, model: undefined } : arg;
     try {
       const form = new FormData();
       form.append("file", file);
-      return (await api.post<DocumentSummary>("/documents", form, { timeout: 120_000 })).data;
+      const params = engine ? { engine, ...(engine === "vlm" && model ? { model } : {}) } : undefined;
+      return (await api.post<DocumentSummary>("/documents", form, { params, timeout: 120_000 })).data;
     } catch (e) {
       return rejectWithValue(message(e));
     }
   },
 );
+
+/** Queue a finished document again, optionally with the other extraction workflow. */
+export const reprocessDocument = createAsyncThunk<
+  DocumentSummary,
+  { id: string; engine: EngineId; model?: string | null },
+  { rejectValue: string }
+>("documents/reprocess", async ({ id, engine, model }, { rejectWithValue }) => {
+  try {
+    const params = { engine, ...(engine === "vlm" && model ? { model } : {}) };
+    return (await api.post<DocumentSummary>(`/documents/${id}/reprocess`, null, { params })).data;
+  } catch (e) {
+    return rejectWithValue(message(e));
+  }
+});
 
 export const deleteDocument = createAsyncThunk<string, string, { rejectValue: string }>(
   "documents/delete",
@@ -112,14 +133,24 @@ const slice = createSlice({
         s.total += 1;
         s.selectedId = a.payload.id;
         s.selected = null;
+        toast.success(`${a.payload.filename} uploaded, reading started`);
       })
       .addCase(uploadDocument.rejected, (s, a) => {
         s.uploading = false;
         s.error = a.payload ?? "Upload failed";
       })
+      .addCase(reprocessDocument.fulfilled, (s, a) => {
+        s.items = s.items.map((d) => (d.id === a.payload.id ? a.payload : d));
+        if (s.selected?.id === a.payload.id) s.selected = null;
+        toast.success(`Re-reading ${a.payload.filename}`);
+      })
+      .addCase(reprocessDocument.rejected, (s, a) => {
+        s.error = a.payload ?? "Could not re-run the document";
+      })
       .addCase(deleteDocument.fulfilled, (s, a) => {
         s.items = s.items.filter((d) => d.id !== a.payload);
         s.total = Math.max(0, s.total - 1);
+        toast.success("Document deleted");
         if (s.selectedId === a.payload) {
           s.selectedId = null;
           s.selected = null;

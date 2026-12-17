@@ -3,8 +3,8 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import create_engine
 
-from app.core.config import get_settings
-from app.db.session import Base
+from app.config import get_settings
+from app.db import Base
 from app import models  # noqa: F401  (register tables)
 
 config = context.config

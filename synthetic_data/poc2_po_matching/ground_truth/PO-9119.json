@@ -1,0 +1,410 @@
+{
+  "file": "purchase_orders/PO-9119.jpg",
+  "document_type": "purchase_order",
+  "set": "full",
+  "image_size": [
+    1700,
+    2200
+  ],
+  "po_id": "PO-9119",
+  "quote_on_po": "QT-2119",
+  "quote_compared_with": "QT-2119",
+  "quote_exists_in_sales_orders": true,
+  "customer": "Halcyon Aviation",
+  "scenario": "Clean match on a poor fax copy: pencil, rotated, speckled. Tests the reader, not the rules.",
+  "scan_effects": {
+    "angle": 1.9,
+    "blur": 0.8,
+    "noise": 0.05,
+    "speckle": 1400,
+    "fax": true
+  },
+  "writers_on_page": {
+    "C": "Comic style, graphite pencil"
+  },
+  "header": {
+    "po_no": "PO-9119",
+    "quote_no": "QT-2119",
+    "po_date": "2026-12-13",
+    "terms": "Net 30"
+  },
+  "lines": [
+    {
+      "po_line": 1,
+      "so_line": 1,
+      "part_no": "PN-15",
+      "results": [],
+      "flags": []
+    },
+    {
+      "po_line": 2,
+      "so_line": 2,
+      "part_no": "PN-08",
+      "results": [],
+      "flags": []
+    }
+  ],
+  "expected_exceptions": [],
+  "fields": [
+    {
+      "field": "po_no",
+      "value": "PO-9119",
+      "written_as": "PO-9119",
+      "source": "handwritten",
+      "writer": "C",
+      "polygon": [
+        [
+          73.1,
+          330.3
+        ],
+        [
+          214.0,
+          325.7
+        ],
+        [
+          215.1,
+          360.6
+        ],
+        [
+          74.2,
+          365.3
+        ]
+      ]
+    },
+    {
+      "field": "quote_no",
+      "value": "QT-2119",
+      "written_as": "QT-2119",
+      "source": "handwritten",
+      "writer": "C",
+      "polygon": [
+        [
+          513.8,
+          315.7
+        ],
+        [
+          656.7,
+          311.0
+        ],
+        [
+          658.0,
+          350.0
+        ],
+        [
+          515.1,
+          354.7
+        ]
+      ]
+    },
+    {
+      "field": "po_date",
+      "value": "2026-12-13",
+      "written_as": "12/13/26",
+      "source": "handwritten",
+      "writer": "C",
+      "polygon": [
+        [
+          972.6,
+          301.5
+        ],
+        [
+          1128.5,
+          296.3
+        ],
+        [
+          1129.6,
+          330.3
+        ],
+        [
+          973.7,
+          335.5
+        ]
+      ]
+    },
+    {
+      "field": "terms",
+      "value": "Net 30",
+      "written_as": "Net 30",
+      "source": "handwritten",
+      "writer": "C",
+      "polygon": [
+        [
+          1323.5,
+          292.9
+        ],
+        [
+          1444.4,
+          288.8
+        ],
+        [
+          1445.5,
+          319.8
+        ],
+        [
+          1324.5,
+          323.8
+        ]
+      ]
+    },
+    {
+      "field": "line_no",
+      "row": 1,
+      "value": 1,
+      "written_as": "1",
+      "source": "handwritten",
+      "writer": "C",
+      "polygon": [
+        [
+          89.0,
+          599.0
+        ],
+        [
+          101.0,
+          598.6
+        ],
+        [
+          101.8,
+          623.5
+        ],
+        [
+          89.8,
+          623.9
+        ]
+      ]
+    },
+    {
+      "field": "part_no",
+      "row": 1,
+      "value": "PN-15",
+      "written_as": "PN-15",
+      "source": "handwritten",
+      "writer": "C",
+      "polygon": [
+        [
+          197.8,
+          591.3
+        ],
+        [
+          302.7,
+          587.9
+        ],
+        [
+          304.0,
+          625.8
+        ],
+        [
+          199.0,
+          629.3
+        ]
+      ]
+    },
+    {
+      "field": "qty",
+      "row": 1,
+      "value": 7,
+      "written_as": "7",
+      "source": "handwritten",
+      "writer": "C",
+      "polygon": [
+        [
+          619.6,
+          580.4
+        ],
+        [
+          640.6,
+          579.7
+        ],
+        [
+          641.6,
+          609.6
+        ],
+        [
+          620.6,
+          610.3
+        ]
+      ]
+    },
+    {
+      "field": "unit_price",
+      "row": 1,
+      "value": 1190,
+      "written_as": "1190",
+      "source": "handwritten",
+      "writer": "C",
+      "polygon": [
+        [
+          835.4,
+          570.2
+        ],
+        [
+          910.4,
+          567.7
+        ],
+        [
+          911.4,
+          598.7
+        ],
+        [
+          836.5,
+          601.2
+        ]
+      ]
+    },
+    {
+      "field": "requested_date",
+      "row": 1,
+      "value": "2027-02-12",
+      "written_as": "2/12/27",
+      "source": "handwritten",
+      "writer": "C",
+      "polygon": [
+        [
+          1168.2,
+          559.2
+        ],
+        [
+          1317.2,
+          554.2
+        ],
+        [
+          1318.4,
+          591.2
+        ],
+        [
+          1169.5,
+          596.1
+        ]
+      ]
+    },
+    {
+      "field": "line_no",
+      "row": 2,
+      "value": 2,
+      "written_as": "2",
+      "source": "handwritten",
+      "writer": "C",
+      "polygon": [
+        [
+          90.8,
+          714.0
+        ],
+        [
+          109.8,
+          713.3
+        ],
+        [
+          110.7,
+          740.3
+        ],
+        [
+          91.7,
+          740.9
+        ]
+      ]
+    },
+    {
+      "field": "part_no",
+      "row": 2,
+      "value": "PN-08",
+      "written_as": "PN-08",
+      "source": "handwritten",
+      "writer": "C",
+      "polygon": [
+        [
+          210.7,
+          709.0
+        ],
+        [
+          314.6,
+          705.5
+        ],
+        [
+          315.8,
+          739.5
+        ],
+        [
+          211.8,
+          743.0
+        ]
+      ]
+    },
+    {
+      "field": "qty",
+      "row": 2,
+      "value": 20,
+      "written_as": "20",
+      "source": "handwritten",
+      "writer": "C",
+      "polygon": [
+        [
+          621.4,
+          693.4
+        ],
+        [
+          668.4,
+          691.8
+        ],
+        [
+          669.5,
+          725.8
+        ],
+        [
+          622.5,
+          727.3
+        ]
+      ]
+    },
+    {
+      "field": "unit_price",
+      "row": 2,
+      "value": 420,
+      "written_as": "420",
+      "source": "handwritten",
+      "writer": "C",
+      "polygon": [
+        [
+          835.3,
+          687.3
+        ],
+        [
+          900.3,
+          685.1
+        ],
+        [
+          901.4,
+          720.1
+        ],
+        [
+          836.5,
+          722.2
+        ]
+      ]
+    },
+    {
+      "field": "requested_date",
+      "row": 2,
+      "value": "2027-02-12",
+      "written_as": "2/12/27",
+      "source": "handwritten",
+      "writer": "C",
+      "polygon": [
+        [
+          1176.2,
+          677.0
+        ],
+        [
+          1323.1,
+          672.1
+        ],
+        [
+          1324.3,
+          710.1
+        ],
+        [
+          1177.4,
+          714.9
+        ]
+      ]
+    }
+  ]
+}

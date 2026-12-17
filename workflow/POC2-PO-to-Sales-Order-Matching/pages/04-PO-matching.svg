@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter></defs>
+  <g id="Page-04-PO-matching">
+  <rect width="1440" height="900" fill="#F4F4F5"/>
+  <rect width="240" height="900" fill="#0F172A"/>
+  <rect x="24" y="20" width="32" height="32" rx="9" fill="#6366F1"/>
+  <text x="40" y="41" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">DR</text>
+  <text x="68" y="33" font-size="16" font-weight="700" fill="#fff" text-anchor="start">DocReconcile</text>
+  <text x="68" y="49" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="start">PO matching</text>
+  <rect x="30" y="107" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="120" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Dashboard</text>
+  <rect x="30" y="151" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="164" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Inbox sync</text>
+  <rect x="30" y="195" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="208" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Documents</text>
+  <rect x="12" y="228" width="216" height="38" rx="9" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+  <rect x="12" y="236" width="3" height="22" rx="1.5" fill="#6366F1"/>
+  <rect x="30" y="239" width="16" height="16" rx="4" fill="none" stroke="#A5B4FC" stroke-width="1.8"/>
+  <text x="58" y="252" font-size="13.5" font-weight="600" fill="#FFFFFF" text-anchor="start">PO matching</text>
+  <rect x="30" y="283" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="296" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Sales orders</text>
+  <rect x="30" y="327" width="16" height="16" rx="4" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="340" font-size="13.5" font-weight="500" fill="#94A3B8" text-anchor="start">Audit &amp; metrics</text>
+  <rect x="16" y="820" width="208" height="64" rx="10" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="46" cy="852" r="16" fill="#6366F1"/>
+  <text x="46" y="857" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">AR</text>
+  <text x="72" y="849" font-size="13" font-weight="600" fill="#fff" text-anchor="start">Arjun</text>
+  <text x="72" y="866" font-size="10.5" font-weight="500" fill="#94A3B8" text-anchor="start">Reviewer · Microsoft SSO</text>
+  <rect x="240" width="1200" height="64" fill="#FFFFFF"/>
+  <rect x="240" y="63" width="1200" height="1" fill="#E4E4E7"/>
+  <text x="272" y="28" font-size="11.5" font-weight="500" fill="#71717A" text-anchor="start">PO matching / PO 77120</text>
+  <text x="272" y="50" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start">PO matching</text>
+  <rect x="1150" y="21" width="200" height="24" rx="12.0" fill="#ECFDF5"/><text x="1250.0" y="37.0" font-size="11" font-weight="600" fill="#047857" text-anchor="middle">Tenant-controlled · Local OCR</text>
+  <circle cx="1394" cy="32" r="16" fill="#E0E7FF"/>
+  <text x="1394" y="37" font-size="11" font-weight="700" fill="#4338CA" text-anchor="middle">AR</text>
+  <rect x="272" y="100" width="1136" height="92" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="296" y="134" font-size="11.5" font-weight="600" fill="#71717A" text-anchor="start">PO number</text>
+  <text x="296" y="164" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">77120</text>
+  <text x="516" y="134" font-size="11.5" font-weight="600" fill="#71717A" text-anchor="start">Customer</text>
+  <text x="516" y="164" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">Acme Aero</text>
+  <text x="736" y="134" font-size="11.5" font-weight="600" fill="#71717A" text-anchor="start">Quote</text>
+  <text x="736" y="164" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">Q-20418</text>
+  <text x="956" y="134" font-size="11.5" font-weight="600" fill="#71717A" text-anchor="start">PO date</text>
+  <text x="956" y="164" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">11 Nov</text>
+  <text x="1176" y="134" font-size="11.5" font-weight="600" fill="#71717A" text-anchor="start">Lines</text>
+  <text x="1176" y="164" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">6 PO / 5 quote</text>
+  <rect x="272" y="212" width="820" height="658" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="296" y="246" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">Line comparison</text>
+  <rect x="296" y="264" width="772" height="36" rx="8" fill="#F8FAFC" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="312" y="287" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">PO LINE</text>
+  <text x="396" y="287" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">PART</text>
+  <text x="520" y="287" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">PO QTY</text>
+  <text x="600" y="287" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">QUOTE LINE</text>
+  <text x="700" y="287" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">QUOTE QTY</text>
+  <text x="810" y="287" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.6">RESULT</text>
+  <text x="312" y="332" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="start">1</text>
+  <text x="396" y="332" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">BRK-2210</text>
+  <text x="520" y="332" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">40</text>
+  <text x="600" y="332" font-size="13.5" font-weight="500" fill="#52525B" text-anchor="start">1</text>
+  <text x="700" y="332" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">40</text>
+  <rect x="810" y="316" width="120" height="22" rx="11.0" fill="#DCFCE7"/><text x="870.0" y="331.0" font-size="11" font-weight="600" fill="#15803D" text-anchor="middle">Match</text>
+  <text x="312" y="394" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="start">2</text>
+  <text x="396" y="394" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">BRK-2210</text>
+  <text x="520" y="394" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">20</text>
+  <text x="600" y="394" font-size="13.5" font-weight="500" fill="#52525B" text-anchor="start">1</text>
+  <text x="700" y="394" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">20</text>
+  <rect x="810" y="378" width="120" height="22" rx="11.0" fill="#DBEAFE"/><text x="870.0" y="393.0" font-size="11" font-weight="600" fill="#1D4ED8" text-anchor="middle">Split (1 of 2)</text>
+  <rect x="296" y="428" width="772" height="52" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+  <text x="312" y="456" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="start">3</text>
+  <text x="396" y="456" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">FTG-0087</text>
+  <text x="520" y="456" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">100</text>
+  <text x="600" y="456" font-size="13.5" font-weight="500" fill="#52525B" text-anchor="start">3</text>
+  <text x="700" y="456" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">120</text>
+  <rect x="810" y="440" width="120" height="22" rx="11.0" fill="#FEF3C7"/><text x="870.0" y="455.0" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">Qty changed</text>
+  <text x="312" y="518" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="start">4</text>
+  <text x="396" y="518" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">HSG-5521</text>
+  <text x="520" y="518" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">8</text>
+  <text x="600" y="518" font-size="13.5" font-weight="500" fill="#52525B" text-anchor="start">2</text>
+  <text x="700" y="518" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">8</text>
+  <rect x="810" y="502" width="120" height="22" rx="11.0" fill="#DCFCE7"/><text x="870.0" y="517.0" font-size="11" font-weight="600" fill="#15803D" text-anchor="middle">Match</text>
+  <rect x="296" y="552" width="772" height="52" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+  <text x="312" y="580" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="start">5</text>
+  <text x="396" y="580" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">SPR-0012</text>
+  <text x="520" y="580" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">50</text>
+  <text x="600" y="580" font-size="13.5" font-weight="500" fill="#52525B" text-anchor="start">—</text>
+  <text x="700" y="580" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">—</text>
+  <rect x="810" y="564" width="120" height="22" rx="11.0" fill="#FEE2E2"/><text x="870.0" y="579.0" font-size="11" font-weight="600" fill="#B91C1C" text-anchor="middle">No quote line</text>
+  <text x="312" y="642" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="start">6</text>
+  <text x="396" y="642" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">SHM-3301</text>
+  <text x="520" y="642" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">200</text>
+  <text x="600" y="642" font-size="13.5" font-weight="500" fill="#52525B" text-anchor="start">4</text>
+  <text x="700" y="642" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">200</text>
+  <rect x="810" y="626" width="120" height="22" rx="11.0" fill="#DCFCE7"/><text x="870.0" y="641.0" font-size="11" font-weight="600" fill="#15803D" text-anchor="middle">Reordered</text>
+  <text x="296" y="706" font-size="12" font-weight="400" fill="#71717A" text-anchor="start">Matching is read-only; PO lines may be split, reordered or changed.</text>
+  <rect x="1116" y="212" width="292" height="340" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="1140" y="246" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">Summary</text>
+  <rect x="1140" y="280" width="150" height="26" rx="13.0" fill="#DCFCE7"/><text x="1215.0" y="297.0" font-size="11.5" font-weight="600" fill="#15803D" text-anchor="middle">Matched</text>
+  <text x="1384" y="299" font-size="20" font-weight="700" fill="#0F172A" text-anchor="end">3</text>
+  <rect x="1140" y="336" width="150" height="26" rx="13.0" fill="#DBEAFE"/><text x="1215.0" y="353.0" font-size="11.5" font-weight="600" fill="#1D4ED8" text-anchor="middle">Split / reordered</text>
+  <text x="1384" y="355" font-size="20" font-weight="700" fill="#0F172A" text-anchor="end">2</text>
+  <rect x="1140" y="392" width="150" height="26" rx="13.0" fill="#FEF3C7"/><text x="1215.0" y="409.0" font-size="11.5" font-weight="600" fill="#B45309" text-anchor="middle">Qty changed</text>
+  <text x="1384" y="411" font-size="20" font-weight="700" fill="#0F172A" text-anchor="end">1</text>
+  <rect x="1140" y="448" width="150" height="26" rx="13.0" fill="#FEE2E2"/><text x="1215.0" y="465.0" font-size="11.5" font-weight="600" fill="#B91C1C" text-anchor="middle">No quote line</text>
+  <text x="1384" y="467" font-size="20" font-weight="700" fill="#0F172A" text-anchor="end">1</text>
+  <rect x="1116" y="572" width="292" height="298" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" filter="url(#shadow)"/>
+  <text x="1140" y="606" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">Next step</text>
+  <text x="1140" y="634" font-size="12.5" font-weight="400" fill="#52525B" text-anchor="start">Resolve the 2 discrepancies,</text>
+  <text x="1140" y="652" font-size="12.5" font-weight="400" fill="#52525B" text-anchor="start">then draft the sales order.</text>
+  <rect x="1140" y="686" width="244" height="40" rx="10" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1"/><text x="1262.0" y="711.0" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">Review discrepancies</text>
+  <rect x="1140" y="740" width="244" height="44" rx="10" fill="#14B8A6" stroke="#14B8A6" stroke-width="1"/><text x="1262.0" y="767.0" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Create draft sales order</text>
+  <text x="1140" y="816" font-size="11.5" font-weight="400" fill="#A1A1AA" text-anchor="start">No order is created in the order system.</text>
+  </g>
+</svg>

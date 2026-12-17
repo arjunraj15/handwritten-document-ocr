@@ -7,7 +7,7 @@ from sqlalchemy import select
 
 from app.main import app
 from app.models import Document, DocumentStatus
-from app.services.ocr import OcrPipeline
+from app.ocr import OcrPipeline
 from app.worker import claim_next, process_document
 
 from conftest import FakeEngine, make_page
@@ -96,3 +96,86 @@ def test_stale_processing_document_is_reclaimed(client, db, settings):
 
     claimed = claim_next(db, settings)
     assert str(claimed.id) == doc_id and claimed.attempts == 2
+
+
+def test_routing_sheet_cells_stored_and_served(client, db, settings):
+    from conftest import make_routing_page
+
+    data, raw = make_routing_page()
+    doc_id = _upload(client, data, "routing_48213.png").json()["id"]
+    doc = claim_next(db, settings)
+    process_document(db, doc, OcrPipeline(FakeEngine(raw), settings), settings)
+
+    body = client.get(f"/api/v1/documents/{doc_id}/cells").json()
+    assert body["document_type"] == "routing_sheet"
+    assert body["extraction"]["table_rows"] == 6
+    hours = next(c for c in body["cells"] if c["field"] == "hours" and c["row"] == 1)
+    assert hours["text"] == "2.0" and hours["line_positions"]
+    assert client.get("/api/v1/documents?document_type=routing_sheet").json()["total"] == 1
+
+    # re-processing replaces cells rather than duplicating them
+    doc = db.get(Document, doc.id)
+    process_document(db, doc, OcrPipeline(FakeEngine(raw), settings), settings)
+    assert len(client.get(f"/api/v1/documents/{doc_id}/cells").json()["cells"]) == len(body["cells"])
+
+
+def test_plain_document_has_no_cells(client, db, settings):
+    data, raw = make_page()
+    doc_id = _upload(client, data).json()["id"]
+    process_document(db, claim_next(db, settings), OcrPipeline(FakeEngine(raw), settings), settings)
+    body = client.get(f"/api/v1/documents/{doc_id}/cells").json()
+    assert body["document_type"] is None and body["cells"] == []
+
+
+def test_engine_choice_and_reprocess(client, db, settings, monkeypatch):
+    from app.vlm.routing import VlmPipeline
+    from conftest import FakeVlmClient, make_routing_page, vlm_reply_for_routing_page
+
+    monkeypatch.setattr(
+        "app.routers.documents.OllamaClient.installed", lambda self, timeout_s=2.0: {"qwen3-vl:4b-instruct-q4_K_M"}
+    )
+    engines = client.get("/api/v1/engines").json()
+    assert engines["default"] == "ocr"
+    assert [(e["id"], e["model"], e["available"]) for e in engines["engines"]] == [
+        ("ocr", None, True),
+        ("vlm", "qwen3-vl:4b-instruct-q4_K_M", True),
+    ]
+    assert engines["engines"][1]["label"] == "Qwen3-VL-4B Instruct (Q4)"
+    bad = client.post("/api/v1/documents?engine=vlm&model=other", files={"file": ("a.png", io.BytesIO(make_page()[0]), "image/png")})
+    assert bad.status_code == 422
+
+    assert _upload(client, None).json()["engine"] == "ocr"
+    assert client.post("/api/v1/documents?engine=gpt", files={"file": ("a.png", io.BytesIO(make_page()[0]), "image/png")}).status_code == 422
+
+    data, raw = make_routing_page()
+    r = client.post("/api/v1/documents?engine=vlm&model=qwen3-vl:4b-instruct-q4_K_M",
+                    files={"file": ("r.png", io.BytesIO(data), "image/png")})
+    doc_id = r.json()["id"]
+    assert r.json()["engine"] == "vlm" and r.json()["vlm_model"] == "qwen3-vl:4b-instruct-q4_K_M"
+
+    # oldest pending first: process the plain page, then the VLM one
+    process_document(db, claim_next(db, settings), OcrPipeline(FakeEngine(make_page()[1]), settings), settings)
+    fake = FakeVlmClient(vlm_reply_for_routing_page())
+    vlm = VlmPipeline(fake, settings)
+    doc = claim_next(db, settings)
+    process_document(db, doc, OcrPipeline(FakeEngine(raw), settings), settings, vlm)
+    assert fake.last_model == "qwen3-vl:4b-instruct-q4_K_M"  # the document's model is used
+    body = client.get(f"/api/v1/documents/{doc_id}/cells").json()
+    assert body["extraction"]["engine"] == "vlm" and body["extraction"]["model"] == "qwen3-vl:4b-instruct-q4_K_M"
+    assert next(c for c in body["cells"] if c["field"] == "hours" and c["row"] == 1)["text"] == "2.0"
+
+    # switch the same document to the OCR workflow
+    switched = client.post(f"/api/v1/documents/{doc_id}/reprocess?engine=ocr").json()
+    assert switched["engine"] == "ocr" and switched["vlm_model"] is None
+    doc = claim_next(db, settings)
+    process_document(db, doc, OcrPipeline(FakeEngine(raw), settings), settings, vlm)
+    assert client.get(f"/api/v1/documents/{doc_id}/cells").json()["extraction"]["engine"] == "ocr"
+
+
+def test_vlm_document_fails_when_worker_has_no_vlm(client, db, settings):
+    data, _ = make_page()
+    client.post("/api/v1/documents?engine=vlm", files={"file": ("a.png", io.BytesIO(data), "image/png")})
+    doc = claim_next(db, settings)
+    process_document(db, doc, OcrPipeline(FakeEngine([]), settings), settings)
+    doc = db.get(Document, doc.id)
+    assert doc.status == "failed" and "VLM workflow is not configured" in doc.error
