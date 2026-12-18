@@ -1,0 +1,21 @@
+/* Page styles: audit. Owned by this page; compare with mockup/docreconcile-mockup.html (pAudit). */
+.audit-page .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 1rem; }
+.audit-page .kpi { display: flex; flex-direction: column; gap: .4rem; }
+.audit-page .kpi .cap { margin: 0; font-size: .66rem; }
+.audit-page .kpi-value { font-size: 1.5rem; line-height: 1.15; }
+
+.audit-page .audit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; align-items: start; }
+.audit-page .audit-grid > .panel { margin-bottom: 0; min-width: 0; }
+.audit-page .panel-head h3 { margin: 0; }
+.audit-page .audit-quality-note { margin: .5rem 0 0; line-height: 1.5; }
+.audit-page .hbars .hb > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.audit-page .audit-log td.nowrap { white-space: nowrap; }
+.audit-page .audit-user { display: inline-flex; align-items: center; gap: .5rem; }
+.audit-page .audit-log td.empty { padding: 1.75rem 1rem; }
+
+/* tablet: panels stack, KPI strip 2 x 2 */
+@media (max-width: 1023px) {
+  .audit-page .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .audit-page .audit-grid { grid-template-columns: minmax(0, 1fr); }
+}

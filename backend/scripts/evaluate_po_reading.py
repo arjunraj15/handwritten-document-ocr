@@ -123,7 +123,7 @@ def main() -> int:
             placed += 1
             doc_placed += 1
             per_field[fld]["placed"] += 1
-            if args.ocr and f.get("source") == "handwritten" and not f["field"].endswith("_struck") and fld != "notes":
+            if args.ocr and f.get("source") in ("handwritten", "typed") and not f["field"].endswith("_struck") and fld != "notes":
                 value_total += 1
                 style = styles.get(f.get("writer"), f.get("writer") or "?").split(",")[0]
                 per_writer[style]["total"] += 1
@@ -162,11 +162,11 @@ def main() -> int:
     if secs:
         print(f"TIME PER DOCUMENT avg {sum(secs) / len(secs):.1f}s, min {min(secs):.1f}s, max {max(secs):.1f}s")
     if value_total:
-        print("\nper handwriting style (read exactly / values):")
+        print("\nper typeface or handwriting style (read exactly / values):")
         for st, c in sorted(per_writer.items()):
             print(f"  {st:42s} {c['read']}/{c['total']} = {c['read'] / c['total']:.1%}")
-        print(f"HANDWRITTEN VALUES READ {value_ok}/{value_total} = {value_ok / value_total:.1%}")
-        print(f"HANDWRITTEN VALUES CORRECT (meaning) {meaning_ok}/{value_total} = {meaning_ok / value_total:.1%}")
+        print(f"FILLED-IN VALUES READ {value_ok}/{value_total} = {value_ok / value_total:.1%}")
+        print(f"FILLED-IN VALUES CORRECT (meaning) {meaning_ok}/{value_total} = {meaning_ok / value_total:.1%}")
     return 0 if rate >= PLACEMENT_TARGET else 1
 
 

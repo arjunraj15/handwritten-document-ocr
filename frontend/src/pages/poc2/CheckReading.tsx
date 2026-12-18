@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type KeyboardEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { api } from "../../api/client";
 import type { SheetCell, SheetCells } from "../../api/types";
+import { Alert, Empty, PageHead, StatusTag } from "../../components/ui";
 
 interface Doc { id: string; filename: string; status: string; review_count: number; width: number | null; height: number | null }
 interface Val { value: string | number | null; text: string; raw: string; confidence: number; needs_review: boolean; flags: string[]; cell_id: string | null }
@@ -16,6 +17,9 @@ const FLAG_TEXT: Record<string, string> = {
   low_contrast: "faint ink", smudged: "smudged", unread_ink: "ink but unreadable", normalized: "written another way", format_fixed: "format fixed",
 };
 const flagText = (f: string[]) => f.filter((x) => x !== "blank").map((x) => FLAG_TEXT[x] ?? x).join(", ");
+const stem = (name: string) => name.replace(/\.[^.]+$/, "");
+const onKey = (fn: () => void) => (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } };
+const pts = (p: [number, number][]) => p.map((q) => q.join(",")).join(" ");
 
 /** Step 2: what was read from each PO, next to the scan. Every value links to its box on the scan. */
 export default function CheckReading() {
@@ -41,63 +45,119 @@ export default function CheckReading() {
   const box = active ? byId[active] : null;
   const poly = box ? (box.ink_polygon ?? box.polygon) : null;
 
-  const Cell = ({ v }: { v: Val }) => (
-    <td className={`cell ${v.needs_review ? "review" : ""} ${v.cell_id && v.cell_id === active ? "active" : ""} ${v.flags.includes("blank") ? "blank" : ""}`}
-        onClick={() => v.cell_id && setActive(v.cell_id)} title={flagText(v.flags) || undefined} style={{ cursor: v.cell_id ? "pointer" : undefined }}>
-      {v.value ?? (v.text || "")}
-      {v.raw && v.raw !== String(v.value ?? "") && v.raw !== v.text && <div className="muted small">read “{v.raw}”</div>}
-      {v.flags.filter((f) => f !== "blank" && f !== "normalized").length > 0 && <div className="muted small">{flagText(v.flags.filter((f) => f !== "normalized"))}</div>}
-    </td>
-  );
+  // Every value in the record that has a box on the scan, so the scan shows them all (amber where a person must look).
+  const values = useMemo(() => {
+    if (!rec) return [] as Val[];
+    const h = rec.header;
+    return [h.po_no, h.quote_no, h.po_date, h.terms, ...rec.lines.flatMap((l) => [l.part_no, l.qty, l.unit_price, l.requested_date])];
+  }, [rec]);
+
+  const Value = ({ v }: { v: Val }) => {
+    const shown = v.value ?? (v.text || "");
+    const flags = v.flags.filter((f) => f !== "blank" && f !== "normalized");
+    const review = v.needs_review || flags.length > 0;
+    const sel = !!v.cell_id && v.cell_id === active;
+    const pick = () => v.cell_id && setActive(v.cell_id);
+    return (
+      <>
+        <span className={`${review ? "v-review" : "v-click"}${sel ? " v-sel" : ""}${v.cell_id ? "" : " no-box"}`}
+              onClick={pick} onKeyDown={v.cell_id ? onKey(pick) : undefined}
+              role={v.cell_id ? "button" : undefined} tabIndex={v.cell_id ? 0 : undefined} aria-pressed={v.cell_id ? sel : undefined}
+              title={flagText(v.flags) || undefined}>
+          {shown === "" ? "—" : shown}
+        </span>
+        {v.raw && v.raw !== String(v.value ?? "") && v.raw !== v.text && <span className="raw">read “{v.raw}”</span>}
+        {flags.length > 0 && <span className="raw">{flagText(flags)}</span>}
+      </>
+    );
+  };
 
   return (
-    <section>
-      <div className="section-head"><h2>Check reading</h2><span className="muted">Amber cells need a person to look; click a value to see its box on the scan.</span></div>
-      <div className="rv-grid" style={{ display: "grid", gridTemplateColumns: "minmax(200px, 260px) 1fr minmax(320px, 1fr)", gap: "1rem", alignItems: "start" }}>
-        <div className="panel">
-          <table>
-            <thead><tr><th>PO</th><th>Status</th></tr></thead>
-            <tbody>
-              {docs.map((d) => (
-                <tr key={d.id} className={d.id === selected ? "selected" : ""} onClick={() => setParams({ id: d.id })} style={{ cursor: "pointer" }}>
-                  <td>{d.filename}</td>
-                  <td><span className={`badge ${d.status}`}>{d.status}</span>{d.status === "completed" && d.review_count ? <span className="muted small"> {d.review_count} to check</span> : null}</td>
-                </tr>
-              ))}
-              {!docs.length && <tr><td colSpan={2} className="muted">No purchase orders yet.</td></tr>}
-            </tbody>
-          </table>
-        </div>
-        <div className="panel">
-          {err && <div className="error">{err}</div>}
-          {!rec && !err && <p className="muted">{doc ? (doc.status === "completed" ? "Loading…" : `This PO is ${doc.status}.`) : "Choose a PO."}</p>}
-          {rec && (
-            <>
-              <table className="ops">
-                <thead><tr><th>PO no.</th><th>Quote no.</th><th>Date</th><th>Terms</th></tr></thead>
-                <tbody><tr><Cell v={rec.header.po_no} /><Cell v={rec.header.quote_no} /><Cell v={rec.header.po_date} /><Cell v={rec.header.terms} /></tr></tbody>
-              </table>
-              <table className="ops" style={{ marginTop: ".75rem" }}>
-                <thead><tr><th>Line</th><th>Part no.</th><th>Qty</th><th>Unit price</th><th>Requested date</th></tr></thead>
-                <tbody>
-                  {rec.lines.map((l) => (
-                    <tr key={l.row}><td>{l.row}</td><Cell v={l.part_no} /><Cell v={l.qty} /><Cell v={l.unit_price} /><Cell v={l.requested_date} /></tr>
-                  ))}
-                </tbody>
-              </table>
-              {rec.notes && <p className="muted">Notes on the PO: {rec.notes}</p>}
-              {rec.checks.map((c) => <div key={c.code + c.message} className="error">{c.message}</div>)}
-            </>
-          )}
-        </div>
-        <div className="panel">
-          {doc && doc.width && doc.height ? (
-            <svg viewBox={`0 0 ${doc.width} ${doc.height}`} style={{ width: "100%", height: "auto" }} role="img" aria-label={doc.filename}>
-              <image href={`/api/v1/documents/${doc.id}/image`} x={0} y={0} width={doc.width} height={doc.height} />
-              {poly && <polygon className="rq-cell" strokeWidth={5} points={poly.map((p) => p.join(",")).join(" ")} fill="rgba(255,200,0,.25)" stroke="#d97706" />}
-            </svg>
-          ) : <p className="muted">The scan shows once the PO is read.</p>}
-        </div>
+    <section className="p2-reading">
+      <PageHead title="Check reading" sub="Amber cells need a person to look; click a value to see its box on the scan." />
+      <div className="reading-grid">
+        <section className="panel flush">
+          <div className="tbl-wrap">
+            <table className="tbl">
+              <thead><tr><th>PO</th><th>Status</th></tr></thead>
+              <tbody>
+                {docs.map((d) => {
+                  const pick = () => setParams({ id: d.id });
+                  return (
+                    <tr key={d.id} className={`click${d.id === selected ? " sel" : ""}`} onClick={pick} onKeyDown={onKey(pick)}
+                        tabIndex={0} aria-selected={d.id === selected}>
+                      <td><b>{stem(d.filename)}</b><div className="small muted">{d.filename}</div></td>
+                      <td>
+                        <StatusTag status={d.status} />
+                        {d.status === "completed" && d.review_count ? <div className="small to-check">{d.review_count} to check</div> : null}
+                      </td>
+                    </tr>
+                  );
+                })}
+                {!docs.length && <tr><td colSpan={2}><Empty>No purchase orders yet.</Empty></td></tr>}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="panel flush sticky">
+          <div className="panel-body">
+            {doc && doc.status === "completed" && doc.width && doc.height ? (
+              <div className="scan">
+                <svg viewBox={`0 0 ${doc.width} ${doc.height}`} role="img" aria-label={`Scan of ${doc.filename}`}>
+                  <image href={`/api/v1/documents/${doc.id}/image`} x={0} y={0} width={doc.width} height={doc.height} />
+                  {values.map((v) => {
+                    const c = v.cell_id ? byId[v.cell_id] : null;
+                    if (!c || c.id === active) return null;
+                    return (
+                      <polygon key={c.id} className={`poly ${v.needs_review ? "review" : "ghost"}`} points={pts(c.polygon)}
+                               onClick={() => setActive(c.id)}><title>{String(v.value ?? v.text ?? "")}</title></polygon>
+                    );
+                  })}
+                  {poly && <polygon className="poly active" points={pts(poly)} />}
+                </svg>
+              </div>
+            ) : <Empty>The scan shows once the PO is read.</Empty>}
+          </div>
+        </section>
+
+        <section className="panel flush">
+          <div className="panel-body">
+            {err && <Alert tone="bad">{err}</Alert>}
+            {!rec && !err && <Empty>{doc ? (doc.status === "completed" ? "Loading…" : `This PO is ${doc.status}.`) : "Choose a PO."}</Empty>}
+            {rec && (
+              <>
+                <div className="tbl-wrap">
+                  <table className="tbl">
+                    <thead><tr><th>PO no.</th><th>Quote no.</th><th>Date</th><th>Terms</th></tr></thead>
+                    <tbody><tr>
+                      <td><Value v={rec.header.po_no} /></td><td><Value v={rec.header.quote_no} /></td>
+                      <td><Value v={rec.header.po_date} /></td><td><Value v={rec.header.terms} /></td>
+                    </tr></tbody>
+                  </table>
+                </div>
+                <div className="tbl-wrap gap">
+                  <table className="tbl">
+                    <thead><tr><th className="right">Line</th><th>Part no.</th><th className="right">Qty</th><th className="right">Unit price</th><th>Requested date</th></tr></thead>
+                    <tbody>
+                      {rec.lines.map((l) => (
+                        <tr key={l.row}>
+                          <td className="num">{l.row}</td>
+                          <td className="mono"><Value v={l.part_no} /></td>
+                          <td className="right num"><Value v={l.qty} /></td>
+                          <td className="right num"><Value v={l.unit_price} /></td>
+                          <td><Value v={l.requested_date} /></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {rec.notes && <p className="small gap"><span className="muted">Notes on the PO:</span> {rec.notes}</p>}
+                {rec.checks.map((c) => <div key={c.code + c.message} className="gap"><Alert tone="bad">{c.message}</Alert></div>)}
+              </>
+            )}
+          </div>
+        </section>
       </div>
     </section>
   );

@@ -1,33 +1,33 @@
 file,size_bytes,sha256,expected_intake,scenario
-purchase_orders/PO-9001.jpg,564686,e1d8c0c9dd3f9b09b5ab45e95fad2e37f1208ead9cd031f9d9688aeee281a63d,ACCEPT,Client sample: line 2 qty 8 vs 6 and date 12/29 vs 12/27; lines 1 and 3 match.
-purchase_orders/PO-9002.jpg,549918,e7a2bff180ed6f7c900651832f1676461391eb7f5aa0c1c981798a02fb0c55c0,ACCEPT,"Client sample: same two lines, opposite order. Matched by part, flagged REORDERED."
-purchase_orders/PO-9003.jpg,547717,d0d376464131eb3eecc5c285d88535103fb3e86c40b9d88b1fc72c9491850e7e,ACCEPT,"Client sample: two PN-18 lines 5 + 7 = the order's 12. A split, not a quantity change."
-purchase_orders/PO-9101.jpg,562966,550a8682c65ac89940187d68d67eff163c3d45c977b17cf61353c4849db2020e,ACCEPT,Clean baseline: every line matches the order. Expect zero exceptions.
-purchase_orders/PO-9102.jpg,549069,c3ca0ca062f89056ce1da0b8cac44e848f8a487f8daaf8593e4710bb80e64b23,ACCEPT,Quantity raised by the customer: 25 vs 20 on PN-27.
-purchase_orders/PO-9103.jpg,548067,5a82772e22105c82b917b5fc6a0cc3f24ab6b97c0a50772139905434963cb306,ACCEPT,"Unit price lower than ordered (1,180.00 vs 1250), written with a thousands separator."
-purchase_orders/PO-9104.jpg,559620,247e720c9fd1ffe89211780593f6ba8b1188a96910de15fad27e2abb7f2dbf82,ACCEPT,"Requested dates moved: one earlier (written without a year), one later; third line matches."
-purchase_orders/PO-9105.jpg,556163,dde976cf389f939bea9d1a3a1c8e5bc80e4596a29d7b38613de14c57726f3855,ACCEPT,Payment terms Net 45 on the PO vs Net 30 on the order; lines match.
-purchase_orders/PO-9106.jpg,556957,29c76402cedf94af38901b7ddb47a749fad9f0a7c7b07951b6c2ef8856e78d80,ACCEPT,All four lines listed in the reverse order of the sales order.
-purchase_orders/PO-9107.jpg,549860,847f69275bf97fe6e7b4a7faa8b75c7c1f3f4dd96fa22d9bc1bf9322af256a5b,ACCEPT,Two-way split with another part between the halves: 5 + 7 = 12.
-purchase_orders/PO-9108.jpg,560354,53637cb84618f71a8853d0665d2d88352bbfe32fcf33b6e3e28dbc12d4bc30f1,ACCEPT,Three-way split: 100 + 100 + 100 = 300.
-purchase_orders/PO-9109.jpg,561061,edb798ac7b3b6693723075e7df9c67eb862276ab05e5d6e041d247a323e3e664,ACCEPT,Split that does not add up: 5 + 6 = 11 vs 12 on the order.
-purchase_orders/PO-9110.jpg,552437,dd092df3e2c926ec7584b317e440e0f1ef44b83a412cc1397d96b02b71079367,ACCEPT,"A line for PN-90, which is not on the order at all."
-purchase_orders/PO-9111.jpg,547377,7eda374787c4ca711eea1697730f5d0d58dcc53ea161fb828d12c816b6fa0dc2,ACCEPT,The order has a PN-18 line that the PO does not mention.
-purchase_orders/PO-9112.jpg,549707,779c774f5c7dff9fdb4241c550e068bdb15b47d3a6faff27bc644dc7c667f022,ACCEPT,Quote number QT-2999 does not exist in the sales orders. Nothing can be matched.
-purchase_orders/PO-9113.jpg,553748,99231fa62fa782f888843cc361941faf586ccf4e238e18d7278b431a6785d3d0,ACCEPT,No quote number on the PO. The only order with exactly these parts is QT-2113: suggest it.
-purchase_orders/PO-9115.jpg,561886,87365c4b23ed842a0100b2853222f15fc33c2cc11ae22def33fad4accd7a34d0,ACCEPT,"Look-alike characters: letter O for zero in a qty and a price, lowercase L for 1 in a part number."
-purchase_orders/PO-9116.jpg,548913,a8364ed0c864cb3f0804c0defab44d17264a4e02f1d3c22be46beab38558fe96,ACCEPT,Quantity 12 crossed out and 10 written beside it. The final value matches the order.
-purchase_orders/PO-9117.jpg,550053,d034d4e559600074f55741674d56c55d299a00855a81e173cf6badb10cfd8e79,ACCEPT,"Ditto marks ("") in the unit price column: the value is the one above."
-purchase_orders/PO-9118.jpg,305611,0179e851c06fd2fb7e97bb34f66e25aded6fab1188aa8d4f3ff24932eeb2f824,ACCEPT,"Mixed: reordered lines, one qty, one price and one date change, an approver's note in a second hand, faxed copy."
-purchase_orders/PO-9119.jpg,287436,6fc95786b942e713518af717390ca612b4269690ed59bf5f7186f029eb54a4a3,ACCEPT,"Clean match on a poor fax copy: pencil, rotated, speckled. Tests the reader, not the rules."
-purchase_orders/PO-9120.jpg,613989,955a5d2ce56ce10015bec6aca8715d352bbc3d555cba0882e6ad86d0caf8c7e1,ACCEPT,"Written without prefixes: PO 9120, quote QT2120, part PN44, date 2/12 with no year. Same values, normalised."
-purchase_orders/PO-9121.jpg,556328,6ca7350d6786ab118b9708b9960132f4454ede805465de65abb076d50f972061,ACCEPT,"PN-17 is not on the order, but PN-71 is: transposed digits, same price."
-purchase_orders/PO-9122.jpg,606994,72400fcdb12e9f189602f68b145720f0d893b7bab35067e4dadf6540dba93381,ACCEPT,A full page of ten lines; one quantity (PN-36) differs deep in the table.
-purchase_orders/PO-9101_resend.jpg,513989,0f95b39173e89515568abb8c24cf50a77b52c42f1ecc587eecab45a7233d0a3b,ACCEPT,PO-9101 sent a second time (different scan). Expect DUPLICATE_PO and nothing matched.
-holdout/purchase_orders/PO-9201.jpg,546586,3b3c6947b7596049d8115935fb7a38508e4372ee760d4caeabf6b2c15513d28b,ACCEPT,"Held-out hand (fountain pen, calligraphic). Clean match."
-holdout/purchase_orders/PO-9202.jpg,553566,8f9fe95ff57d7677fe8716dfb8e8de82429c7736058ac3342321d48ea37eb968,ACCEPT,"Held-out hand (bold script, red). Qty 5 vs 4 and price 2000 vs 2100."
-holdout/purchase_orders/PO-9203.jpg,553936,f2b24e78f43d8ac273725fec981944215094baa3b0ca18d9f2379491f479e746,ACCEPT,"Held-out hand (italic, purple). Split 15 + 25 = 40."
+purchase_orders/PO-9001.jpg,554004,2e7bedc73aacdbc14ce1b662429a499af4a18155e1d8a2bbb53095e8de5863cc,ACCEPT,Client sample: line 2 qty 8 vs 6 and date 12/29 vs 12/27; lines 1 and 3 match.
+purchase_orders/PO-9002.jpg,546488,fe10152f55db508c77ef5b102dc12ca1842d8561008de97d90515f310f03b958,ACCEPT,"Client sample: same two lines, opposite order. Matched by part, flagged REORDERED."
+purchase_orders/PO-9003.jpg,547650,d702bb280c96b651b2a57d8f2485e6cd2be5b3e501105181a9f1150f792a02e8,ACCEPT,"Client sample: two PN-18 lines 5 + 7 = the order's 12. A split, not a quantity change."
+purchase_orders/PO-9101.jpg,553169,e604ab433aec4ec78b6f66021c99c8fb58ee09cbbd496d7e0959b42f0d898053,ACCEPT,Clean baseline: every line matches the order. Expect zero exceptions.
+purchase_orders/PO-9102.jpg,547526,820891fd85e00b647cc47face6758e86cf61df1c446e7c6f2d5fd0f4bd55b98d,ACCEPT,Quantity raised by the customer: 25 vs 20 on PN-27.
+purchase_orders/PO-9103.jpg,548169,734f742464c4f42a39b69fcdefa2ba7bef2589fad230d186421dae13b2f73ab4,ACCEPT,"Unit price lower than ordered (1,180.00 vs 1250), written with a thousands separator."
+purchase_orders/PO-9104.jpg,553449,287e336dd2bcaddae4df38abb2c96020990ac048c12374629b7ace342f1e68ec,ACCEPT,"Requested dates moved: one earlier (written without a year), one later; third line matches."
+purchase_orders/PO-9105.jpg,548963,e372cf940d1a522cb67962419c02655864024a3244a353029a30ec918ececb85,ACCEPT,Payment terms Net 45 on the PO vs Net 30 on the order; lines match.
+purchase_orders/PO-9106.jpg,553584,dc362cadbf59f2091df9f65f7cf3c4336bc8ff9c663c44cf8fc9feb31a27daaa,ACCEPT,All four lines listed in the reverse order of the sales order.
+purchase_orders/PO-9107.jpg,549903,4e0580e680e30ec90117dcc247fc4710b970503c9286141a5dc130c18e640ad0,ACCEPT,Two-way split with another part between the halves: 5 + 7 = 12.
+purchase_orders/PO-9108.jpg,553793,0a0afa023745c92b0cdc53d1d9bd8de6a69e7c45ec5a61a8f9a953f6a7e97048,ACCEPT,Three-way split: 100 + 100 + 100 = 300.
+purchase_orders/PO-9109.jpg,552020,83f052874dff83837896f66ba758a503ee81f877b6b4f7ea08f8bf0be67b6a97,ACCEPT,Split that does not add up: 5 + 6 = 11 vs 12 on the order.
+purchase_orders/PO-9110.jpg,550663,0af3e1c88e6a1f30b76fb7f3091259c67f2e55d3760a231ec9ce5615288daa3a,ACCEPT,"A line for PN-90, which is not on the order at all."
+purchase_orders/PO-9111.jpg,545867,32ffd665ad8e20e24319946cdfa515aaca1f4184544e8d50dd08efb1dcf68f31,ACCEPT,The order has a PN-18 line that the PO does not mention.
+purchase_orders/PO-9112.jpg,546034,81d140f0e822b73eb73f664d8488639ecaf263b2de3ce484be20ae666aea76c6,ACCEPT,Quote number QT-2999 does not exist in the sales orders. Nothing can be matched.
+purchase_orders/PO-9113.jpg,550056,e0ab6cf141542839847c982116e058a1f26eba3aafbadc6cb98160526e84cb73,ACCEPT,No quote number on the PO. The only order with exactly these parts is QT-2113: suggest it.
+purchase_orders/PO-9115.jpg,552523,9e68842b66dde4b6472a2cb3bda47a6b4cac36f8968bc7ee3ce6436a1080970d,ACCEPT,"Look-alike characters: letter O for zero in a qty and a price, lowercase L for 1 in a part number."
+purchase_orders/PO-9116.jpg,546664,033b62a1b6d1d1fb5c63888831b08b7b524d5fd3ea7389f54bc3e52bb8e3e929,ACCEPT,Quantity 12 crossed out and 10 written beside it. The final value matches the order.
+purchase_orders/PO-9117.jpg,549898,00e4ef1866141727432ff05e3e90134ebd214a8d9db39c851afadb00b1d1165e,ACCEPT,"Ditto marks ("") in the unit price column: the value is the one above."
+purchase_orders/PO-9118.jpg,295086,d0b627bc94ccebf9882d1dadf67596c3cbdbf4e91470214dcc9ebc20d4f69d17,ACCEPT,"Mixed: reordered lines, one qty, one price and one date change, an approver's note in a second hand, faxed copy."
+purchase_orders/PO-9119.jpg,284017,0b162282e1dcda509e38010b0e5911bcdf10e408ab65d930780c9d9b9df242f6,ACCEPT,"Clean match on a poor fax copy: pencil, rotated, speckled. Tests the reader, not the rules."
+purchase_orders/PO-9120.jpg,613067,667f33e8e92c87ebe1cd28a840666d9dc67504c59f4b38b9d9a5f369f369e24e,ACCEPT,"Written without prefixes: PO 9120, quote QT2120, part PN44, date 2/12 with no year. Same values, normalised."
+purchase_orders/PO-9121.jpg,550368,82362927323450ae551b453a6b63c707047469d8eb2a6a0ef144ced9c24a502d,ACCEPT,"PN-17 is not on the order, but PN-71 is: transposed digits, same price."
+purchase_orders/PO-9122.jpg,584428,89943cd770a7bec4346a83ae6c83c8135731c1ba991626c47dfcb6219e4d4fa4,ACCEPT,A full page of ten lines; one quantity (PN-36) differs deep in the table.
+purchase_orders/PO-9101_resend.jpg,511424,cecb82b85abdde7371f1cb91cb5ba1b327b449e4fc9ab4fcb0d8e863acc71586,ACCEPT,PO-9101 sent a second time (different scan). Expect DUPLICATE_PO and nothing matched.
+holdout/purchase_orders/PO-9201.jpg,550762,2b3198106157bbf8c2dda3ad8b103c40547101cc8535f9ecea9fcabd2a9f8d05,ACCEPT,"Held-out hand (fountain pen, calligraphic). Clean match."
+holdout/purchase_orders/PO-9202.jpg,547550,a14e7b07793f8ab43551eafe48a8df06fabc2b3aa5f1172c70f98a54553524ce,ACCEPT,"Held-out hand (bold script, red). Qty 5 vs 4 and price 2000 vs 2100."
+holdout/purchase_orders/PO-9203.jpg,552252,4311bcf826bb890d901a70e3503c4475d666b1ee57ba815bbf583622dc638c78,ACCEPT,"Held-out hand (italic, purple). Split 15 + 25 = 40."
 intake_edge_cases/scan_0117.tiff,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,REJECT,0-byte file -> 400 'empty file'
-intake_edge_cases/PO-9101 (1).jpg,562966,550a8682c65ac89940187d68d67eff163c3d45c977b17cf61353c4849db2020e,DUPLICATE,byte-identical to purchase_orders/PO-9101.jpg (same sha256) -> skip as duplicate
-intake_edge_cases/PO-9105_truncated.jpg,222465,393f20b5650f47bcd2554424d83cc3da82175a37fc6690f21aa2b8b925170b92,REJECT_OR_FAIL,JPEG truncated at 40% -> rejected at upload or 'failed' in the worker
+intake_edge_cases/PO-9101 (1).jpg,553169,e604ab433aec4ec78b6f66021c99c8fb58ee09cbbd496d7e0959b42f0d898053,DUPLICATE,byte-identical to purchase_orders/PO-9101.jpg (same sha256) -> skip as duplicate
+intake_edge_cases/PO-9105_truncated.jpg,219585,105a099046f779d3cc6127be877bca6985c53608d2ef7f781a402746a1173272,REJECT_OR_FAIL,JPEG truncated at 40% -> rejected at upload or 'failed' in the worker
 intake_edge_cases/PO-9107_notes.jpg,37,1911b14a698c2d696db180236a145c7170581412e6001c2b7dee2801c144cf69,REJECT,text file with a .jpg name -> 415 'not a valid image'

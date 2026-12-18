@@ -1,0 +1,39 @@
+/* Page styles: poc1-billing. Owned by this page; compare with mockup/docreconcile-mockup.html (pBilling). */
+
+/* KPI strip: four joined tiles on desktop (shared rule drops to two on tablet) */
+.bill-page .bill-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 1rem; }
+.bill-page .bill-kpis .kpi { display: flex; flex-direction: column; gap: .4rem; }
+.bill-page .bill-kpis .kpi-value { display: flex; align-items: baseline; gap: .35rem; }
+.bill-page .bill-kpi-sub { font-size: .875rem; font-weight: 500; letter-spacing: 0; }
+.bill-page .bill-kpi-reviewer { justify-content: center; }
+.bill-page .bill-kpi-reviewer .reviewer { font-size: .78rem; font-weight: 500; gap: .5rem; text-transform: none; letter-spacing: 0; color: var(--fg); }
+.bill-page .bill-kpi-reviewer .reviewer select { flex: 1; min-width: 0; }
+
+/* tools row: segmented tabs + search */
+.bill-page .bill-tools { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-bottom: .75rem; }
+
+/* one panel per sheet */
+.bill-page .bill-panel { margin-bottom: .75rem; overflow: hidden; }
+.bill-page .bill-panel > .panel-head { display: flex; justify-content: space-between; gap: .75rem; padding: .875rem 1.125rem; }
+.bill-page .bill-panel h3 { margin: 0; font-size: .95rem; }
+.bill-page .bill-panel .pill { white-space: nowrap; }
+.bill-page a.pill { text-decoration: none; }
+.bill-page .bill-approve input { width: 220px; }
+.bill-page .bill-approve .btn:disabled { cursor: not-allowed; }
+
+/* table */
+.bill-page .bill-tbl td.mono { font-size: .75rem; }
+.bill-page .bill-tbl tr.billable td { background: rgba(76, 191, 91, .05); }
+.bill-page .bill-tbl tbody tr.billable:hover td { background: rgba(76, 191, 91, .09); }
+.bill-page .bill-tbl td.right, .bill-page .bill-tbl th.right { text-align: center; white-space: nowrap; }
+
+.bill-page .panel.empty { margin-bottom: .75rem; }
+
+/* tablet (768–1023) */
+@media (max-width: 1023px) {
+  .bill-page .bill-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bill-page .bill-approve { width: 100%; }
+  .bill-page .bill-approve input { flex: 1; width: auto; min-width: 10rem; }
+  .bill-page .bill-tbl { font-size: .8rem; }
+  .bill-page .bill-tbl th, .bill-page .bill-tbl td { padding-left: .55rem; padding-right: .55rem; }
+}

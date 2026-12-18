@@ -13,17 +13,20 @@ export default function OcrWorkbench() {
   const selectedSummary = items.find((d) => d.id === selectedId);
 
   return (
-    <div className="layout">
-      <aside>
+    <div className="wb">
+      <aside className="wb-aside" aria-label="Documents">
         <h1>Handwriting OCR</h1>
         <UploadPanel />
-        <DocumentList />
+        <div>
+          <div className="cap wb-cap">Documents · {items.length}</div>
+          <DocumentList />
+        </div>
       </aside>
-      <main>
+      <main className="wb-main">
         {selectedSummary ? (
           <DocumentViewer summary={selectedSummary} detail={selected} />
         ) : (
-          <p className="muted">Upload or select a document.</p>
+          <div className="empty wb-none">Upload or select a document.</div>
         )}
       </main>
     </div>

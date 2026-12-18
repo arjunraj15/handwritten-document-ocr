@@ -89,6 +89,9 @@ async def upload_document(
         img = check_image(data, settings)  # same checks as the watched-folder sync
     except IntakeError as e:
         raise HTTPException(e.status_code, str(e)) from None
+    same = db.scalars(select(Document).where(Document.sha256 == img.sha256).order_by(Document.created_at).limit(1)).first()
+    if same is not None:  # same bytes as a scan already stored: billing it twice would double the amount
+        raise HTTPException(status.HTTP_409_CONFLICT, f"already uploaded as {same.filename} (same file contents)")
     doc = store_document(db, settings, file.filename or "upload", img, engine, model)
     doc_id = doc.id
     log.info("document queued", extra={"document_id": str(doc_id)})

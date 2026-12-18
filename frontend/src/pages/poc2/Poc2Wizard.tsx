@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { api } from "../../api/client";
 import { POC2_CHANGED, Poc2Metrics } from "./shared";
+import { StepItem, type StepStatus } from "../poc1/Wizard";
 
 /** The POC 2 workflow, in order. The sales order CSV is data from outside, so it is in the top bar, not a step. */
 export const STEPS = [
@@ -11,8 +12,6 @@ export const STEPS = [
   { path: "/poc2/approved", title: "Approved orders", hint: "Approve each PO and export the reconciled orders" },
 ] as const;
 
-type StepState = "done" | "attention" | "active" | "todo" | "blocked";
-interface StepStatus { state: StepState; text: string }
 
 function statusOf(m: Poc2Metrics | null): StepStatus[] {
   if (!m) return STEPS.map(() => ({ state: "todo", text: "…" }));
@@ -47,8 +46,6 @@ function useStepStatus() {
   return statusOf(m);
 }
 
-const ICON: Record<StepState, string> = { done: "✓", attention: "!", active: "…", todo: "", blocked: "–" };
-
 function Bar({ status }: { status: StepStatus[] }) {
   const { pathname } = useLocation();
   const next = status.findIndex((s) => s.state !== "done");
@@ -57,21 +54,9 @@ function Bar({ status }: { status: StepStatus[] }) {
   return (
     <nav className="wizard" aria-label="POC 2 steps" ref={bar}>
       <ol>
-        {STEPS.map((s, i) => {
-          const st = status[i];
-          const current = pathname === s.path;
-          return (
-            <li key={s.path} className={`step ${st.state} ${current ? "current" : ""}`}>
-              <NavLink to={s.path} title={s.hint} aria-current={current ? "step" : undefined}>
-                <span className="dot">{ICON[st.state] || i + 1}</span>
-                <span className="step-text">
-                  <span className="step-title">{i + 1}. {s.title}{i === next && !current ? <em className="next-pill">next</em> : null}</span>
-                  <span className="step-status">{st.text}</span>
-                </span>
-              </NavLink>
-            </li>
-          );
-        })}
+        {STEPS.map((s, i) => (
+          <StepItem key={s.path} {...s} index={i} status={status[i]} current={pathname === s.path} next={i === next && pathname !== s.path} />
+        ))}
       </ol>
       <div className="wizard-side">
         <NavLink to="/poc2" end>Overview</NavLink>

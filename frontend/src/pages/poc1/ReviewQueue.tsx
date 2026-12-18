@@ -3,7 +3,8 @@ import { toast, useToastError } from "../../components/Toast";
 import { Link } from "react-router-dom";
 import { api } from "../../api/client";
 import type { DocumentPage, SheetCells } from "../../api/types";
-import { ACTION_TEXT, CODE_TEXT, Decision, QueueItem, Sheet, errText, fmtTime, useReviewer } from "./review";
+import { Alert, Count, Empty, Icon, Meter, PageHead, Pill, SearchBox, Seg, Sev, Spinner, Tabs } from "../../components/ui";
+import { ACTION_TEXT, CODE_TEXT, Decision, QueueItem, ReviewerPicker, Sheet, errText, fmtTime, useReviewer } from "./review";
 import { JobDataView, OpSummary } from "./JobDataView";
 import { announceChange } from "./Wizard";
 
@@ -12,6 +13,8 @@ import { announceChange } from "./Wizard";
  *   sheets (progress)  |  that sheet's exceptions (checklist)  |  the decision for the selected one
  * Buttons show the values they would approve, a comment is one click away (quick chips), the next
  * open item is selected after each decision, and a finished sheet can be approved for billing here.
+ * Layout and classes follow pReview / detailPanel in mockup/docreconcile-mockup.html; styles in
+ * src/styles/poc1-review.css, scoped to .rvq.
  */
 
 type View = "todo" | "decided" | "all";
@@ -28,13 +31,36 @@ interface SheetGroup {
   items: QueueItem[];
   open: number;
   errors: number;
+  held: number;
 }
 
 const isOpen = (i: QueueItem) => i.state === "open";
-const where = (i: QueueItem) => [i.row ? `Row ${i.row}` : "Header", i.op_seq ? `OP ${i.op_seq}` : null, i.field.replace("_", " ")]
+const fieldText = (f: string) => { const t = f.replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
+const where = (i: QueueItem) => [i.row ? `Row ${i.row}` : "Header", i.op_seq ? `OP ${i.op_seq}` : null, fieldText(i.field)]
   .filter(Boolean).join(" · ");
 const jobDataOf = (i: QueueItem) => (i.code.startsWith("JOB_") ? i.suggested_value : i.job_data_value);
 const usable = (v: string | null | undefined) => !!v && !v.startsWith("(");
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+
+/**
+ * Client-side check of a typed value, mirroring the backend's parsers (routing/record.py parse_hours /
+ * parse_int, used by reconcile/review.py NUMERIC), so nothing the backend accepts is refused here.
+ * null = nothing typed, "" = looks right, text = what is wrong.
+ */
+function validateValue(field: string, raw: string): string | null {
+  const v = raw.trim();
+  if (!v) return null;
+  if (field === "hours") {
+    const t = v.toLowerCase().replace(/ /g, "");
+    const hm = /^(\d{1,2}):(\d{2})$/.exec(t);
+    const ok = hm ? Number(hm[2]) < 60 : /^(\d*\.?\d+)(mins?|m)$/.test(t) || /^(\d*\.?\d+)(h|hr|hrs|hours?)?$/.test(t);
+    return ok ? "" : "Enter hours as a number, e.g. 2.6";
+  }
+  if (field === "qty_good" || field === "qty_scrap") {
+    return /^\d+$/.test(v.replace(/[, ]/g, "")) ? "" : "Enter a whole number of parts";
+  }
+  return "";
+}
 
 export default function ReviewQueue() {
   const reviewer = useReviewer();
@@ -60,30 +86,35 @@ export default function ReviewQueue() {
   }, []);
 
   // group by sheet; sheets with open errors first, then priority customers, then job
-  const sheets = useMemo<SheetGroup[]>(() => {
+  const allSheets = useMemo<SheetGroup[]>(() => {
     const by = new Map<string, SheetGroup>();
     for (const i of items ?? []) {
       const g = by.get(i.document_id) ?? { documentId: i.document_id, file: i.file, job: i.job_no ?? "?",
-        priority: false, uploaded: uploaded[i.document_id] ?? null, items: [], open: 0, errors: 0 };
+        priority: false, uploaded: uploaded[i.document_id] ?? null, items: [], open: 0, errors: 0, held: 0 };
       g.items.push(i);
       g.priority ||= i.priority_customer;
+      if (i.state === "held") g.held += 1;
       if (isOpen(i)) {
         g.open += 1;
         if (i.severity === "ERROR") g.errors += 1;
       }
       by.set(i.document_id, g);
     }
-    const q = search.trim().toLowerCase();
     return [...by.values()]
       .map((g) => ({ ...g, items: [...g.items].sort((a, b) =>
-        (a.row ?? -1) - (b.row ?? -1) || SEV_ORDER[a.severity] - SEV_ORDER[b.severity]) }))
+        (a.row ?? -1) - (b.row ?? -1) || SEV_ORDER[a.severity] - SEV_ORDER[b.severity]) }));
+  }, [items, uploaded]);
+
+  const sheets = useMemo<SheetGroup[]>(() => {
+    const q = search.trim().toLowerCase();
+    return allSheets
       // the sheet being worked on stays listed until the reviewer moves on, so its approval card can show
       .filter((g) => g.documentId === sheetId
         || (view === "todo" ? g.open > 0 : view === "decided" ? g.open === 0 : true))
       .filter((g) => !q || g.file.toLowerCase().includes(q) || g.job.toLowerCase().includes(q))
       .sort((a, b) => (b.errors > 0 ? 1 : 0) - (a.errors > 0 ? 1 : 0) || Number(b.priority) - Number(a.priority)
         || a.job.localeCompare(b.job) || (a.uploaded ?? "").localeCompare(b.uploaded ?? ""));
-  }, [items, uploaded, view, search, sheetId]);
+  }, [allSheets, view, search, sheetId]);
 
   const sheet = sheets.find((s) => s.documentId === sheetId) ?? null;
   const item = sheet?.items.find((i) => i.id === itemId) ?? null;
@@ -106,6 +137,7 @@ export default function ReviewQueue() {
     return { open: open.length - info, info, errors: open.filter((i) => i.severity === "ERROR").length,
       sheets: new Set(open.map((i) => i.document_id)).size, decided: all.length - open.length, all: all.length };
   }, [items]);
+  const sheetsTodo = allSheets.filter((s) => s.open > 0).length;
 
   // after a decision: reload, then go to the next open item on this sheet
   const decided = async () => {
@@ -119,6 +151,16 @@ export default function ReviewQueue() {
     const next = [...mine.slice(at + 1), ...mine.slice(0, Math.max(at, 0))].find(isOpen);
     setItemId(next?.id ?? null);
   };
+
+  // a new item (picked or auto-advanced to after a decision) starts at the top of the panel, not where the last form ended
+  useEffect(() => {
+    const el = document.querySelector<HTMLElement>(".rvq .col-detail");
+    if (!el) return;
+    const header = (document.querySelector(".topnav")?.getBoundingClientRect().height ?? 0)
+      + (document.querySelector(".wizard")?.getBoundingClientRect().height ?? 0) + 12;
+    const top = el.getBoundingClientRect().top - header;
+    if (top < 0) window.scrollBy({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [itemId]);
 
   // ↑ / ↓ move through the sheet's exceptions (not while typing)
   useEffect(() => {
@@ -135,85 +177,66 @@ export default function ReviewQueue() {
     return () => window.removeEventListener("keydown", onKey);
   }, [sheet, itemId]);
 
+  const summary = items == null ? "Loading…" : totals.open
+    ? <><b>{totals.open}</b> to decide on <b>{totals.sheets}</b> sheet{totals.sheets === 1 ? "" : "s"} · {plural(totals.errors, "error")}
+      {" · "}{totals.info} information only · {totals.decided} decided</>
+    : <>Everything that blocks billing is decided{totals.info ? ` (${plural(totals.info, "information item")} left)` : ""}.{" "}
+      <Link className="ulink" to="/poc1/billing">Go to billing →</Link></>;
+
   return (
-    <section className="rv">
-      <header className="rv-head">
-        <div>
-          <h2>Review</h2>
-          <p className="muted">
-            {items == null ? "Loading…" : totals.open
-              ? <><strong>{totals.open}</strong> to decide on <strong>{totals.sheets}</strong> sheet{totals.sheets === 1 ? "" : "s"}
-                {totals.errors ? <> · <span className="rv-err">{totals.errors} errors</span></> : null}
-                {totals.info ? <> · {totals.info} information only</> : null} · {totals.decided} decided</>
-              : <>Everything that blocks billing is decided{totals.info ? ` (${totals.info} information items left)` : ""}.{" "}
-                <Link to="/poc1/billing">Go to billing →</Link></>}
-          </p>
-        </div>
-        <label className={`rv-who ${reviewer.name ? "" : "missing"}`}>
-          <span>Reviewing as</span>
-          <select value={reviewer.name} onChange={(e) => reviewer.choose(e.target.value)}>
-            <option value="">Choose your name…</option>
-            {reviewer.names.map((n) => <option key={n} value={n}>{n}</option>)}
-          </select>
-        </label>
-        <details className="rv-export">
-          <summary>Export</summary>
-          <a href="/api/v1/review/exceptions.csv" download>Exceptions + decisions (CSV)</a>
-          <a href="/api/v1/review/report.xlsx" download>Excel report</a>
-        </details>
-      </header>
+    <section className="rvq">
+      <PageHead title="Review" sub={summary}
+                actions={<><ReviewerPicker {...reviewer} label="Reviewing as" /><ExportMenu /></>} />
 
       {!reviewer.name && (
-        <div className="rv-banner">Choose your name (Reviewing as, top right) to start deciding. Every decision is
-          recorded with your name, the time and your comment.</div>
+        <Alert tone="warn">Choose your name (Reviewing as, top right) to start deciding. Every decision is recorded with your
+          name, the time and your comment.</Alert>
       )}
 
-      <div className="rv-tools">
-        <div className="seg" role="tablist" aria-label="Show">
-          {([["todo", `To do (${totals.open + totals.info})`], ["decided", "Done"], ["all", "All"]] as [View, string][]).map(([v, label]) => (
-            <button key={v} role="tab" aria-selected={view === v} className={view === v ? "on" : ""} onClick={() => setView(v)}>
-              {label}
-            </button>
-          ))}
-        </div>
-        <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Find a job or file…"
-               aria-label="Find a job or file" />
-        <span className="muted rv-keys">↑ ↓ move between items</span>
+      <div className="review-bar">
+        <Seg<View> value={view} onChange={setView}
+                   items={[{ key: "todo", label: "To do", n: sheetsTodo }, { key: "decided", label: "Done" }, { key: "all", label: "All" }]} />
+        <SearchBox value={search} onChange={setSearch} placeholder="Find a job or file…" />
+        <span className="small subtle keys">
+          <kbd>↑</kbd><kbd>↓</kbd> items · <kbd>1</kbd>–<kbd>4</kbd> choose · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> confirm
+        </span>
       </div>
 
-      <div className="rv-grid">
-        <SheetList sheets={sheets} selected={sheetId} onPick={(id) => { setSheetId(id); setItemId(null); }} view={view} />
+      <div className="review-grid">
+        <SheetList sheets={sheets} selected={sheetId} loading={items == null} view={view}
+                   onPick={(id) => { setSheetId(id); setItemId(null); }} />
         {sheet ? (
           <>
             <ItemList sheet={sheet} selected={itemId} onPick={setItemId} reviewer={reviewer.name} onDone={decided} />
-            <div className="rv-right">
-              <div className="rv-tabs" role="tablist" aria-label="Decision or job data">
-                <button role="tab" aria-selected={tab === "decide"} className={tab === "decide" ? "on" : ""}
-                        onClick={() => setTab("decide")}>{item ? "Decide" : "Sheet"}</button>
-                <button role="tab" aria-selected={tab === "job"} className={tab === "job" ? "on" : ""}
-                        onClick={() => setTab("job")}>Job data</button>
+            <section className="panel flush col-detail">
+              <div className="panel-head detail-tabs">
+                <Tabs<"decide" | "job"> label="Decision or job data" value={tab} onChange={setTab}
+                                        items={[{ key: "decide", label: item ? "Decide" : "Sheet" }, { key: "job", label: "Job data" }]} />
               </div>
-              {tab === "job" ? (
-                <article className="rv-panel">
+              <div className="panel-body">
+                {tab === "job" ? (
                   <JobDataView documentId={sheet.documentId} jobNo={jobNo} highlightOp={item?.op_seq ?? null}
                                issue={item ? `${CODE_TEXT[item.code] ?? item.code} · ${where(item)}` : null}
                                suggested={notFound && notFound.state === "open" ? notFound.suggested_value : null} />
-                </article>
-              ) : item ? (
-                <DecisionPanel key={item.id + (item.decision?.id ?? "")} item={item} reviewer={reviewer.name} onDone={decided}
-                               jobNo={jobNo} onShowJob={() => setTab("job")} />
-              ) : (
-                <SheetDone sheet={sheet} reviewer={reviewer.name} onApproved={load}
-                           onNext={() => {
-                             const i = sheets.findIndex((s) => s.documentId === sheet.documentId);
-                             const nxt = sheets.slice(i + 1).find((s) => s.open > 0) ?? sheets.find((s) => s.open > 0 && s !== sheet);
-                             if (nxt) { setSheetId(nxt.documentId); setItemId(null); }
-                           }} />
-              )}
-            </div>
+                ) : item ? (
+                  <DecisionPanel key={item.id + (item.decision?.id ?? "")} item={item} reviewer={reviewer.name} onDone={decided}
+                                 jobNo={jobNo} onShowJob={() => setTab("job")} />
+                ) : (
+                  <SheetDone sheet={sheet} reviewer={reviewer.name} onApproved={load}
+                             onNext={() => {
+                               const i = sheets.findIndex((s) => s.documentId === sheet.documentId);
+                               const nxt = sheets.slice(i + 1).find((s) => s.open > 0) ?? sheets.find((s) => s.open > 0 && s !== sheet);
+                               if (nxt) { setSheetId(nxt.documentId); setItemId(null); }
+                             }} />
+                )}
+              </div>
+            </section>
           </>
         ) : (
-          <div className="rv-empty">{items == null ? "Loading…" : "Nothing to show here."}</div>
+          <>
+            <section className="panel flush col-items"><Empty>{items == null ? "Loading…" : "Nothing to show here."}</Empty></section>
+            <section className="panel flush col-detail"><Empty>{items == null ? "Loading…" : "Nothing to show here."}</Empty></section>
+          </>
         )}
       </div>
     </section>
@@ -221,39 +244,71 @@ export default function ReviewQueue() {
 }
 
 // -------------------------------------------------------------------------------------------
+// Export ▾ (menu popover)
+// -------------------------------------------------------------------------------------------
+function ExportMenu() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+  return (
+    <div className="menu" ref={ref}>
+      <button type="button" className="btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <Icon name="download" size={14} /> Export ▾
+      </button>
+      {open && (
+        <div className="menu-pop" role="menu">
+          <a role="menuitem" href="/api/v1/review/exceptions.csv" download onClick={() => setOpen(false)}>
+            <Icon name="download" size={14} /> Exceptions + decisions (CSV)</a>
+          <a role="menuitem" href="/api/v1/review/report.xlsx" download onClick={() => setOpen(false)}>
+            <Icon name="download" size={14} /> Excel report</a>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// -------------------------------------------------------------------------------------------
 // Sheets
 // -------------------------------------------------------------------------------------------
-function SheetList({ sheets, selected, onPick, view }: { sheets: SheetGroup[]; selected: string | null;
-  onPick: (id: string) => void; view: View }) {
+function SheetList({ sheets, selected, onPick, view, loading }: { sheets: SheetGroup[]; selected: string | null;
+  onPick: (id: string) => void; view: View; loading: boolean }) {
   const files = new Map<string, number>();
   sheets.forEach((s) => files.set(s.file, (files.get(s.file) ?? 0) + 1));
   return (
-    <nav className="rv-sheets" aria-label="Sheets">
-      <div className="rv-col-head">Sheets <span className="muted">({sheets.length})</span></div>
-      <ul>
+    <nav className="panel flush col-sheets" aria-label="Sheets">
+      <div className="panel-head"><h3>Sheets <Count n={sheets.length} /></h3></div>
+      <div className="col-scroll">
         {sheets.map((s) => {
           const done = s.items.length - s.open;
           return (
-            <li key={s.documentId}>
-              <button className={s.documentId === selected ? "on" : ""} onClick={() => onPick(s.documentId)}>
-                <span className="rv-sheet-top">
-                  <strong>Job {s.job}</strong>
-                  {s.open === 0 ? <span className="rv-tick" title="All decided">✓</span>
-                    : <span className={`rv-count ${s.errors ? "err" : ""}`}>{s.open}</span>}
-                </span>
-                <span className="muted rv-file">
-                  {s.file}{(files.get(s.file) ?? 0) > 1 && s.uploaded ? ` · ${fmtTime(s.uploaded)}` : ""}
-                </span>
-                {s.priority && <span className="rv-prio">Priority customer</span>}
-                <span className="rv-progress" aria-label={`${done} of ${s.items.length} decided`}>
-                  <span style={{ width: `${(done / s.items.length) * 100}%` }} />
-                </span>
-              </button>
-            </li>
+            <button key={s.documentId} type="button" className={`sheetbtn ${s.documentId === selected ? "sel" : ""}`}
+                    aria-current={s.documentId === selected} onClick={() => onPick(s.documentId)}>
+              <span className="top">
+                <b>Job {s.job}</b>
+                {s.open === 0 ? <span className="opencount done" title="All decided">✓</span>
+                  : <span className={`opencount ${s.errors ? "err" : ""}`} title={`${s.open} to decide`}>{s.open}</span>}
+              </span>
+              <span className="small muted file">
+                {s.file}{(files.get(s.file) ?? 0) > 1 && s.uploaded ? ` · ${fmtTime(s.uploaded)}` : ""}
+              </span>
+              {s.priority && <span className="pills"><Pill tone="blue">Priority customer</Pill></span>}
+              {s.held > 0 && <span className="pills"><Pill tone="amber">{s.held} on hold</Pill></span>}
+              {s.items.length > 0 && <Meter value={(done / s.items.length) * 100} label={`${done} of ${s.items.length} decided`} />}
+            </button>
           );
         })}
-        {!sheets.length && <li className="muted rv-none">{view === "todo" ? "No sheets waiting. 🎉" : "No sheets."}</li>}
-      </ul>
+        {!sheets.length && <Empty>{loading ? "Loading…" : view === "todo" ? "No sheets waiting. 🎉" : "No sheets."}</Empty>}
+      </div>
     </nav>
   );
 }
@@ -263,9 +318,15 @@ function SheetList({ sheets, selected, onPick, view }: { sheets: SheetGroup[]; s
 // -------------------------------------------------------------------------------------------
 function ItemList({ sheet, selected, onPick, reviewer, onDone }: { sheet: SheetGroup; selected: string | null;
   onPick: (id: string) => void; reviewer: string; onDone: () => void }) {
-  const ref = useRef<HTMLUListElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    ref.current?.querySelector(".on")?.scrollIntoView({ block: "nearest" });
+    // keep the selected row visible inside the list only (scrollIntoView would also scroll the page)
+    const box = ref.current, row = box?.querySelector<HTMLElement>(".sel");
+    if (box && row) {
+      const top = row.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop, bottom = top + row.offsetHeight;
+      if (top < box.scrollTop) box.scrollTop = top;
+      else if (bottom > box.scrollTop + box.clientHeight) box.scrollTop = bottom - box.clientHeight;
+    }
   }, [selected]);
   const openInfo = sheet.items.filter((i) => isOpen(i) && i.severity === "INFO");
   const [busy, setBusy] = useState(false);
@@ -277,39 +338,43 @@ function ItemList({ sheet, selected, onPick, reviewer, onDone }: { sheet: SheetG
         comment: "Information only: accepted as read" }).catch(() => undefined);
     }
     setBusy(false);
-    toast.success(`${openInfo.length} information item${openInfo.length === 1 ? "" : "s"} accepted`);
+    toast.success(`${plural(openInfo.length, "information item")} accepted`);
     onDone();
   };
   const done = sheet.items.length - sheet.open;
   return (
-    <div className="rv-items">
-      <div className="rv-col-head">
-        <span>Job {sheet.job} <span className="muted">· {done} of {sheet.items.length} decided</span></span>
-        <Link to="/poc1/documents" className="muted">Open sheet</Link>
+    <section className="panel flush col-items" aria-label={`Job ${sheet.job} items`}>
+      <div className="panel-head">
+        <h3>Job {sheet.job} · {done} of {sheet.items.length} decided</h3>
+        <Link to="/poc1/documents" className="ulink small">Open sheet</Link>
       </div>
-      <ul ref={ref}>
+      <div className="col-scroll" ref={ref}>
         {sheet.items.map((i) => (
-          <li key={i.id}>
-            <button className={`${i.id === selected ? "on" : ""} sev-${i.severity}`} onClick={() => onPick(i.id)}>
-              <span className={`rv-state ${i.state}`} aria-label={i.state}>
-                {i.state === "open" ? "" : i.state === "held" ? "Ⅱ" : "✓"}
+          <button key={i.id} type="button" className={`itembtn ${i.id === selected ? "sel" : ""}`} aria-current={i.id === selected}
+                  onClick={() => onPick(i.id)}>
+            <span className="top">
+              <span className="item-title">
+                <span className={`mark ${i.state}`} aria-label={i.state} role="img">
+                  {i.state === "open" ? "" : i.state === "held" ? "Ⅱ" : "✓"}
+                </span>
+                {CODE_TEXT[i.code] ?? i.code}
               </span>
-              <span className="rv-item-text">
-                <span className="rv-item-title">{CODE_TEXT[i.code] ?? i.code}</span>
-                <span className="muted">{where(i)}</span>
-              </span>
-              <span className={`sev ${i.severity}`}>{i.severity === "WARN" ? "CHECK" : i.severity}</span>
-            </button>
-          </li>
+              <Sev s={i.severity} />
+            </span>
+            <span className="item-loc">{where(i)}</span>
+          </button>
         ))}
-      </ul>
+        {!sheet.items.length && <Empty>No differences to decide.</Empty>}
+      </div>
       {openInfo.length > 0 && (
-        <button className="rv-bulk" disabled={busy || !reviewer} onClick={acceptInfo}
-                title="Unit conversions and other information-only items, accepted as read, under your name">
-          {busy ? "Saving…" : `Accept ${openInfo.length} information item${openInfo.length === 1 ? "" : "s"}`}
-        </button>
+        <div className="panel-body bulk">
+          <button type="button" className="btn" disabled={busy || !reviewer} onClick={acceptInfo}
+                  title="Unit conversions and other information-only items, accepted as read, under your name">
+            {busy ? <><Spinner /> Saving…</> : `Accept ${plural(openInfo.length, "information item")}`}
+          </button>
+        </div>
       )}
-    </div>
+    </section>
   );
 }
 
@@ -329,10 +394,12 @@ function DecisionPanel({ item, reviewer, onDone, jobNo, onShowJob }: { item: Que
   const [comment, setComment] = useState("");
   const [value, setValue] = useState(item.suggested_value ?? "");
   const [busy, setBusy] = useState<string | null>(null);
+  const [tried, setTried] = useState(false);
   const [, setError] = useToastError();
   const [history, setHistory] = useState<Decision[]>([]);
   const [wide, setWide] = useState(false);
   const commentRef = useRef<HTMLTextAreaElement>(null);
+  const valueRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     api.get<Decision[]>(`/exceptions/${item.id}/history`).then((r) => setHistory(r.data)).catch(() => undefined);
   }, [item.id]);
@@ -342,7 +409,6 @@ function DecisionPanel({ item, reviewer, onDone, jobNo, onShowJob }: { item: Que
   const canSheet = item.code !== "JOB_NOT_FOUND" && usable(sheetVal) && sheetVal !== "(blank)" && sheetVal !== "(row empty)";
   const canJob = usable(jobVal);
   const [choice, setChoice] = useState<Choice | null>(null);
-  const valueRef = useRef<HTMLInputElement>(null);
   const options: Option[] = [
     { action: "accept_sheet", title: "Keep the sheet value", value: canSheet ? sheetVal : "—",
       help: "What was written on the routing sheet",
@@ -354,10 +420,12 @@ function DecisionPanel({ item, reviewer, onDone, jobNo, onShowJob }: { item: Que
     { action: "hold", title: "Put on hold", value: "Hold", help: "Keep it out of billing until someone decides", disabledWhy: null },
   ];
   const chosen = options.find((o) => o.action === choice) ?? null;
-  const missing = !reviewer ? "Choose your name first (Reviewing as, top right)."
-    : !choice ? "Choose what to do above."
-      : choice === "correct" && !value.trim() ? "Enter the value."
-        : !comment.trim() ? "Add the reason." : null;
+  const vErr = choice === "correct" ? validateValue(item.field, value) : null;
+  const missing: [string, string] | null = !reviewer ? ["name", "Choose your name first (Reviewing as, top right)."]
+    : !choice ? ["choice", "Choose what to do above."]
+      : choice === "correct" && !value.trim() ? ["value", "Enter the value."]
+        : choice === "correct" && vErr ? ["value", vErr]
+          : !comment.trim() ? ["reason", "Add the reason."] : null;
   const confirmLabel = !chosen ? "Confirm"
     : chosen.action === "accept_sheet" ? `Confirm: keep ${sheetVal}`
       : chosen.action === "accept_job_data" ? `Confirm: use ${jobVal}`
@@ -369,19 +437,28 @@ function DecisionPanel({ item, reviewer, onDone, jobNo, onShowJob }: { item: Que
     if (c === "correct") setTimeout(() => valueRef.current?.focus(), 0);
     else setTimeout(() => commentRef.current?.focus(), 0);
   };
+  const focusMissing = (what: string) => setTimeout(() => {
+    if (what === "value") valueRef.current?.focus();
+    else if (what === "reason") commentRef.current?.focus();
+    else if (what === "name") document.querySelector<HTMLSelectElement>(".rvq .page-head select")?.focus();
+    else document.querySelector<HTMLInputElement>(".rvq .choices input:not(:disabled)")?.focus();
+  }, 0);
 
   const send = async (action: string) => {
     setError(null);
     if (!reviewer) return setError("Choose your name first (Reviewing as, top right).");
     if (!comment.trim()) {
+      setTried(true);
       commentRef.current?.focus();
-      return setError(action === "reopen" ? "Add the reason for reopening." : "Add the reason.");
+      return action === "reopen" ? undefined : setError("Add the reason.");
     }
     setBusy(action);
     try {
       await api.post(`/exceptions/${item.id}/decision`, { reviewer, action, comment, value: action === "correct" ? value : null });
-      toast.success(({ accept_sheet: "Kept the sheet value", accept_job_data: "Used the job data value", correct: "Value corrected",
-        hold: "Put on hold", reopen: "Reopened" } as Record<string, string>)[action] ?? "Decision saved");
+      const text = ({ accept_sheet: "Kept the sheet value", accept_job_data: "Used the job data value", correct: "Value corrected",
+        hold: "Put on hold", reopen: "Reopened" } as Record<string, string>)[action] ?? "Decision saved";
+      if (action === "hold" || action === "reopen") toast.info(text);
+      else toast.success(text);
       onDone();
     } catch (e) {
       setError(errText(e, "Could not save the decision"));
@@ -389,112 +466,163 @@ function DecisionPanel({ item, reviewer, onDone, jobNo, onShowJob }: { item: Que
       setBusy(null);
     }
   };
+  const confirm = () => {
+    if (busy) return;
+    if (missing) {
+      setTried(true);
+      focusMissing(missing[0]);
+      return;
+    }
+    if (choice) send(choice);
+  };
+
+  // 1–4 pick an option and Ctrl/Cmd+Enter confirms, from anywhere on the page (digits not while typing)
+  const keyRef = useRef<(e: KeyboardEvent) => void>(() => undefined);
+  keyRef.current = (e: KeyboardEvent) => {
+    if (item.state !== "open" || busy) return;
+    const t = e.target as HTMLElement;
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+      if (t.closest(".reopen")) return;
+      e.preventDefault();
+      confirm();
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName) || t.isContentEditable) return;
+    const n = Number(e.key);
+    const o = n >= 1 && n <= options.length ? options[n - 1] : null;
+    if (o && !o.disabledWhy) {
+      e.preventDefault();
+      pick(o.action);
+    }
+  };
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => keyRef.current(e);
+    window.addEventListener("keydown", on);
+    return () => window.removeEventListener("keydown", on);
+  }, []);
+
+  const diff = !!jobVal && sheetVal !== jobVal;
+  const need = tried && missing ? missing[0] : null;
+  const showJob = <button type="button" className="ulink small" onClick={onShowJob}>See the whole job →</button>;
 
   return (
-    <article className="rv-panel">
-      <div className="rv-panel-head">
-        <span className={`sev ${item.severity}`}>{item.severity === "WARN" ? "CHECK" : item.severity}</span>
+    <article className="decision">
+      <div className="row">
+        <Sev s={item.severity} />
         <h3>{CODE_TEXT[item.code] ?? item.code}</h3>
-        <span className="muted">{where(item)}</span>
+        <span className="small muted">{where(item)}</span>
       </div>
-      <p className="rv-msg">{item.message}</p>
+      <p className="msg">{item.message}</p>
 
-      <div className={`rv-crop-wrap ${wide ? "wide" : ""}`}>
+      <div className="evidence">
+      <div className="crop">
         <CellCrop docId={item.document_id} cellIds={item.cell_ids} wide={wide} />
-        <button className="rv-link" onClick={() => setWide(!wide)}>{wide ? "Show less" : "Show more of the sheet"}</button>
+        <button type="button" className="ulink small" onClick={() => setWide(!wide)}>{wide ? "Show less" : "Show more of the sheet"}</button>
       </div>
 
-      <div className="rv-compare">
-        <div><span className="muted">On the sheet</span><strong>{sheetVal || "—"}</strong></div>
-        <div><span className="muted">In the job data</span><strong>{jobVal || "—"}</strong></div>
+      <div className="compare">
+        <div className={diff ? "diff" : ""}><span className="cap">On the sheet</span><div className="v">{sheetVal || "—"}</div></div>
+        <div><span className="cap">In the job data</span><div className="v">{jobVal || "—"}</div></div>
       </div>
-      <div className="rv-opwrap">
-        <OpSummary jobNo={item.code === "JOB_NOT_FOUND" ? null : jobNo} opSeq={item.op_seq} />
-        <button className="rv-link inline" onClick={onShowJob}>See the whole job →</button>
       </div>
+      {item.code === "JOB_NOT_FOUND"
+        ? <p className="small muted opline">Job {item.job_no ?? "?"} is not in the job data. {showJob}</p>
+        : <OpSummary jobNo={jobNo} opSeq={item.op_seq} action={showJob} />}
 
       {item.state === "open" ? (
         <>
-          <fieldset className="rv-decide">
+          <fieldset>
             <legend>1. What should be billed?</legend>
-            <div className="rv-options" role="radiogroup" aria-label="Decision">
-              {options.map((o) => {
+            <div className={`choices ${need === "choice" ? "need" : ""}`} role="radiogroup" aria-label="Decision">
+              {options.map((o, n) => {
                 const disabled = !!o.disabledWhy || !!busy;
                 const on = choice === o.action;
                 return (
-                  <label key={o.action} className={`rv-option ${on ? "on" : ""} ${o.disabledWhy ? "off" : ""} ${o.action === "hold" ? "hold" : ""}`}
+                  <label key={o.action} className={`choice ${on ? "on" : ""} ${o.action === "hold" ? "hold" : ""} ${o.disabledWhy ? "dis" : ""}`}
                          title={o.disabledWhy ?? undefined}>
-                    <input type="radio" name={`decision-${item.id}`} className="sr-only" checked={on} disabled={disabled}
+                    <input type="radio" name={`decision-${item.id}`} value={o.action} checked={on} disabled={disabled}
                            onChange={() => pick(o.action)} />
-                    <span className="rv-radio" aria-hidden />
-                    <span className="rv-opt-body">
-                      <span className="rv-opt-title">{o.title}</span>
-                      {o.action === "correct" ? (
-                        <input ref={valueRef} className="rv-opt-input" value={value} maxLength={80} placeholder="e.g. 2.6"
-                               aria-label="Corrected value" onFocus={() => setChoice("correct")}
-                               onChange={(e) => { setValue(e.target.value); setChoice("correct"); }} />
-                      ) : (
-                        <strong className="rv-opt-value">{o.value}</strong>
-                      )}
-                      <span className="rv-opt-help">{o.disabledWhy ?? o.help}</span>
-                    </span>
+                    <span className="t">{o.title}</span>
+                    {!o.disabledWhy && <kbd className="key" aria-hidden>{n + 1}</kbd>}
+                    {o.value != null && <span className="val">{o.value}</span>}
+                    {o.action === "correct" && on && (
+                      <>
+                        <input ref={valueRef} className={`input ${(need === "value") || vErr ? "invalid" : vErr === "" ? "valid" : ""}`}
+                               value={value} maxLength={80} placeholder="e.g. 2.6" aria-label="Corrected value" aria-invalid={!!vErr}
+                               onChange={(e) => setValue(e.target.value)} />
+                        {vErr ? <span className="field-msg err">{vErr}</span>
+                          : vErr === "" ? <span className="field-msg ok">✓ Looks right</span> : null}
+                      </>
+                    )}
+                    <span className="help">{o.disabledWhy ?? o.help}</span>
                   </label>
                 );
               })}
             </div>
           </fieldset>
 
-          <fieldset className="rv-decide">
-            <legend>2. Reason <span className="muted">(required, saved in the audit log)</span></legend>
-            <textarea ref={commentRef} rows={2} maxLength={1000} value={comment} className="rv-reason"
-                      onChange={(e) => setComment(e.target.value)} aria-label="Reason"
-                      placeholder="e.g. Checked against the scan: the operator wrote 0"
-                      onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !missing && choice) send(choice); }} />
-            <div className="rv-chips rv-suggest" aria-label="Suggested reasons">
-              <span className="muted">Suggestions:</span>
+          <fieldset>
+            <legend>2. Reason (required, saved in the audit log)</legend>
+            <textarea ref={commentRef} maxLength={1000} value={comment} className={`textarea ${need === "reason" ? "invalid" : ""}`}
+                      onChange={(e) => setComment(e.target.value)} aria-label="Reason" aria-invalid={need === "reason"}
+                      placeholder="e.g. Checked against the scan: the operator wrote 0" rows={2} />
+            <div className="chips" aria-label="Suggested reasons">
+              <span className="small muted">Suggestions:</span>
               {(choice ? REASONS[choice] : GENERIC_REASONS).map((t) => (
-                <button key={t} type="button" className={comment.trim() === t ? "on" : ""}
+                <button key={t} type="button" className={`chip ${comment.trim() === t ? "on" : ""}`}
                         onClick={() => { setComment(t); commentRef.current?.focus(); }}>{t}</button>
               ))}
             </div>
           </fieldset>
 
-          <div className="rv-confirm">
-            <span className="rv-confirm-what">
-              {missing ?? <>Recorded as <strong>{reviewer}</strong>, {where(item)}</>}
+          <div className="confirm-row">
+            <span className={`msg ${need ? "need" : ""}`} aria-live="polite">
+              {missing ? `${tried ? "⚠ " : ""}${missing[1]}` : <>Recorded as <b>{reviewer}</b>, {where(item)}</>}
             </span>
-            {choice && <button type="button" className="rv-clear" onClick={() => setChoice(null)} disabled={!!busy}>Clear</button>}
-            <button type="button" className={`rv-confirm-btn ${choice === "hold" ? "hold" : ""}`}
-                    disabled={!!missing || !!busy} onClick={() => choice && send(choice)}
-                    aria-label={busy ? "Saving" : confirmLabel} title={missing ?? "Ctrl+Enter in the reason box also confirms"}>
-              {busy ? "Saving…" : confirmLabel}
+            <button type="button" className="btn" disabled={!!busy}
+                    onClick={() => { setChoice(null); setComment(""); setValue(item.suggested_value ?? ""); setTried(false); }}>Clear</button>
+            <button type="button" className={`btn ${choice === "hold" ? "danger" : "primary"} ${missing ? "soft" : ""}`}
+                    disabled={!!busy} onClick={confirm} aria-label={busy ? "Saving" : confirmLabel}
+                    title="Ctrl+Enter also confirms">
+              {busy ? <><Spinner /> Saving…</> : confirmLabel}
             </button>
           </div>
         </>
       ) : (
-        <div className="rv-decided">
-          <p>
-            <span className={`badge st-${item.state}`}>{item.state}</span>{" "}
-            {item.decision && <>{ACTION_TEXT[item.decision.action]}{item.decision.new_value ? `: ${item.decision.new_value}` : ""}
-              {" "}by <strong>{item.decision.reviewer}</strong>, {fmtTime(item.decision.decided_at)}
-              {item.decision.comment ? <> · <em>{item.decision.comment}</em></> : null}</>}
-          </p>
-          <div className="rv-comment">
-            <textarea ref={commentRef} rows={1} maxLength={1000} value={comment} onChange={(e) => setComment(e.target.value)}
-                      placeholder="Reason to reopen (required)" aria-label="Reason to reopen" />
+        <div className="decided">
+          <div className="row">
+            <Pill tone={item.state === "held" ? "amber" : "green"}>{item.state}</Pill>
+            {item.decision && <b>{ACTION_TEXT[item.decision.action] ?? item.decision.action}
+              {item.decision.new_value && item.decision.action !== "hold" ? `: ${item.decision.new_value}` : ""}</b>}
           </div>
-          <button disabled={!!busy} onClick={() => send("reopen")}>Reopen</button>
+          {item.decision && (
+            <p className="small muted by">
+              by <b>{item.decision.reviewer}</b>, {fmtTime(item.decision.decided_at)}
+              {item.decision.comment ? <> · <i>{item.decision.comment}</i></> : null}
+            </p>
+          )}
+          <div className="reopen">
+            <textarea ref={commentRef} maxLength={1000} value={comment} onChange={(e) => setComment(e.target.value)}
+                      className={`textarea ${tried && !comment.trim() ? "invalid" : ""}`} aria-invalid={tried && !comment.trim()}
+                      placeholder="Reason to reopen (required)" aria-label="Reason to reopen" />
+            {tried && !comment.trim() && <p className="field-msg err">Add the reason for reopening.</p>}
+            <div className="row">
+              <button type="button" className="btn" disabled={!!busy} onClick={() => send("reopen")}>
+                {busy ? <><Spinner /> Saving…</> : "Reopen"}
+              </button>
+            </div>
+          </div>
         </div>
       )}
 
       {history.length > 0 && (
-        <details className="rv-history">
+        <details className="hist">
           <summary>History ({history.length})</summary>
           <ul>
             {history.map((h) => (
               <li key={h.id}>
-                {fmtTime(h.decided_at)} · <strong>{h.reviewer}</strong> · {ACTION_TEXT[h.action] ?? h.action}
-                {h.new_value != null ? ` (${h.old_value || "—"} → ${h.new_value})` : ""} · <em>{h.comment}</em>
+                {fmtTime(h.decided_at)} · {h.reviewer} · {ACTION_TEXT[h.action] ?? h.action}
+                {h.new_value != null ? ` (${h.old_value || "—"} → ${h.new_value})` : ""} · {h.comment}
               </li>
             ))}
           </ul>
@@ -534,36 +662,38 @@ function SheetDone({ sheet, reviewer, onApproved, onNext }: { sheet: SheetGroup;
     }
   };
   const amount = state?.lines.reduce((a, l) => a + (l.amount ?? 0), 0) ?? 0;
+  if (sheet.open > 0) return <Empty>Pick an item on the left.</Empty>;
   return (
-    <article className="rv-panel rv-done">
-      {sheet.open > 0 ? (
-        <p className="muted">Pick an item on the left.</p>
-      ) : (
-        <>
-          <h3>✓ Every item on job {sheet.job} is decided</h3>
-          {state && (
-            <p className="muted">
-              {state.lines.length} billing line{state.lines.length === 1 ? "" : "s"}
-              {state.held ? ` · ${state.held} on hold` : ""} · {amount.toLocaleString(undefined, { style: "currency", currency: "USD" })}
-            </p>
-          )}
-          {state?.approved_by ? (
-            <p><span className="badge completed">Approved for billing</span> by {state.approved_by}, {fmtTime(state.approved_at)}</p>
-          ) : state?.can_approve ? (
-            <div className="rv-approve">
-              <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Approval note (optional)" maxLength={1000} />
-              <button className="primary" disabled={busy || !reviewer} onClick={approve}>Approve for billing</button>
-            </div>
-          ) : state && state.held > 0 ? (
-            <p className="muted">Items on hold keep this sheet out of billing until they are decided.</p>
-          ) : null}
-          <div className="rv-done-nav">
-            <button onClick={onNext}>Next sheet →</button>
-            <Link to="/poc1/billing">See billing</Link>
-          </div>
-        </>
+    <div className="unit-done">
+      <h3 className="done-title">✓ Every item on job {sheet.job} is decided</h3>
+      {state && (
+        <p className="muted">
+          {plural(state.lines.length, "billing line")} · {state.held} on hold ·{" "}
+          <b className="fg">{amount.toLocaleString(undefined, { style: "currency", currency: "USD" })}</b>
+        </p>
       )}
-    </article>
+      {state && (
+        <div className="approve">
+          {state.approved_by ? (
+            <><Pill tone="green">Approved for billing</Pill> <span className="small muted">by {state.approved_by}, {fmtTime(state.approved_at)}</span></>
+          ) : state.held > 0 ? (
+            <Alert tone="warn">Items on hold keep this sheet out of billing until they are decided.</Alert>
+          ) : (
+            <div className="row">
+              <input className="input note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Approval note (optional)"
+                     maxLength={1000} aria-label="Approval note (optional)" />
+              <button type="button" className="btn primary" disabled={busy || !reviewer || !state.can_approve} onClick={approve}>
+                {busy ? <><Spinner /> Saving…</> : "Approve for billing"}
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+      <div className="row next">
+        <button type="button" className="btn" onClick={onNext}>Next sheet →</button>
+        <Link className="ulink" to="/poc1/billing">See billing</Link>
+      </div>
+    </div>
   );
 }
 
@@ -586,7 +716,7 @@ function CellCrop({ docId, cellIds, wide }: { docId: string; cellIds: string[]; 
       live = false;
     };
   }, [docId]);
-  if (!data) return <div className="rv-crop placeholder" />;
+  if (!data) return <div className={`scan-crop placeholder ${wide ? "wide" : ""}`} />;
   const cells = data.cells.cells.filter((c) => cellIds.includes(c.id));
   const pts = (cells.length ? cells : data.cells.cells.filter((c) => c.field === "job_no")).flatMap((c) => c.polygon);
   if (!pts.length) return null;
@@ -596,8 +726,8 @@ function CellCrop({ docId, cellIds, wide }: { docId: string; cellIds: string[]; 
   const x0 = Math.max(0, Math.min(...xs) - padX), x1 = Math.min(data.w, Math.max(...xs) + padX);
   const y0 = Math.max(0, Math.min(...ys) - padY), y1 = Math.min(data.h, Math.max(...ys) + padY);
   return (
-    <svg className="rv-crop" viewBox={`${x0} ${y0} ${x1 - x0} ${y1 - y0}`} preserveAspectRatio="xMidYMid meet" role="img"
-         aria-label="The scan around this value">
+    <svg className={`scan-crop ${wide ? "wide" : ""}`} viewBox={`${x0} ${y0} ${x1 - x0} ${y1 - y0}`} preserveAspectRatio="xMidYMid meet"
+         role="img" aria-label="The scan around this value">
       <image href={`/api/v1/documents/${docId}/image`} x={0} y={0} width={data.w} height={data.h} />
       {cells.map((c) => (
         <polygon key={c.id} points={c.polygon.map((p) => p.join(",")).join(" ")} className="rq-cell" strokeWidth={wide ? 6 : 4} />

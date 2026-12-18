@@ -1,0 +1,29 @@
+/* Page styles: poc2-overview (/poc2). Mockup: pP2Over in mockup/docreconcile-mockup.html. */
+.p2ov .page-head .sub { display: flex; flex-direction: column; gap: .5rem; }
+.p2ov-intro { max-width: 47.5rem; line-height: 1.5; }
+.p2ov-meta { font-size: .8rem; }
+.p2ov-meta b { color: var(--fg); font-weight: 600; }
+
+.p2ov .flow .val.p2ov-warn { color: var(--ta-f); }
+.p2ov .flow .p2ov-of { font-size: .875rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.p2ov .flow .meter { margin-top: .35rem; }
+.p2ov .flow > a:focus-visible { outline: none; box-shadow: inset var(--ring); z-index: 2; }
+
+/* main column + 340px side column (mockup .grid.g-side) */
+.p2ov-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1rem; align-items: start; }
+.p2ov-grid .panel { margin-bottom: 0; }
+.p2ov-grid .panel-head h3 { display: flex; align-items: center; gap: .5rem; }
+
+.p2ov .attn-row .btn.sm { justify-self: end; }
+.p2ov .attn-row .muted { font-size: inherit; color: var(--muted); }
+.p2ov-po { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.p2ov-note { margin: .2rem 0 0; font-size: .78rem; color: var(--muted); }
+.p2ov-gap { margin-top: .75rem; }
+.p2ov-more { margin-top: .65rem; }
+.p2ov .hbars .hb { grid-template-columns: 8.1rem 1fr 1.5rem; }
+.p2ov-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 1023px) {
+  .p2ov-grid { grid-template-columns: minmax(0, 1fr); }
+}

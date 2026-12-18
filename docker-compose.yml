@@ -56,7 +56,7 @@ services:
     volumes:
       - uploads:/data/uploads
       - ${INTAKE_HOST_DIR:-./inbox}:/data/inbox # the shared folder the source application drops scans into
-      - ${PO_INTAKE_HOST_DIR:-./inbox-po}:/data/inbox-po # POC 2: where handwritten purchase order scans are dropped
+      - ${PO_INTAKE_HOST_DIR:-./inbox-po}:/data/inbox-po # POC 2: where purchase order scans are dropped
       - ./synthetic_data:/synthetic_data:ro # test data for the in-container test run and evaluation scripts
       - ./backend/app:/srv/app # live reload source in dev; remove for prod
       - ./backend/migrations:/srv/migrations # dev: new migrations apply without rebuilding the image

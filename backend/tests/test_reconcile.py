@@ -179,10 +179,38 @@ def test_exceptions_api(db, settings):
     assert client.post("/api/v1/reconciliation/run").json()["documents"] == 1
 
     # a sheet finished after job data exists is reconciled by the worker straight away
-    doc2 = client.post("/api/v1/documents", files={"file": ("r2.png", io.BytesIO(data), "image/png")}).json()["id"]
+    # the same file again is refused, so one scan can't be billed twice
+    dup = client.post("/api/v1/documents", files={"file": ("again.png", io.BytesIO(data), "image/png")})
+    assert dup.status_code == 409 and "r.png" in dup.json()["detail"]
+    doc2 = client.post("/api/v1/documents", files={"file": ("r2.png", io.BytesIO(data + b"\0"), "image/png")}).json()["id"]
     process_document(db, claim_next(db, settings), OcrPipeline(FakeEngine(raw), settings), settings)
     db.expire_all()
     assert db.get(Document, uuid_(doc2)).exception_count == len(r["items"])
+
+    # a copy that is already stored (same bytes) is held at zero and can't be approved
+    from sqlalchemy import inspect as sa_inspect
+
+    orig = db.get(Document, uuid_(doc_id))
+    clone = Document(**{c.key: getattr(orig, c.key) for c in sa_inspect(Document).mapper.column_attrs
+                        if c.key not in ("id", "created_at")}, id=uuid_("00000000-0000-0000-0000-000000000009"))
+    clone.filename = "copy.png"
+    db.add(clone)
+    db.commit()
+    sheets = {s["file"]: s for s in client.get("/api/v1/billing").json()}
+    assert sheets["copy.png"]["duplicate_of"] == "r.png" and not sheets["copy.png"]["can_approve"]
+    assert all(ln["status"] == "HOLD" and ln["approved_hours"] == 0 and not ln["billable"] for ln in sheets["copy.png"]["lines"])
+    assert sheets["r.png"]["duplicate_of"] is None
+    r409 = client.post(f"/api/v1/documents/{clone.id}/approve", json={"reviewer": "Billing Reviewer", "comment": "x"})
+    assert r409.status_code == 409 and "duplicate" in r409.json()["detail"]
+
+    # hours to bill with no rate on the rate card: flagged, never READY, can't be approved
+    from unittest.mock import patch
+
+    with patch("app.reconcile.review.load_rates", return_value={}), patch("app.routers.review.load_rates", return_value={}):
+        s = {x["file"]: x for x in client.get("/api/v1/billing").json()}["r.png"]
+        priced = [ln for ln in s["lines"] if ln["approved_hours"] > 0]
+        assert priced and s["unpriced"] and not s["can_approve"]
+        assert all("NO_RATE" in ln["exception_codes"] and ln["status"] != "READY" and not ln["billable"] for ln in priced)
 
 
 def uuid_(s):

@@ -18,6 +18,7 @@ export interface Line {
 export interface Sheet {
   document_id: string; file: string; job: string; open: number; held: number; can_approve: boolean;
   approved_by: string | null; approved_at: string | null; approval_comment: string | null; lines: Line[];
+  duplicate_of?: string | null; unpriced?: string[];
 }
 
 export const CODE_TEXT: Record<string, string> = {
@@ -26,7 +27,7 @@ export const CODE_TEXT: Record<string, string> = {
   MULTI_DAY_SPLIT: "Split over days", MISSED_SCAN: "No time scan", MISSING_ON_ROUTING: "Missing on sheet",
   MISSING_IN_JOB_DATA: "Op not in job data", MISSING_VALUE: "Missing value", UNIT_NORMALIZED: "Unit converted",
   AMBIGUOUS_CHARACTER: "Ambiguous character", LOW_CONTRAST_INK: "Faint ink", CORRECTION_ON_SHEET: "Correction on sheet",
-  UNCERTAIN_READING: "Uncertain reading",
+  UNCERTAIN_READING: "Uncertain reading", DUPLICATE_SHEET: "Duplicate upload", NO_RATE: "No rate",
 };
 
 export const ACTION_TEXT: Record<string, string> = {
@@ -39,6 +40,8 @@ export const fmtTime = (iso: string | null) => (iso ? new Date(iso).toLocaleStri
 export const money = (v: number | null) => (v == null ? "" : v.toLocaleString(undefined, { style: "currency", currency: "USD" }));
 
 const KEY = "poc1.reviewer";
+/** Fired when a reviewer picks their name (the top bar avatar listens). */
+export const REVIEWER_CHANGED = "reviewer:changed";
 
 /** The reviewer's name, picked from the server's list and remembered in this browser. */
 export function useReviewer() {
@@ -50,17 +53,25 @@ export function useReviewer() {
   const choose = (n: string) => {
     setName(n);
     localStorage.setItem(KEY, n);
+    window.dispatchEvent(new Event(REVIEWER_CHANGED));
   };
   // With a single reviewer on the list it is the default, so nobody has to pick a name first.
   const current = names.includes(name) ? name : names.length === 1 ? names[0] : "";
+  useEffect(() => {  // remember an auto-picked name too, so the top bar avatar shows it
+    if (current && localStorage.getItem(KEY) !== current) {
+      localStorage.setItem(KEY, current);
+      window.dispatchEvent(new Event(REVIEWER_CHANGED));
+    }
+  }, [current]);
   return { names, name: current, choose };
 }
 
-export function ReviewerPicker({ names, name, choose }: ReturnType<typeof useReviewer>) {
+export function ReviewerPicker({ names, name, choose, label = "Reviewer" }: ReturnType<typeof useReviewer> & { label?: string }) {
+  const missing = !name;
   return (
     <label className="reviewer">
-      Reviewer
-      <select value={name} onChange={(e) => choose(e.target.value)}>
+      {label}
+      <select value={name} onChange={(e) => choose(e.target.value)} className={missing ? "invalid" : undefined} aria-invalid={missing}>
         <option value="">Choose your name…</option>
         {names.map((n) => <option key={n} value={n}>{n}</option>)}
       </select>

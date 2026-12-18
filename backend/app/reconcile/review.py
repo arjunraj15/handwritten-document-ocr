@@ -12,7 +12,7 @@ accepted silently; every value links to its source):
 from __future__ import annotations
 
 import uuid
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
 from sqlalchemy import select
@@ -127,10 +127,13 @@ class SheetReview:
     approved_by: str | None
     approved_at: datetime | None
     approval_comment: str | None
+    duplicate_of: str | None = None  # file name of the earlier upload of the same scan (never billed twice)
+    unpriced: list[str] = field(default_factory=list)  # work centres with hours to bill but no rate
 
     @property
     def can_approve(self) -> bool:
-        return self.open == 0 and self.held == 0 and self.job_no is not None
+        return (self.open == 0 and self.held == 0 and self.job_no is not None
+                and self.duplicate_of is None and not self.unpriced)
 
 
 def _states(db: Session, doc: Document, decisions: dict[tuple, Decision]) -> list[ExcState]:
@@ -164,13 +167,34 @@ def sheet_review(db: Session, doc: Document, view: JobDataView, rates: dict[str,
                           .order_by(SheetApproval.approved_at.desc()).limit(1)).first()
     times = [t for t in [_utc(doc.reconciled_at), *(s.decided_at for s in states)] if t]
     last_change = max(times) if times else None
+    dup = _earlier_copy(db, doc)
+    if dup is not None:  # the same scan uploaded again: bills nothing, so it can't be billed twice
+        for ln in lines:
+            ln.approved_hours, ln.amount, ln.status = 0.0, None, "HOLD"
+            ln.codes = ["DUPLICATE_SHEET", *ln.codes]
+    unpriced: list[str] = []
+    if dup is None:
+        for ln in lines:  # hours to bill but no rate card entry: would go out unpriced
+            if ln.rate is None and ln.approved_hours > 0:
+                unpriced.append(ln.work_center or f"OP {ln.op_seq}")
+                if ln.status == "READY":
+                    ln.status = "REVIEW"
+                ln.codes = [*ln.codes, "NO_RATE"]
+        unpriced = list(dict.fromkeys(unpriced))
     valid = approval is not None and (last_change is None or _utc(approval.approved_at) >= last_change) \
-        and open_ == 0 and held == 0
+        and open_ == 0 and held == 0 and dup is None and not unpriced
     info = view.jobs.get(job.job_no) if job else None
     return SheetReview(doc.id, doc.filename, lines[0].job if lines else (sheet_no or "?"), job.job_no if job else None,
                        info.customer_id if info else None, open_, held, lines,
                        approval.reviewer if valid else None, _utc(approval.approved_at) if valid else None,
-                       approval.comment if valid else None)
+                       approval.comment if valid else None, dup.filename if dup else None, unpriced)
+
+
+def _earlier_copy(db: Session, doc: Document) -> Document | None:
+    """The first routing sheet with exactly the same bytes (the original), unless `doc` is it."""
+    same = list(db.scalars(select(Document).where(Document.sha256 == doc.sha256, Document.document_type == doc.document_type)
+                           .order_by(Document.created_at, Document.id)))
+    return same[0] if same and same[0].id != doc.id else None
 
 
 def approve_sheet(db: Session, doc: Document, *, reviewer: str, comment: str, reviewers: list[str]) -> SheetApproval:
@@ -181,8 +205,11 @@ def approve_sheet(db: Session, doc: Document, *, reviewer: str, comment: str, re
         raise ReviewError("no job data imported yet")
     state = sheet_review(db, doc, load_view(db, batch), load_rates(db, batch.id))
     if not state.can_approve:
-        why = (f"{state.open} exception(s) still open" if state.open else
-               f"{state.held} on hold" if state.held else "the job is not resolved")
+        why = (f"this is a duplicate of {state.duplicate_of}" if state.duplicate_of else
+               f"{state.open} exception(s) still open" if state.open else
+               f"{state.held} on hold" if state.held else
+               f"no rate on the rate card for {', '.join(state.unpriced)}" if state.unpriced else
+               "the job is not resolved")
         raise ReviewError(f"cannot approve yet: {why}")
     a = SheetApproval(document_id=doc.id, reviewer=reviewer, comment=(comment or "").strip(), batch_id=batch.id,
                       approved_at=datetime.now(timezone.utc))

@@ -1,0 +1,42 @@
+/* Page styles: poc1-dashboard. Owned by this page; compare with mockup/docreconcile-mockup.html (pP1Dash). */
+
+/* KPI strip: four joined tiles (mockup .kpis / .kpi) */
+.p1-dash .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0 0 1rem; }
+.p1-dash .kpi { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; box-shadow: none;
+  border-right: 1px solid var(--border); color: inherit; text-decoration: none; transition: background .15s; }
+.p1-dash .kpi:last-child { border-right: 0; }
+.p1-dash a.kpi:hover { background: var(--hover); }
+.p1-dash a.kpi:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--ring); }
+.p1-dash .kpi > .cap { margin-bottom: 0; }
+.p1-dash .kpi-val { display: flex; align-items: baseline; gap: 8px; font-size: 24px; font-weight: 600; line-height: 1.2;
+  letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--fg); }
+.p1-dash .kpi-val .delta { margin-left: 0; font-size: 12px; letter-spacing: 0; }
+.p1-dash .kpi-note { font-size: 12px; }
+
+/* main + side column (mockup .grid.g-side) */
+.p1-dash-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
+.p1-dash .panel { min-width: 0; }
+.p1-dash .panel.flush > .panel-head { padding: 14px 18px; }
+.p1-dash .panel-head h3 { margin: 0; display: flex; align-items: center; gap: 8px; }
+.p1-dash .panel-body { padding: 16px 18px; }
+
+/* recent documents */
+.p1-dash .tbl th:first-child, .p1-dash .tbl td:first-child { padding-left: 18px; }
+.p1-dash .tbl th:last-child, .p1-dash .tbl td:last-child { padding-right: 18px; }
+.p1-dash-doc { min-width: 0; }
+.p1-dash-doc .b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p1-dash .tbl td.right .ulink { white-space: nowrap; }
+.p1-dash .tbl .empty { border: 0; }
+
+/* processing queue */
+.p1-dash-qrow { align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.p1-dash-progress { margin-top: 10px; }
+.p1-dash-foot { margin: 8px 0 0; line-height: 1.45; }
+
+/* tablet (768-1023px): 2 x 2 KPI tiles, panels stacked */
+@media (max-width: 1023px) {
+  .p1-dash .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p1-dash .kpi:nth-child(2n) { border-right: 0; }
+  .p1-dash .kpi:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+  .p1-dash-grid { grid-template-columns: minmax(0, 1fr); }
+}

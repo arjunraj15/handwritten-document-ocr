@@ -1,0 +1,20 @@
+/* Page styles: poc2-add (PO Matching step 1, /poc2/add). Mockup: pP2Add in mockup/docreconcile-mockup.html. */
+.p2-add .panel { margin-bottom: 0; }
+.p2-add .panel-head h3 { display: flex; align-items: center; gap: .5rem; }
+.p2-add .panel-head > .row { gap: .6rem; }
+.p2-add-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.p2-add-grid > * { min-width: 0; }
+.p2-add-fetch { margin-top: 1rem; }
+.p2-add .panel-body > p { margin: 0; }
+.p2-add-run { margin: .75rem 0 .5rem; }
+.p2-add-run h4 { margin: 0; font-size: .875rem; }
+.p2-add-none { margin-top: .5rem !important; }
+.p2-add .tbl td.empty { text-align: center; }
+.p2-add .tbl a.link { color: var(--fg); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--input); }
+.p2-add .tbl a.link:hover { text-decoration-color: currentColor; }
+.p2-add .tbl td:first-child { word-break: break-word; }
+
+/* tablet: the two panels stack (mockup breakpoint 1023px) */
+@media (max-width: 1023px) {
+  .p2-add-grid { grid-template-columns: minmax(0, 1fr); }
+}

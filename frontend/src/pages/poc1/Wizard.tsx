@@ -63,7 +63,43 @@ export function useStepStatus() {
   return statusOf(m);
 }
 
-const ICON: Record<StepState, string> = { done: "✓", attention: "!", active: "…", todo: "", blocked: "–" };
+const STATE_LABEL: Record<StepState, string> = {
+  done: "Complete", attention: "Needs attention", active: "In progress", todo: "Not started", blocked: "Blocked",
+};
+
+/** Small line icon for a step's state; a step not started shows its number. */
+function StepIcon({ state, n }: { state: StepState; n: number }) {
+  const p = { width: 14, height: 14, viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: 2,
+    strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  switch (state) {
+    case "done": return <svg {...p}><path d="M3.5 8.5l3 3 6-7" /></svg>;
+    case "attention": return <svg {...p}><path d="M8 4v5" /><path d="M8 12h.01" strokeWidth={2.4} /></svg>;
+    case "active": return <svg {...p}><circle cx="8" cy="8" r="5.5" /><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" stroke="none" /></svg>;
+    case "blocked": return <svg {...p}><rect x="3.5" y="7" width="9" height="6.5" rx="1.2" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" /></svg>;
+    default: return <span>{n}</span>;
+  }
+}
+
+/** One step of a wizard bar (shared by POC 1 and POC 2). */
+export function StepItem({ path, title, hint, index, status, current, next }: {
+  path: string; title: string; hint: string; index: number; status: StepStatus; current: boolean; next: boolean;
+}) {
+  return (
+    <li className={`step ${status.state} ${current ? "current" : ""}`}>
+      <NavLink to={path} title={hint} aria-current={current ? "step" : undefined}>
+        <span className="step-icon"><StepIcon state={status.state} n={index + 1} /></span>
+        <span className="step-text">
+          <span className="step-eyebrow">
+            Step {index + 1}
+            {next ? <em className="next-pill">Up next</em> : <span className="step-state">{STATE_LABEL[status.state]}</span>}
+          </span>
+          <span className="step-title">{title}</span>
+          <span className="step-status">{status.text}</span>
+        </span>
+      </NavLink>
+    </li>
+  );
+}
 
 export function WizardBar({ status }: { status: StepStatus[] }) {
   const { pathname } = useLocation();
@@ -75,21 +111,9 @@ export function WizardBar({ status }: { status: StepStatus[] }) {
   return (
     <nav className="wizard" aria-label="POC 1 steps" ref={bar}>
       <ol>
-        {STEPS.map((s, i) => {
-          const st = status[i];
-          const current = pathname === s.path;
-          return (
-            <li key={s.path} className={`step ${st.state} ${current ? "current" : ""}`}>
-              <NavLink to={s.path} title={s.hint} aria-current={current ? "step" : undefined}>
-                <span className="dot">{ICON[st.state] || i + 1}</span>
-                <span className="step-text">
-                  <span className="step-title">{i + 1}. {s.title}{i === next && !current ? <em className="next-pill">next</em> : null}</span>
-                  <span className="step-status">{st.text}</span>
-                </span>
-              </NavLink>
-            </li>
-          );
-        })}
+        {STEPS.map((s, i) => (
+          <StepItem key={s.path} {...s} index={i} status={status[i]} current={pathname === s.path} next={i === next && pathname !== s.path} />
+        ))}
       </ol>
       <div className="wizard-side">
         <NavLink to="/poc1" end>Overview</NavLink>

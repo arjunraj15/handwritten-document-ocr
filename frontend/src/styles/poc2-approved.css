@@ -1,0 +1,53 @@
+/* Page styles: poc2-approved (PO Matching step 4, /poc2/approved). Matches pP2Appr in mockup/docreconcile-mockup.html. */
+
+/* KPI strip: four joined tiles on desktop, 2 x 2 on tablet */
+.appr .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 1rem; }
+.appr .kpi { display: flex; flex-direction: column; gap: .4rem; padding: 1rem 1.1rem; }
+.appr .kpi-value { display: flex; align-items: baseline; gap: .5rem; font-size: 1.5rem; line-height: 1.2; }
+.appr .appr-of { font-size: .875rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.appr .kpi .meter { margin-top: .15rem; }
+.appr .kpi-note a { color: var(--fg); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--input); }
+.appr .kpi-note a:hover { text-decoration-color: currentColor; }
+
+/* section headings */
+.appr .appr-head { margin: 1.25rem 0 .65rem; }
+.appr .appr-head-gap { margin-top: 1.5rem; }
+.appr .appr-head h3 { margin: 0; display: flex; align-items: center; gap: .5rem; font-size: .95rem; color: var(--fg); }
+.appr .appr-head .reviewer { font-size: .82rem; color: var(--muted); }
+
+/* one card per purchase order */
+.appr .po-card { border: 1px solid var(--border); border-radius: var(--r-lg); background: #fff; box-shadow: var(--shadow); margin-bottom: .65rem;
+  overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+.appr .po-card:hover { border-color: #dcdcdc; }
+.appr .po-card.ready { border-color: #bfe3c6; box-shadow: 0 0 0 3px rgba(76, 191, 91, .08); }
+.appr .po-card-head { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; flex-wrap: wrap; }
+.appr .po-card-id { font-size: .9rem; }
+.appr .po-card-head a.pill { text-decoration: none; }
+.appr .po-card-head a.pill:hover { text-decoration: underline; }
+.appr .po-card-head a.pill:focus-visible, .appr .po-card-head .ulink:focus-visible { outline: none; box-shadow: var(--ring); border-radius: 6px; }
+.appr .po-card-head .ulink { font-size: .8rem; white-space: nowrap; }
+.appr .po-card-actions { display: flex; align-items: center; gap: .5rem; }
+.appr .appr-note { width: 220px; height: 36px; font-size: .82rem; }
+.appr .po-card-actions .btn { min-height: 36px; white-space: nowrap; }
+.appr .po-card-lines { border-top: 1px solid var(--border); }
+.appr .po-card-lines .tbl th { background: var(--strip); }
+
+/* "From PO" chip, e.g. PO-9001#2 */
+.appr .scanchip { display: inline-block; font-size: .7rem; background: var(--tx); color: var(--fg); border-radius: 4px; padding: .12rem .4rem;
+  margin: 1px 3px 1px 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.appr .tbl td.mono { font-size: .78rem; }
+.appr .tbl td.small .muted { font-size: .72rem; }
+
+/* tablet (768-1023px) */
+@media (max-width: 1023px) {
+  .appr .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .appr .po-card-head > .spacer { display: none; }
+  .appr .po-card-actions { flex: 1 1 100%; }
+  .appr .appr-note { flex: 1; width: auto; }
+}
+@media (max-width: 767px) {
+  .appr .kpis { grid-template-columns: minmax(0, 1fr); }
+  .appr .po-card-actions { flex-wrap: wrap; }
+  .appr .po-card-actions .btn { flex: 1 1 100%; }
+}

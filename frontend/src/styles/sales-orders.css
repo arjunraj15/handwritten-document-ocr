@@ -1,0 +1,58 @@
+/* Page styles: sales-orders. Owned by this page; compare with mockup/docreconcile-mockup.html (pSales, importsTab "so"). */
+
+/* "In use" status line under the intro (plain row, not a banner) */
+.so-page .so-inuse { margin: -.5rem 0 1rem; font-size: .86rem; color: var(--fg); }
+
+/* panels on this page carry their own padding in .panel-body; tables run edge to edge */
+.so-page .panel.flush { overflow: hidden; }
+.so-page .panel.flush > .tbl-wrap .tbl th:first-child,
+.so-page .panel.flush > .tbl-wrap .tbl td:first-child { padding-left: 1.1rem; }
+.so-page .panel.flush > .tbl-wrap .tbl th:last-child,
+.so-page .panel.flush > .tbl-wrap .tbl td:last-child { padding-right: 1.1rem; }
+.so-page .panel-head h3 { display: flex; align-items: center; gap: .5rem; margin: 0; overflow-wrap: anywhere; }
+
+/* the active-tab underline sits 1px below the bar; without this the scroll container shows a vertical scrollbar */
+.so-page .tabs { overflow-y: hidden; }
+
+/* search row above the lists (mockup .review-bar) */
+.so-page .so-bar { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-bottom: .75rem; }
+
+/* quote rows: monospace ids, expanded lines on a strip background */
+.so-page .tbl .mono { font-size: .8rem; word-break: normal; }
+.so-page .tbl tr.click:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--fg); }
+.so-page .tbl td.expand .panel-body { padding: .75rem 1.1rem 1rem; }
+.so-page .so-inner { background: #fff; border: 1px solid var(--border); border-radius: var(--r-sm); }
+.so-page .tbl td.empty { text-align: center; }
+.so-page .tbl td.empty .spin, .so-page .small .spin { vertical-align: -2px; margin-right: .35rem; }
+
+/* new import form: file | note | button */
+.so-page .so-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: .75rem; align-items: start; }
+.so-page .so-form input[type="text"] { width: 100%; }
+.so-page .so-file { width: 100%; min-height: 36px; padding: .3rem .4rem; border: 1px solid var(--input); border-radius: var(--r-sm);
+  background: #fff; font-size: .82rem; color: var(--fg); transition: border-color .15s, box-shadow .15s; }
+.so-page .so-file:hover { border-color: #cfcfcf; }
+.so-page .so-file:focus-visible { outline: none; border-color: var(--fg); box-shadow: var(--ring); }
+.so-page .so-file::file-selector-button { margin-right: .6rem; padding: .25rem .6rem; border: 1px solid var(--input); border-radius: 6px;
+  background: var(--secondary); color: var(--fg); font: inherit; font-size: .78rem; font-weight: 500; cursor: pointer; }
+.so-page .so-file::file-selector-button:hover { background: #fff; border-color: var(--fg); }
+.so-page .so-form .btn { min-height: 36px; }
+
+/* "What the file needs" */
+.so-page .so-needs { margin-top: .9rem; }
+.so-page .so-needs summary { cursor: pointer; }
+.so-page .so-needs .tbl { margin-top: .5rem; }
+.so-page .so-needs .mono { word-break: normal; }
+
+.so-page .so-h3 { margin: 1.25rem 0 .6rem; font-size: .95rem; }
+.so-page .so-detail { margin-top: 1rem; }
+.so-page .so-detail .stack { gap: .9rem; }
+
+/* tablet (768–1023px): note and button share a row under the file */
+@media (max-width: 1023px) {
+  .so-page .so-form { grid-template-columns: minmax(0, 1fr) auto; }
+  .so-page .so-form > .field:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .so-page .so-form { grid-template-columns: 1fr; }
+  .so-page .so-form .btn { width: 100%; }
+}

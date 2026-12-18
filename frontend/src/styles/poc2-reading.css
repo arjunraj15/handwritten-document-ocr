@@ -1,0 +1,42 @@
+/* Page styles: poc2-reading. Owned by this page; compare with mockup/docreconcile-mockup.html. */
+
+/* three columns: PO list | scan | read record */
+.p2-reading .reading-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.p2-reading .reading-grid > .panel { margin-bottom: 0; }
+.p2-reading .sticky { position: sticky; top: 150px; }
+.p2-reading .gap { margin-top: 12px; }
+.p2-reading .to-check { color: var(--ta-f); margin-top: 2px; }
+.p2-reading .tbl tr.click:focus-visible { outline: 2px solid var(--info); outline-offset: -2px; }
+.p2-reading td.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.p2-reading .right { text-align: center; }
+
+/* scan frame and overlay boxes */
+.p2-reading .scan { background: #fbfaf6; border: 1px solid var(--border); border-radius: var(--r-sm); overflow: hidden; position: relative; }
+.p2-reading .scan svg { display: block; width: 100%; height: auto; }
+.p2-reading .scan .poly { fill: rgba(47, 111, 219, .06); stroke: var(--info); stroke-width: 1.2; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .15s; }
+.p2-reading .scan .poly:hover { fill: rgba(47, 111, 219, .18); }
+.p2-reading .scan .poly.review { fill: rgba(240, 164, 58, .14); stroke: var(--amber); stroke-dasharray: 4 3; }
+.p2-reading .scan .poly.active { fill: rgba(240, 164, 58, .32); stroke: #d4810b; stroke-width: 2.4; stroke-dasharray: none; cursor: default; }
+.p2-reading .scan .poly.ghost { fill: transparent; stroke: transparent; }
+.p2-reading .scan .poly.ghost:hover { fill: rgba(47, 111, 219, .12); stroke: var(--info); }
+
+/* read values: amber chip when a person must look, outline on the selected one */
+.p2-reading .v-review { background: var(--ta); border-radius: 4px; padding: 1px 5px; cursor: pointer; box-shadow: inset 0 0 0 1px #efd29d; }
+.p2-reading .v-click { cursor: pointer; border-radius: 4px; padding: 1px 3px; }
+.p2-reading .v-review:hover, .p2-reading .v-click:hover { outline: 2px solid var(--amber); }
+.p2-reading .no-box { cursor: default; }
+.p2-reading .v-click.no-box:hover { outline: none; }
+.p2-reading .v-review:focus-visible, .p2-reading .v-click:focus-visible { outline: 2px solid var(--info); outline-offset: 1px; }
+.p2-reading .v-sel { outline: 2px solid #d4810b !important; }
+.p2-reading .raw { display: block; font-size: 10.5px; color: var(--subtle); }
+
+/* tablet: list + scan side by side, record full width below */
+@media (max-width: 1279px) {
+  .p2-reading .reading-grid { grid-template-columns: 220px minmax(0, 1fr); }
+  .p2-reading .reading-grid > :nth-child(3) { grid-column: 1 / -1; }
+  .p2-reading .sticky { position: static; }
+}
+/* phone: stacked */
+@media (max-width: 767px) {
+  .p2-reading .reading-grid { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,126 @@
+/* Page styles: poc2-review. Owned by this page; compare with mockup/docreconcile-mockup.html
+   (.review-bar, .review-grid, .sheetbtn/.itembtn, .compare, .choices, .confirm-row, .decided, details.hist, .chg). */
+
+.p2rv .page-head .reviewer { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 500; }
+
+/* tools row */
+.p2rv .review-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+
+/* three columns */
+.p2rv .review-grid { display: grid; grid-template-columns: 250px 300px minmax(0, 1fr); gap: 16px; align-items: start; }
+.p2rv .review-grid > .panel { margin: 0; padding: 0; font-size: 13px; min-width: 0; overflow: hidden; }
+.p2rv .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; margin: 0;
+  border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.p2rv .panel-head h3 { margin: 0; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.p2rv .panel-body { padding: 16px 18px; }
+.p2rv .col-scroll { max-height: calc(100vh - 290px); overflow: auto; }
+.p2rv .small { font-size: 12px; }
+.p2rv .nowrap { white-space: nowrap; }
+
+/* POs and differences */
+.p2rv .sheetbtn, .p2rv .itembtn { display: flex; flex-direction: column; gap: 6px; width: 100%; text-align: left; padding: 11px 14px; border: 0;
+  border-bottom: 1px solid var(--border); border-radius: 0; background: #fff; color: var(--fg); font: inherit; font-size: 13px; cursor: pointer;
+  transition: background .12s; min-height: 0; }
+.p2rv .sheetbtn:hover, .p2rv .itembtn:hover { background: var(--hover); }
+.p2rv .sheetbtn.sel, .p2rv .itembtn.sel { background: var(--secondary); box-shadow: inset 3px 0 0 var(--fg); }
+.p2rv .sheetbtn:focus-visible, .p2rv .itembtn:focus-visible { outline: 2px solid var(--fg); outline-offset: -2px; }
+.p2rv .sheetbtn .top, .p2rv .itembtn .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.p2rv .sheetbtn .pill { align-self: flex-start; }
+.p2rv .opencount { font-size: 11px; font-weight: 700; min-width: 22px; height: 20px; border-radius: 10px; display: inline-grid; place-items: center;
+  padding: 0 6px; background: var(--ta); color: var(--ta-f); flex: none; }
+.p2rv .opencount.err { background: var(--tr); color: var(--tr-f); }
+.p2rv .opencount.done { background: var(--tg); color: var(--tg-f); }
+.p2rv .mark { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--input); display: inline-grid; place-items: center;
+  font-size: 10px; flex: none; color: #fff; }
+.p2rv .mark.accepted { background: var(--green); border-color: var(--green); }
+.p2rv .mark.held { background: var(--amber); border-color: var(--amber); }
+.p2rv .item-title { display: flex; gap: 8px; align-items: center; font-weight: 600; font-size: 13px; }
+.p2rv .item-loc { font-size: 12px; color: var(--muted); padding-left: 26px; }
+.p2rv .sev { flex: none; font-size: 9.5px; padding: 2px 6px; }
+.p2rv .bulk { border-top: 1px solid var(--border); }
+.p2rv .bulk .btn { width: 100%; }
+
+/* decision panel */
+.p2rv .tabs-head { padding-bottom: 0; border-bottom: 0; }
+.p2rv .tabs-head .tabs { margin: 0; width: 100%; }
+.p2rv .col-detail .row h3 { margin: 0; font-size: 15px; }
+.p2rv .msg { margin: 8px 0 0; }
+.p2rv .crop { margin-top: 12px; }
+.p2rv .crop .ulink { margin-top: 6px; }
+.p2rv .scan { background: #fbfaf6; border: 1px solid var(--border); border-radius: var(--r-sm); overflow: hidden; }
+.p2rv .scan svg { display: block; width: 100%; height: 150px; }
+.p2rv .scan.wide svg { height: 340px; }
+.p2rv .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.p2rv .compare > div { border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px 12px; background: var(--strip); min-width: 0; }
+.p2rv .compare .v { font-size: 20px; font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.p2rv .compare .diff { border-color: #f5cbd5; background: var(--tr); }
+.p2rv fieldset { border: 0; padding: 0; margin: 16px 0 0; min-width: 0; }
+.p2rv legend { font-size: 12.5px; font-weight: 600; margin-bottom: 8px; padding: 0; color: var(--fg); }
+.p2rv .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border-radius: var(--r-sm); }
+.p2rv .choices.need { box-shadow: var(--ring-danger); }
+.p2rv .choice { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 11px 12px 11px 36px; border: 1px solid var(--input);
+  border-radius: var(--r-sm); cursor: pointer; background: #fff; transition: border-color .15s, background .15s, box-shadow .15s; }
+.p2rv .choice:hover { border-color: #bdbdbd; background: var(--hover); }
+.p2rv .choice input[type=radio] { position: absolute; left: 12px; top: 13px; accent-color: var(--fg); width: 15px; height: 15px; margin: 0; }
+.p2rv .choice .t { font-size: 13px; font-weight: 600; }
+.p2rv .choice .help { font-size: 11.5px; color: var(--muted); }
+.p2rv .choice.on { border-color: var(--fg); box-shadow: var(--ring); background: #fff; }
+.p2rv .choice.hold.on { border-color: var(--destructive); box-shadow: var(--ring-danger); }
+.p2rv .choice.hold input[type=radio] { accent-color: var(--destructive); }
+.p2rv .choice:has(input:disabled) { cursor: not-allowed; }
+.p2rv .choice .input { margin-top: 4px; width: 100%; }
+.p2rv .textarea { width: 100%; min-height: 72px; resize: vertical; box-sizing: border-box; }
+.p2rv .chip.on { background: var(--tx); border-color: var(--fg); }
+.p2rv .confirm-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.p2rv .confirm-row .msg { flex: 1; margin: 0; font-size: 12.5px; color: var(--muted); min-width: 180px; }
+.p2rv .confirm-row .msg b { color: var(--fg); }
+.p2rv .confirm-row .msg.need { color: var(--ta-f); }
+.p2rv .btn.danger.soft { background: #fff; color: var(--destructive); border-color: var(--destructive); }
+.p2rv .decided { border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px; background: var(--strip); margin-top: 12px; }
+.p2rv .decided .by { margin: 6px 0 0; }
+.p2rv .decided .by b { color: var(--fg); }
+.p2rv .reopen { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.p2rv .reopen .textarea { min-height: 56px; background: #fff; }
+.p2rv .reopen .field-msg { margin: 0; }
+.p2rv details.hist { margin-top: 14px; font-size: 12.5px; }
+.p2rv details.hist summary { cursor: pointer; font-weight: 500; color: var(--muted); }
+.p2rv details.hist ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+
+/* every item decided */
+.p2rv .done-title { margin: 0; font-size: 15px; color: var(--tg-f); }
+.p2rv .done-sub { margin: 6px 0 0; }
+.p2rv .done-sub b { color: var(--fg); }
+.p2rv .done-act { margin-top: 14px; }
+.p2rv .done-act .alert { margin: 0; }
+.p2rv .done-act .note { flex: 1; min-width: 200px; }
+.p2rv .done-nav { margin-top: 16px; }
+
+/* sales order tab */
+.p2rv .so-table { border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; margin-top: 12px; }
+.p2rv .so-table .tbl td, .p2rv .so-table .tbl th { padding: 9px 12px; }
+.p2rv .chg { background: var(--ta); border-radius: 4px; padding: 0 4px; }
+.p2rv .so-terms { margin: 8px 0 0; }
+
+/* laptop: POs and differences stacked on the left, decision on the right */
+@media (max-width: 1279px) {
+  .p2rv .review-grid { grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .p2rv .review-grid > .col-sheets { grid-column: 1; grid-row: 1; }
+  .p2rv .review-grid > .col-items { grid-column: 1; grid-row: 2; align-self: start; }
+  .p2rv .review-grid > .col-detail { grid-column: 2; grid-row: 1 / span 2; }
+}
+/* tablet */
+@media (max-width: 1023px) {
+  .p2rv .review-grid { grid-template-columns: 220px minmax(0, 1fr); }
+  .p2rv .search input { width: 200px; }
+  .p2rv .choices { grid-template-columns: minmax(0, 1fr); }
+}
+/* phone */
+@media (max-width: 767px) {
+  .p2rv .review-grid { grid-template-columns: minmax(0, 1fr); }
+  .p2rv .review-grid > * { grid-column: 1 !important; grid-row: auto !important; }
+  .p2rv .col-scroll { max-height: 320px; }
+  .p2rv .compare { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p2rv * { transition: none !important; }
+}

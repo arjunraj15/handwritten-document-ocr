@@ -1,0 +1,185 @@
+/* Page styles: poc1-review. Owned by this page; compare with mockup/docreconcile-mockup.html
+   (pReview, detailPanel, unitDone, jobDataView, jobOpsTable and the "Review workspace" CSS).
+   Everything is scoped to .rvq (the Review page) or .jdv (the job view, also used on the Job data page). */
+
+/* ---- tools row ---- */
+.rvq .alert { margin-bottom: 12px; }
+.rvq .review-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.rvq .page-head .menu-pop a { white-space: nowrap; }
+
+/* ---- three columns ---- */
+.rvq .review-grid { display: grid; grid-template-columns: 250px 300px minmax(0, 1fr); gap: 16px; align-items: start; }
+.rvq .review-grid > .panel { margin: 0; padding: 0; min-width: 0; overflow: hidden; }
+.rvq .panel-head { margin: 0; padding: 14px 18px; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
+.rvq .panel-head h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: .95rem; }
+.rvq .panel-body { padding: 16px 18px; }
+.rvq .col-scroll { max-height: calc(100vh - 290px); overflow: auto; }
+
+/* sheet and item rows */
+.rvq .sheetbtn, .rvq .itembtn { display: flex; flex-direction: column; gap: 6px; width: 100%; text-align: left; padding: 11px 14px;
+  border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: #fff; color: var(--fg); font: inherit; font-size: 13px;
+  cursor: pointer; transition: background .12s; min-height: 0; }
+.rvq .sheetbtn:hover, .rvq .itembtn:hover { background: var(--hover); }
+.rvq .sheetbtn.sel, .rvq .itembtn.sel { background: var(--secondary); box-shadow: inset 3px 0 0 var(--fg); }
+.rvq .sheetbtn:focus-visible, .rvq .itembtn:focus-visible { outline: 2px solid var(--fg); outline-offset: -2px; }
+.rvq .sheetbtn .top, .rvq .itembtn .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+.rvq .sheetbtn .file { overflow-wrap: anywhere; }
+.rvq .sheetbtn .pills { display: flex; }
+.rvq .sheetbtn .meter { width: 100%; }
+.rvq .opencount { font-size: 11px; font-weight: 700; min-width: 22px; height: 20px; border-radius: 10px; display: inline-grid;
+  place-items: center; padding: 0 6px; background: var(--ta); color: var(--ta-f); flex: none; }
+.rvq .opencount.err { background: var(--tr); color: var(--tr-f); }
+.rvq .opencount.done { background: var(--tg); color: var(--tg-f); }
+.rvq .mark { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--input); display: inline-grid; place-items: center;
+  font-size: 10px; flex: none; color: #fff; }
+.rvq .mark.accepted, .rvq .mark.corrected { background: var(--green); border-color: var(--green); }
+.rvq .mark.held { background: var(--amber); border-color: var(--amber); }
+.rvq .item-title { display: flex; gap: 8px; align-items: center; font-weight: 600; font-size: 13px; }
+.rvq .item-loc { font-size: 12px; color: var(--muted); padding-left: 26px; }
+.rvq .sev { font-size: 9.5px; font-weight: 700; letter-spacing: .07em; padding: 2px 6px; border-radius: 4px; flex: none; }
+.rvq .panel-body.bulk { border-top: 1px solid var(--border); }
+.rvq .panel-body.bulk .btn { width: 100%; }
+
+/* ---- decision panel ---- */
+.rvq .panel-head.detail-tabs { padding-bottom: 0; border-bottom: 0; }
+.rvq .detail-tabs .tabs { margin: 0; width: 100%; }
+.rvq .decision > .row h3 { margin: 0; font-size: .95rem; }
+.rvq .decision .msg { margin: 8px 0 0; font-size: 13px; }
+.rvq .crop { margin-top: 12px; }
+.rvq .crop .ulink { margin-top: 6px; }
+.rvq .scan-crop { display: block; width: 100%; height: 150px; background: var(--strip); border: 1px solid var(--border); border-radius: var(--r-sm); }
+.rvq .scan-crop.wide { height: 340px; }
+.rvq .scan-crop.placeholder { animation: rvqPulse 1.2s ease-in-out infinite; }
+@keyframes rvqPulse { 50% { opacity: .5; } }
+.rvq .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.rvq .compare > div { border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px 12px; background: var(--strip); }
+.rvq .compare .v { font-size: 20px; font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rvq .compare .diff { border-color: #f5cbd5; background: var(--tr); }
+.rvq .opline { margin: 0; }
+
+.rvq fieldset { border: 0; padding: 0; margin: 16px 0 0; min-width: 0; }
+.rvq legend { font-size: 12.5px; font-weight: 600; margin-bottom: 8px; padding: 0; color: var(--fg); }
+.rvq .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.rvq .choice { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 11px 12px 11px 36px; border: 1px solid var(--input);
+  border-radius: var(--r-sm); cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s; background: #fff; min-width: 0; }
+.rvq .choice:hover { border-color: #bdbdbd; background: var(--hover); }
+.rvq .choice:focus-within { box-shadow: var(--ring); }
+.rvq .choice input[type=radio] { position: absolute; left: 12px; top: 13px; accent-color: var(--fg); width: 15px; height: 15px; margin: 0; }
+.rvq .choice .t { font-size: 13px; font-weight: 600; }
+.rvq .choice .val { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rvq .choice.hold .val { color: var(--destructive); }
+.rvq .choice .help { font-size: 11.5px; color: var(--muted); }
+.rvq .choice.on { border-color: var(--fg); box-shadow: var(--ring); background: #fff; }
+.rvq .choice.hold.on { border-color: var(--destructive); box-shadow: 0 0 0 3px rgba(204, 53, 83, .14); }
+.rvq .choice.hold input[type=radio] { accent-color: var(--destructive); }
+.rvq .choice.dis { opacity: .5; cursor: not-allowed; background: var(--strip); }
+.rvq .choice.dis:hover { border-color: var(--input); }
+.rvq .choice .input { margin-top: 4px; width: 100%; height: 36px; }
+.rvq .choices.need .choice:not(.dis) { border-color: var(--destructive); }
+.rvq .textarea { width: 100%; min-height: 76px; padding: 9px 11px; resize: vertical; line-height: 1.45; font-size: 13px; }
+.rvq .chip.on { background: var(--tx); border-color: var(--fg); }
+
+.rvq .confirm-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.rvq .confirm-row .msg { flex: 1; font-size: 12.5px; color: var(--muted); min-width: 180px; margin: 0; }
+.rvq .confirm-row .msg b { color: var(--fg); }
+.rvq .confirm-row .msg.need { color: var(--ta-f); }
+
+.rvq .decided { border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px; background: var(--strip); margin-top: 12px; }
+.rvq .decided .by { margin: 6px 0 0; }
+.rvq .decided .by b { color: var(--fg); }
+.rvq .decided .reopen { margin-top: 10px; }
+.rvq .decided .reopen .textarea { min-height: 56px; }
+.rvq .decided .reopen .field-msg { margin: 4px 0 0; }
+.rvq .decided .reopen .row { margin-top: 8px; }
+.rvq details.hist { margin-top: 14px; font-size: 12.5px; }
+.rvq details.hist summary { cursor: pointer; font-weight: 500; color: var(--muted); }
+.rvq details.hist ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+
+/* every item decided */
+.rvq .unit-done .done-title { color: var(--tg-f); margin: 0; font-size: .95rem; }
+.rvq .unit-done > p { margin: 6px 0 0; }
+.rvq .unit-done .fg { color: var(--fg); }
+.rvq .unit-done .approve { margin-top: 14px; }
+.rvq .unit-done .note { flex: 1; min-width: 200px; height: 36px; }
+.rvq .unit-done .next { margin-top: 16px; }
+
+/* ---- job view (Job data tab here, expanded job on the Job data page) ---- */
+.jdv .alert { margin-bottom: 12px; }
+.jdv .dl { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; font-size: 13px; margin: 0; }
+.jdv .dl dt { color: var(--muted); }
+.jdv .dl dd { margin: 0; min-width: 0; }
+.jdv .focusline { margin: 14px 0 8px; }
+.jdv .focusline b { color: var(--fg); }
+.jdv .ops { box-shadow: none; padding: 0; margin: 0; }
+.jdv .tbl td, .jdv .tbl th { white-space: nowrap; }
+.jdv .tbl .right { text-align: center; }
+.jdv .scanchip { display: inline-block; font-size: 11px; background: var(--tx); border-radius: 4px; padding: 2px 6px; margin: 1px 3px 1px 0; white-space: nowrap; }
+.jdv tr.focus td { background: rgba(240, 164, 58, .14) !important; }
+.jdv tr.notin td { color: var(--tr-f); }
+.jdv .red { color: var(--tr-f); font-weight: 600; }
+.jdv .tbl .tag { margin-left: 4px; }
+.jdv .note { margin: 8px 0 0; }
+
+/* ---- responsive ---- */
+@media (max-width: 1279px) {
+  .rvq .review-grid { grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .rvq .review-grid > .col-sheets { grid-column: 1; grid-row: 1; }
+  .rvq .review-grid > .col-items { grid-column: 1; grid-row: 2; align-self: start; }
+  .rvq .review-grid > .col-detail { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 1023px) {
+  .rvq .review-grid { grid-template-columns: 220px minmax(0, 1fr); }
+  .rvq .choices { grid-template-columns: minmax(0, 1fr); }
+  .rvq .search input { width: 200px; }
+}
+@media (max-width: 767px) {
+  .rvq .review-grid { grid-template-columns: minmax(0, 1fr); }
+  .rvq .review-grid > * { grid-column: 1 !important; grid-row: auto !important; }
+  .rvq .col-scroll { max-height: 320px; }
+  .rvq .compare { grid-template-columns: 1fr; }
+  .jdv .dl { grid-template-columns: 110px 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rvq .scan-crop.placeholder { animation: none; }
+}
+
+/* ===== Usability: keep the work in view =====
+   Sticky header = top bar (56px) + wizard bar (~85px). */
+.rvq { --rv-top: 153px; }
+/* overflow: clip (not hidden) so the sticky confirm bar and lists stick to the page, not the panel */
+.rvq .review-grid > .panel { overflow: clip; }
+
+/* the confirm bar stays at the bottom of the screen while the item's form is in view */
+.rvq .confirm-row { position: sticky; bottom: 0; z-index: 2; background: #fff; margin: 14px -18px 0; padding: 12px 18px;
+  box-shadow: 0 -8px 14px -12px rgba(17, 18, 20, .28); }
+
+/* scan crop and the two values side by side, so the choices start higher */
+.rvq .evidence { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 210px); gap: 12px; align-items: start; margin-top: 12px; }
+.rvq .evidence .crop { margin-top: 0; }
+.rvq .evidence .compare { grid-template-columns: 1fr; margin: 0; gap: 8px; }
+.rvq .evidence .compare > div { padding: 8px 12px; }
+.rvq .opline { margin: 10px 0 0; }
+.rvq .textarea { min-height: 56px; }
+
+/* number-key hint on each choice card */
+.rvq .choice .key, .rvq .keys kbd { font: 600 10px/1 var(--mono); min-width: 18px; padding: 3px 5px; border: 1px solid var(--input);
+  border-bottom-width: 2px; border-radius: 4px; background: #fff; color: var(--muted); text-align: center; }
+.rvq .choice .key { position: absolute; top: 10px; right: 10px; }
+.rvq .choice.on .key { border-color: var(--fg); color: var(--fg); }
+.rvq .keys { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.rvq .keys kbd { display: inline-block; }
+
+/* desktop with three columns: the sheet and item lists stay put while the decision scrolls */
+@media (min-width: 1280px) and (min-height: 600px) {
+  .rvq .col-sheets, .rvq .col-items { position: sticky; top: var(--rv-top); }
+  .rvq .col-scroll { max-height: calc(100vh - var(--rv-top) - 72px); }
+  .rvq .col-items .col-scroll { max-height: calc(100vh - var(--rv-top) - 140px); }
+}
+@media (max-width: 1023px) {
+  .rvq .evidence { grid-template-columns: minmax(0, 1fr); }
+  .rvq .evidence .compare { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 767px) {
+  .rvq .evidence .compare { grid-template-columns: 1fr; }
+  .rvq .keys { display: none; }
+}

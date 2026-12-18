@@ -275,6 +275,11 @@ def rule_uncertain_readings(job_no: str, sheet: SheetIn, found: list[Finding]) -
             continue
         for f, v in r.vals().items():
             if UNSURE in v.doubts and (r.row, f) not in covered:
+                # A lone "0" in a quantity cell (usually scrap) is the common case and is read
+                # correctly; low confidence alone is not worth a reviewer's time there.
+                if f in ("qty_scrap", "qty_good") and v.text.strip() == "0" and v.value == 0 \
+                        and v.doubts <= {UNSURE}:
+                    continue
                 out.append(Finding("UNCERTAIN_READING", job_no, r.row, _op(r), f, v.text, "",
                                    f"The {f.replace('_', ' ')} '{v.text}' was read with low confidence. Check it against the scan.",
                                    _fmt(v.value), _ids(v)))

@@ -4,6 +4,7 @@ import { api } from "../../api/client";
 import type { DocumentPage } from "../../api/types";
 import { errText, fmtTime } from "./review";
 import { FetchButton } from "./InboxSync";
+import { Alert, DocIcon, Empty, Metric, PageHead, StatusTag } from "../../components/ui";
 
 export interface Metrics {
   routing_sheets: { total: number; today: number; yesterday: number; completed: number; approved: number };
@@ -46,83 +47,105 @@ export default function Dashboard() {
   useEffect(loadDocs, [loadDocs]);
   const diff = m ? m.routing_sheets.today - m.routing_sheets.yesterday : 0;
   const totalQueue = m ? Object.values(m.queue).reduce((a, b) => a + b, 0) : 0;
+  const share = (v: number | null | undefined) => (v == null ? null : v * 100);
 
   return (
-    <section>
-      <div className="section-head">
-        <h2>Dashboard</h2>
-        <span className="muted">
-          {m?.last_sync ? `Last sync ${fmtTime(m.last_sync.at)}` : "No folder sync yet"}
-        </span>
-        <FetchButton onDone={() => { load(); loadDocs(); }} />
-      </div>
-      {error && <div className="error">{error}</div>}
+    <section className="p1-dash">
+      <PageHead
+        title="Dashboard"
+        sub={m?.last_sync ? `Last sync ${fmtTime(m.last_sync.at)}` : "No folder sync yet"}
+        actions={<FetchButton onDone={() => { load(); loadDocs(); }} />}
+      />
+      {error && <Alert tone="bad">{error}</Alert>}
       {m && (
         <>
           <div className="kpis">
-            <Kpi label="Routing sheets today" value={m.routing_sheets.today}
-                 note={`${diff >= 0 ? "+" : ""}${diff} vs yesterday · ${m.routing_sheets.completed} read in total`} />
-            <Kpi label="Awaiting review" value={m.awaiting_review.sheets} to="/poc1/review"
-                 note={`${m.awaiting_review.older_than_1_day} older than 1 day`} />
-            <Kpi label="Open exceptions" value={m.exceptions.open} to="/poc1/review"
-                 note={`${m.exceptions.by_severity.ERROR ?? 0} errors among ${m.exceptions.total} found`} />
-            <Kpi label="Avg review time" value={minsec(m.review.avg_minutes_per_sheet)}
-                 note={m.review.avg_minutes_per_sheet == null
-                   ? `Shown after ${m.review.min_sample} sheets are approved (${m.review.sheets_reviewed} so far)`
-                   : `Target: under ${m.review.target_minutes}m · ${m.review.sheets_reviewed} sheets`} />
+            <Link className="kpi" to="/poc1/documents">
+              <span className="cap">Routing sheets today</span>
+              <span className="kpi-val">{m.routing_sheets.today}
+                {diff !== 0 && <span className={`delta ${diff > 0 ? "up" : "down"}`}>{diff > 0 ? "↑" : "↓"} {Math.abs(diff)}</span>}
+              </span>
+              <span className="kpi-note">{`${diff >= 0 ? "+" : ""}${diff} vs yesterday · ${m.routing_sheets.completed} read in total`}</span>
+            </Link>
+            <Link className={`kpi ${m.awaiting_review.sheets ? "warn" : "ok"}`} to="/poc1/review">
+              <span className="cap">Awaiting review</span>
+              <span className="kpi-val">{m.awaiting_review.sheets}</span>
+              <span className="kpi-note">{m.awaiting_review.older_than_1_day} older than 1 day</span>
+            </Link>
+            <Link className={`kpi ${m.exceptions.by_severity.ERROR ? "bad" : m.exceptions.open ? "warn" : "ok"}`} to="/poc1/review">
+              <span className="cap">Open exceptions</span>
+              <span className="kpi-val">{m.exceptions.open}</span>
+              <span className="kpi-note">{m.exceptions.by_severity.ERROR ?? 0} errors among {m.exceptions.total} found</span>
+            </Link>
+            <div className="kpi">
+              <span className="cap">Avg review time</span>
+              <span className="kpi-val">{minsec(m.review.avg_minutes_per_sheet)}</span>
+              <span className="kpi-note">{m.review.avg_minutes_per_sheet == null
+                ? `Shown after ${m.review.min_sample} sheets are approved (${m.review.sheets_reviewed} so far)`
+                : `Target: under ${m.review.target_minutes}m · ${m.review.sheets_reviewed} sheets`}</span>
+            </div>
           </div>
 
-          <div className="dash">
-            <div className="panel">
-              <div className="panel-head"><strong>Recent documents</strong><Link to="/poc1/documents">View all</Link></div>
-              <table>
-                <thead><tr><th>Document</th><th>Status</th><th>Fields to review</th><th /></tr></thead>
-                <tbody>
-                  {docs?.items.map((d) => (
-                    <tr key={d.id}>
-                      <td>{d.filename}</td>
-                      <td><span className={`badge ${d.status}`}>{d.status === "completed" && (d.extraction?.review_count ?? 0) > 0 ? "needs review" : d.status}</span></td>
-                      <td>{d.extraction ? d.extraction.review_count : "—"}</td>
-                      <td><Link to="/poc1/documents">Open →</Link></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <div className="panel">
-              <div className="panel-head"><strong>Processing queue</strong></div>
-              {(["pending", "processing", "completed", "failed"] as const).map((s) => (
-                <div key={s} className="qrow"><span className={`badge ${s}`}>{s}</span><strong>{m.queue[s]}</strong></div>
-              ))}
-              <Bar label="Read" value={totalQueue ? m.queue.completed / totalQueue : null} />
-              <div className="panel-head gap"><strong>Progress</strong></div>
-              <Bar label="Exceptions reviewed" value={m.exceptions.reviewed_share}
-                   note={`${m.exceptions.decided} of ${m.exceptions.total}`} />
-              <Bar label="Values matched without review" value={m.values.auto_matched_share}
-                   note={`${m.values.auto_matched} of ${m.values.checked}`} />
-              <Bar label="Hours saved vs manual" value={m.hours_saved.share}
-                   note={m.hours_saved.share == null ? `after ${m.review.min_sample} approved sheets` : "goal 50%+"} />
-              <p className="muted small">
-                Hours saved assumes {m.hours_saved.baseline_minutes_per_sheet} min of manual work per sheet: a placeholder
-                until the measured baseline is agreed.
-              </p>
-            </div>
+          <div className="p1-dash-grid">
+            <section className="panel flush">
+              <div className="panel-head"><h3>Recent documents</h3><Link className="ulink" to="/poc1/documents">View all</Link></div>
+              <div className="tbl-wrap">
+                <table className="tbl">
+                  <thead><tr><th>Document</th><th>Status</th><th className="right">Fields to review</th><th /></tr></thead>
+                  <tbody>
+                    {docs?.items.map((d) => {
+                      const rv = d.extraction?.review_count ?? 0;
+                      const st = d.status === "completed" && rv > 0 ? "needs review" : d.status;
+                      return (
+                        <tr key={d.id}>
+                          <td>
+                            <div className="cell-flex">
+                              <DocIcon file={d.filename} />
+                              <div className="p1-dash-doc">
+                                <div className="b" title={d.filename}>{d.filename}</div>
+                                <div className="small muted">{fmtTime(d.created_at)} · {d.engine.toUpperCase()}</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td><StatusTag status={st} /></td>
+                          <td className="right num">{d.extraction ? d.extraction.review_count : "—"}</td>
+                          <td className="right"><Link className="ulink" to="/poc1/documents">Open →</Link></td>
+                        </tr>
+                      );
+                    })}
+                    {docs && docs.items.length === 0 && (
+                      <tr><td colSpan={4}><Empty>Nothing added yet.</Empty></td></tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+            <section className="panel flush">
+              <div className="panel-head"><h3>Processing queue</h3></div>
+              <div className="panel-body">
+                {(["pending", "processing", "completed", "failed"] as const).map((s) => (
+                  <div key={s} className="metric-top p1-dash-qrow"><StatusTag status={s} /><b className="num">{m.queue[s]}</b></div>
+                ))}
+                <Metric label="Read" value={totalQueue ? (m.queue.completed / totalQueue) * 100 : null}
+                        note={totalQueue ? `${m.queue.completed} of ${totalQueue}` : undefined} />
+                <div className="cap p1-dash-progress">Progress</div>
+                <Metric label="Exceptions reviewed" tone="amber" value={share(m.exceptions.reviewed_share)}
+                        note={`${m.exceptions.decided} of ${m.exceptions.total}`} />
+                <Metric label="Values matched without review" value={share(m.values.auto_matched_share)}
+                        note={`${m.values.auto_matched} of ${m.values.checked}`} />
+                <Metric label="Hours saved vs manual" tone="dark" value={share(m.hours_saved.share)}
+                        note={m.hours_saved.share == null ? `after ${m.review.min_sample} approved sheets` : "goal 50%+"} />
+                <p className="small muted p1-dash-foot">
+                  Hours saved assumes {m.hours_saved.baseline_minutes_per_sheet} min of manual work per sheet: a placeholder
+                  until the measured baseline is agreed.
+                </p>
+              </div>
+            </section>
           </div>
         </>
       )}
     </section>
   );
-}
-
-function Kpi({ label, value, note, to }: { label: string; value: number | string; note: string; to?: string }) {
-  const body = (
-    <>
-      <span className="muted">{label}</span>
-      <strong className="kpi-value">{value}</strong>
-      <span className="muted small">{note}</span>
-    </>
-  );
-  return to ? <Link to={to} className="kpi">{body}</Link> : <div className="kpi">{body}</div>;
 }
 
 export function Bar({ label, value, note }: { label: string; value: number | null; note?: string }) {

@@ -685,12 +685,39 @@ def build(out: Path):
     return len(scenarios), len(exceptions), len(so_rows)
 
 
+TYPED_FACES = {  # writer id -> (font key, label): the typed look of each customer's PO template
+    "A": ("sans", "Arial, typed"), "B": ("calibri", "Calibri, typed"), "C": ("mono", "Consolas, typed"),
+    "D": ("segoe", "Segoe UI, typed"), "E": ("sans_bold", "Arial Bold, typed"),
+    "F": ("mono_bold", "Consolas Bold, typed"), "G": ("segoe_bold", "Segoe UI Bold, typed"),
+}
+
+
+def use_typed() -> None:
+    """The client's POs are typed, not handwritten: draw every filled-in value in a printer font."""
+    for wid, (key, label) in TYPED_FACES.items():
+        HANDS[wid] = g.Hand(wid, label, key, (15, 15, 15), 38 if "mono" not in key else 34, 0, 0, 0)
+
+    def typed(self, x, y, s, hand, rec=None, size=None, opacity=1.0, color=None):
+        if s in (None, ""):
+            return None
+        f = g.font(hand.font, size or hand.size)
+        xy = (float(x), float(y))
+        self.d.text(xy, s, font=f, fill=color or hand.color)
+        self._rec(dict(rec) if rec else None, s, self.d.textbbox(xy, s, font=f), "typed", writer=hand.wid)
+        return self.d.textbbox(xy, s, font=f)
+
+    g.Sheet.hw = typed
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, default=OUT_DEFAULT)
     ap.add_argument("--fonts-dir", type=Path, action="append", default=[])
+    ap.add_argument("--handwritten", action="store_true", help="the old handwritten set (default: typed POs, as the client sends them)")
     args = ap.parse_args()
     g.FONT_DIRS[:0] = args.fonts_dir
+    if not args.handwritten:
+        use_typed()
     n, e, s = build(args.out)
     print(f"POC 2: {n} purchase orders, {e} expected exceptions, {s} sales order lines -> {args.out}")
 

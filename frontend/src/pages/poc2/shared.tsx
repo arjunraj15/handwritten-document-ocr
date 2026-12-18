@@ -66,14 +66,22 @@ export function useReviewer2() {
   const [names, setNames] = useState<string[]>([]);
   const [name, setName] = useState<string>(() => localStorage.getItem(KEY) ?? "");
   useEffect(() => { api.get<string[]>("/po-review/reviewers").then((r) => setNames(r.data)).catch(() => undefined); }, []);
-  const choose = (n: string) => { setName(n); localStorage.setItem(KEY, n); };
-  return { names, name: names.includes(name) ? name : names.length === 1 ? names[0] : "", choose };
+  const choose = (n: string) => { setName(n); localStorage.setItem(KEY, n); window.dispatchEvent(new Event("reviewer:changed")); };
+  const current = names.includes(name) ? name : names.length === 1 ? names[0] : "";
+  useEffect(() => {  // remember an auto-picked name too, so the top bar avatar shows it
+    if (current && localStorage.getItem(KEY) !== current) {
+      localStorage.setItem(KEY, current);
+      window.dispatchEvent(new Event("reviewer:changed"));
+    }
+  }, [current]);
+  return { names, name: current, choose };
 }
-export function ReviewerPicker2({ names, name, choose }: ReturnType<typeof useReviewer2>) {
+export function ReviewerPicker2({ names, name, choose, label = "Reviewer" }: ReturnType<typeof useReviewer2> & { label?: string }) {
+  const missing = !name;
   return (
     <label className="reviewer">
-      Reviewer
-      <select value={name} onChange={(e) => choose(e.target.value)}>
+      {label}
+      <select value={name} onChange={(e) => choose(e.target.value)} className={missing ? "invalid" : undefined} aria-invalid={missing}>
         <option value="">Choose your name…</option>
         {names.map((n) => <option key={n} value={n}>{n}</option>)}
       </select>

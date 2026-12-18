@@ -100,6 +100,8 @@ class SheetOut(BaseModel):
     approved_by: str | None
     approved_at: datetime | None
     approval_comment: str | None
+    duplicate_of: str | None = None
+    unpriced: list[str] = []
     lines: list[LineOut]
 
 
@@ -198,6 +200,7 @@ def _sheet_out(s, approved_lines=True) -> SheetOut:
     return SheetOut(
         document_id=s.document_id, file=s.file, job=s.job, open=s.open, held=s.held, can_approve=s.can_approve,
         approved_by=s.approved_by, approved_at=s.approved_at, approval_comment=s.approval_comment,
+        duplicate_of=s.duplicate_of, unpriced=s.unpriced,
         lines=[LineOut(document_id=s.document_id, file=s.file, job=ln.job, op_seq=ln.op_seq,
                        work_center=ln.work_center, sheet_hours=ln.sheet_hours, job_data_hours=ln.job_data_hours,
                        approved_hours=ln.approved_hours, rate=ln.rate, amount=ln.amount, status=ln.status,

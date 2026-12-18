@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ApiError, api } from "../../api/client";
+import { Alert, Pill, StatusTag } from "../../components/ui";
 import { Sheet } from "./review";
 
 /** One job as the job data CSV has it (GET /job-data/jobs/{job_no}). */
@@ -42,24 +43,39 @@ export function useJob(jobNo: string | null) {
   return job;
 }
 
-const h = (v: number | null | undefined) => (v == null ? "—" : `${v} h`);
-const money = (v: number | null | undefined) => (v == null ? "—" : v.toLocaleString(undefined, { style: "currency", currency: "USD" }));
+const num = (v: number | null | undefined) => (v == null ? "—" : String(Math.round(v * 100) / 100));
+const h = (v: number | null | undefined) => (v == null ? "—" : `${num(v)} h`);
+const money0 = (v: number | null | undefined) =>
+  (v == null ? "—" : v.toLocaleString(undefined, { style: "currency", currency: "USD", maximumFractionDigits: 0 }));
 const day = (iso: string | null) => (iso ? new Date(`${iso}T00:00:00`).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "—");
+const shortDay = (iso: string | null) => (iso ? new Date(`${iso}T00:00:00`).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "?");
 
-/** One line for the decision panel: what the job data has for this operation. */
-export function OpSummary({ jobNo, opSeq }: { jobNo: string | null; opSeq: number | null }) {
+/**
+ * One line for the decision panel: what the job data has for this operation (or the job, for a
+ * job-level issue). `action` (e.g. a "See the whole job →" button) is appended to the line.
+ */
+/** "2026-12-09" -> "9 Dec" (time-scan dates in the one-line summary). */
+const shortDate = (iso: string | null | undefined) => {
+  const m = iso ? /^(\d{4})-(\d{2})-(\d{2})/.exec(iso) : null;
+  return m ? `${Number(m[3])} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(m[2]) - 1]}` : (iso ?? "?");
+};
+
+export function OpSummary({ jobNo, opSeq, action }: { jobNo: string | null; opSeq: number | null; action?: ReactNode }) {
   const job = useJob(jobNo);
-  if (!jobNo || opSeq == null || job === undefined) return null;
-  if (job === null) return <p className="rv-opline muted">Job {jobNo} is not in the job data.</p>;
+  const wrap = (body: ReactNode) => <p className="small muted opline">{body}{body ? " " : null}{action}</p>;
+  if (!jobNo || job === undefined) return action ? wrap(null) : null;
+  if (job === null) return wrap(<>Job {jobNo} is not in the job data.</>);
+  if (opSeq == null) {
+    return wrap(<>Job data, job {job.job_no}: {job.description ?? "—"} · {job.operations.length} operation{job.operations.length === 1 ? "" : "s"}.</>);
+  }
   const op = job.operations.find((o) => o.op_seq === opSeq);
   const scans = job.time_scans.filter((s) => s.op_seq === opSeq);
-  if (!op) return <p className="rv-opline muted">OP {opSeq} is not in job {job.job_no}'s operation list.</p>;
-  return (
-    <p className="rv-opline">
-      <span className="muted">Job data, OP {opSeq}:</span> {op.op_description ?? "—"} · {op.work_center ?? "—"} · est. {h(op.est_hours)}
-      {" · "}{scans.length ? scans.map((s) => `${s.scan_date ?? "?"} ${s.operator ?? ""} ${h(s.hours)} ${s.qty_good ?? "?"}/${s.qty_scrap ?? 0}`).join("; ")
-        : "no time scan"}
-    </p>
+  if (!op) return wrap(<>OP {opSeq} is not in job {job.job_no}'s operation list.</>);
+  return wrap(
+    <>Job data, OP {opSeq} ({op.op_description ?? "—"} · {op.work_center ?? "—"} · estimate {h(op.est_hours)}):{" "}
+      {scans.length ? scans.map((s) => [shortDate(s.scan_date), s.operator ?? "?", h(s.hours),
+        `${s.qty_good ?? "?"} good, ${s.qty_scrap ?? 0} scrap`].join(" · ")).join("; ")
+        : "no time scan"}</>,
   );
 }
 
@@ -80,16 +96,19 @@ export function JobDataView({ documentId, jobNo, suggested, highlightOp, issue }
     };
   }, [documentId]);
 
-  if (job === undefined) return <div className="rv-jd muted">Loading the job data…</div>;
+  if (job === undefined) return <div className="jdv"><div className="empty">Loading the job data…</div></div>;
   const shown = job ?? alt ?? null;
   return (
-    <div className="rv-jd">
+    <div className="jdv">
       {job === null && (
-        <div className="rv-jd-missing">
-          Job <strong>{jobNo ?? "?"}</strong> (the number on the sheet) is not in the job data.
-          {alt ? <> Showing the suggested match, job <strong>{alt.job_no}</strong>.</> : suggested ? " Loading the suggested match…" : ""}
-        </div>
+        <Alert tone="warn">
+          <span>
+            Job <b>{jobNo ?? "?"}</b> (the number on the sheet) is not in the job data.
+            {alt ? <> Showing the suggested match, job <b>{alt.job_no}</b>.</> : suggested ? " Loading the suggested match…" : ""}
+          </span>
+        </Alert>
       )}
+      {job === null && !alt && !suggested && <div className="empty">Not found in the data in use.</div>}
       {shown && <JobDetails key={`${shown.job_no}:${highlightOp ?? ""}`} job={shown} lines={sheet?.lines ?? []}
                             highlightOp={highlightOp} matched={!!job} issue={issue ?? null} />}
     </div>
@@ -111,86 +130,87 @@ export function JobDetails({ job, lines, highlightOp, matched, issue }: { job: J
   const focused = highlightOp != null && !showAll && seqs.includes(highlightOp);
   const rows = focused ? seqs.filter((s) => s === highlightOp) : seqs;
   return (
-    <>
-      <dl className="rv-jd-head">
-        <div><dt>Job</dt><dd><strong>{job.job_no}</strong> · {job.status ?? "—"}</dd></div>
-        <div><dt>Customer</dt><dd>{job.customer_name ?? job.customer_id ?? "—"}
-          {job.priority_customer ? <span className="rv-prio">Priority customer</span> : null}</dd></div>
-        <div><dt>Part</dt><dd>{job.part_no ?? "—"} rev {job.rev ?? "—"} · {job.description ?? ""}</dd></div>
-        <div><dt>Qty ordered</dt><dd>{job.qty_ordered ?? "—"}</dd></div>
-        <div><dt>Opened / due</dt><dd>{day(job.date_opened)} → {day(job.due_date)}</dd></div>
-        <div><dt>Quote · billing</dt><dd>{job.quote_no ?? "—"} · {job.billing_type ?? "—"}{job.billing_terms ? ` · ${job.billing_terms}` : ""}</dd></div>
-        <div><dt>Salesperson</dt><dd>{job.salesperson ?? "—"}</dd></div>
+    <div className="jdv">
+      <dl className="dl">
+        <dt>Job</dt><dd><b>{job.job_no}</b> · {job.status ?? "—"}</dd>
+        <dt>Customer</dt><dd>{job.customer_name ?? job.customer_id ?? "—"}
+          {job.priority_customer ? <> <Pill tone="blue">Priority customer</Pill></> : null}</dd>
+        <dt>Part</dt><dd>{job.part_no ?? "—"} rev {job.rev ?? "—"} · {job.description ?? ""}</dd>
+        <dt>Qty ordered</dt><dd>{job.qty_ordered ?? "—"}</dd>
+        <dt>Opened / due</dt><dd>{day(job.date_opened)} → {day(job.due_date)}</dd>
+        <dt>Quote · billing</dt><dd>{job.quote_no ?? "—"} · {job.billing_type ?? "—"}{job.billing_terms ? ` · ${job.billing_terms}` : ""}</dd>
+        <dt>Salesperson</dt><dd>{job.salesperson ?? "—"}</dd>
       </dl>
-      <div className="rv-jd-focus">
+      <p className="small muted focusline">
         {focused ? (
-          <span>Showing <strong>OP {highlightOp}</strong>{issue ? <>, the operation of the selected issue ({issue})</> : null}.</span>
+          <>Showing <b>OP {highlightOp}</b>{issue ? <>, the operation of the selected issue ({issue})</> : null}.</>
         ) : highlightOp != null && seqs.includes(highlightOp) ? (
-          <span>All {seqs.length} operations of job {job.job_no}; OP {highlightOp} is highlighted.</span>
+          <>All {seqs.length} operations of job {job.job_no}; OP {highlightOp} is highlighted.</>
         ) : (
-          <span>All {seqs.length} operations of job {job.job_no}{issue ? <> ({issue} is about the whole job)</> : null}.</span>
+          <>All {seqs.length} operations of job {job.job_no}{issue ? <> ({issue} is about the whole job)</> : null}.</>
         )}
         {highlightOp != null && seqs.includes(highlightOp) && (
-          <button className="rv-link inline" onClick={() => setShowAll(!showAll)}>
+          <> <button type="button" className="ulink small" onClick={() => setShowAll(!showAll)}>
             {showAll ? `Only OP ${highlightOp}` : `Show all ${seqs.length} operations`}
-          </button>
+          </button></>
         )}
+      </p>
+      <div className="panel flush ops">
+        <div className="tbl-wrap">
+          <table className="tbl">
+            <thead>
+              <tr>
+                <th className="right">Op</th><th>Operation</th><th>Work ctr</th><th className="right">Rate</th><th className="right">Est.</th>
+                <th>Time scans</th><th className="right">Scanned</th>
+                {matched && <><th className="right">Sheet</th><th className="right">Approved</th></>}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((seq) => {
+                const o = ops.get(seq);
+                const scans = scansOf(seq);
+                const sum = scans.reduce((a, s) => a + (s.hours ?? 0), 0);
+                const l = line(seq);
+                const differs = l && scans.length > 0 && Math.abs(l.sheet_hours - sum) > 0.05;
+                return (
+                  <tr key={seq} className={[seq === highlightOp ? "focus" : "", !o ? "notin" : ""].join(" ").trim() || undefined}>
+                    <td className="num right">{seq}</td>
+                    <td>{o ? o.op_description ?? "—" : <em>not in job data</em>}</td>
+                    <td className="mono">{o?.work_center ?? l?.work_center ?? "—"}</td>
+                    <td className="num right">{money0(o?.rate_per_hour)}</td>
+                    <td className="num right">{num(o?.est_hours)}</td>
+                    <td>
+                      {scans.length ? scans.map((s) => (
+                        <span key={s.scan_id} className="scanchip">
+                          {shortDay(s.scan_date)} · {s.operator ?? "?"} · {h(s.hours)} · {s.qty_good ?? "?"}/{s.qty_scrap ?? 0}
+                        </span>
+                      )) : <span className="small muted">no scan</span>}
+                    </td>
+                    <td className="num right">{scans.length ? num(sum) : "—"}</td>
+                    {matched && <>
+                      <td className={`num right ${differs ? "red" : ""}`}>{l ? num(l.sheet_hours) : "—"}</td>
+                      <td className="num right nowrap">{l ? <><b>{num(l.approved_hours)}</b> <StatusTag status={l.status} /></> : "—"}</td>
+                    </>}
+                  </tr>
+                );
+              })}
+            </tbody>
+            {!focused && <tfoot>
+              <tr>
+                <td colSpan={4}>Total</td><td className="num right">{num(totalEst)}</td><td />
+                <td className="num right">{num(totalScan)}</td>
+                {matched && <><td className="num right">{num(lines.reduce((a, l) => a + l.sheet_hours, 0))}</td>
+                  <td className="num right">{num(lines.reduce((a, l) => a + l.approved_hours, 0))}</td></>}
+              </tr>
+            </tfoot>}
+          </table>
+        </div>
       </div>
-      <div className="table-scroll">
-        <table className="rv-jd-ops">
-          <thead>
-            <tr>
-              <th>Op</th><th>Operation</th><th>Work ctr</th><th className="num">Rate</th><th className="num">Est.</th>
-              <th>Time scans <span className="muted">date · operator · hours · good/scrap</span></th><th className="num">Scanned</th>
-              {matched && <><th className="num">Sheet</th><th>Approved</th></>}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((seq) => {
-              const o = ops.get(seq);
-              const scans = scansOf(seq);
-              const sum = scans.reduce((a, s) => a + (s.hours ?? 0), 0);
-              const l = line(seq);
-              const differs = l && scans.length > 0 && Math.abs(l.sheet_hours - sum) > 0.05;
-              return (
-                <tr key={seq} className={[seq === highlightOp ? "hl" : "", !o ? "missing" : ""].join(" ")}>
-                  <td><strong>{seq}</strong></td>
-                  <td>{o ? o.op_description ?? "—" : <em>not in job data</em>}</td>
-                  <td>{o?.work_center ?? l?.work_center ?? "—"}</td>
-                  <td className="num">{money(o?.rate_per_hour)}</td>
-                  <td className="num">{h(o?.est_hours)}</td>
-                  <td className="rv-jd-scans">
-                    {scans.length ? scans.map((s) => (
-                      <span key={s.scan_id} className="jd-scan">
-                        <span>{s.scan_date ? day(s.scan_date) : "?"}</span><b>{s.operator ?? "?"}</b><span>{h(s.hours)}</span>
-                        <span className="muted">{s.qty_good ?? "?"}/{s.qty_scrap ?? 0}</span>
-                      </span>
-                    )) : <span className="muted">no scan</span>}
-                  </td>
-                  <td className="num">{scans.length ? h(Math.round(sum * 100) / 100) : "—"}</td>
-                  {matched && <>
-                    <td className={`num ${differs ? "diff" : ""}`}>{l ? h(l.sheet_hours) : "—"}</td>
-                    <td>{l ? <>{h(l.approved_hours)} <span className={`st ${l.status}`}>{l.status}</span></> : "—"}</td>
-                  </>}
-                </tr>
-              );
-            })}
-          </tbody>
-          {!focused && <tfoot>
-            <tr>
-              <td colSpan={4}>Total</td><td className="num">{h(Math.round(totalEst * 100) / 100)}</td><td />
-              <td className="num">{h(Math.round(totalScan * 100) / 100)}</td>
-              {matched && <><td className="num">{h(Math.round(lines.reduce((a, l) => a + l.sheet_hours, 0) * 100) / 100)}</td>
-                <td>{h(Math.round(lines.reduce((a, l) => a + l.approved_hours, 0) * 100) / 100)}</td></>}
-            </tr>
-          </tfoot>}
-        </table>
-      </div>
-      <p className="muted rv-jd-note">
+      <p className="small muted note">
         From the job data CSV in use{job.time_scans.length ? `; ${job.time_scans.length} time scan${job.time_scans.length === 1 ? "" : "s"}` : ""}.
         {!matched ? "" : focused ? " Red sheet hours differ from the scans." : " Highlighted: the operation you are deciding. Red sheet hours differ from the scans."}
         {lines[0]?.sheet_approved_by ? ` Sheet approved by ${lines[0].sheet_approved_by}.` : ""}
       </p>
-    </>
+    </div>
   );
 }

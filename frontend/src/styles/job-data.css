@@ -1,0 +1,55 @@
+/* Page styles: job-data. Owned by this page; compare with mockup/docreconcile-mockup.html (pJobData, importsTab). */
+
+.jdp .nowrap { white-space: nowrap; }
+.jdp .panel { margin-bottom: 0; }
+
+/* "In use" line under the intro */
+.jdp-inuse { margin: -.5rem 0 1rem; font-size: .86rem; }
+.jdp-inuse .src-dot { width: 8px; height: 8px; margin: 0; }
+
+/* search + count row above the jobs table (mockup .review-bar) */
+.jdp-bar { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.jdp-bar .spin { vertical-align: -2px; }
+
+/* expanded job */
+.jdp .tbl tr.click:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--fg); }
+.jdp .tbl tr.jdp-expand:hover { background: transparent; }
+.jdp-expand-head { margin-bottom: .75rem; gap: .75rem; align-items: center; }
+.jdp-expand-head h4 { margin: .1rem 0 0; font-size: .9rem; font-weight: 600; }
+.jdp-stats { gap: 1.25rem; }
+.jdp-stats b { font-size: .9rem; }
+/* the row above already shows customer and job header; keep only the operations table, as in the mockup */
+.jdp-ops .rv-jd-head, .jdp-ops .rv-jd-focus { display: none; }
+.jdp-ops .table-scroll { background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg); overflow-x: auto; }
+.jdp-ops .rv-jd-ops { border: 0; border-radius: 0; }
+
+/* new import form */
+.jdp-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: .75rem; align-items: start; }
+.jdp-form input[type="text"] { width: 100%; min-height: 36px; }
+.jdp-file { width: 100%; min-height: 36px; padding: 6px; border: 1px solid var(--input); border-radius: var(--r-sm); background: #fff;
+  font-size: .8rem; color: var(--fg); transition: border-color .15s, box-shadow .15s; cursor: pointer; }
+.jdp-file:hover { border-color: #cfcfcf; }
+.jdp-file:focus-visible { outline: none; border-color: var(--fg); box-shadow: var(--ring); }
+.jdp-file::file-selector-button { border: 1px solid var(--input); background: var(--secondary); border-radius: 6px; padding: .2rem .6rem;
+  margin-right: .6rem; font: inherit; font-size: .75rem; font-weight: 500; color: var(--fg); cursor: pointer; }
+.jdp-form .btn { min-height: 36px; }
+.jdp-form .btn .spin { width: 11px; height: 11px; }
+
+.jdp-needs { margin-top: .9rem; }
+.jdp-needs summary { cursor: pointer; width: fit-content; }
+.jdp-needs summary:focus-visible { outline: none; box-shadow: var(--ring); border-radius: 4px; }
+.jdp-needs .tbl { margin-top: .5rem; }
+.jdp-needs .tbl td { vertical-align: top; }
+
+.jdp-h3 { margin: 1.25rem 0 .65rem; font-size: .95rem; }
+.jdp-detail { margin-top: 1rem; }
+.jdp-detail .panel-body .tbl { border: 1px solid var(--border); border-radius: var(--r-sm); border-collapse: separate; border-spacing: 0; overflow: hidden; }
+
+/* tablet */
+@media (max-width: 1023px) {
+  .jdp-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .jdp-form > .field:last-child { grid-column: 1 / -1; }
+  .jdp-form > .field:last-child .field-label { display: none; }
+  .jdp-form > .field:last-child .btn { align-self: flex-start; }
+  .jdp-stats { gap: .9rem; }
+}
