@@ -16,6 +16,7 @@ x-backend-env: &backend-env
   INTAKE_DIR: /data/inbox
   INTAKE_MOVE_FILES: ${INTAKE_MOVE_FILES:-false}
   REVIEWERS: ${REVIEWERS:-Billing Reviewer}
+  AMBIGUOUS_CHARACTER_REVIEW_ENABLED: ${AMBIGUOUS_CHARACTER_REVIEW_ENABLED:-false}
   BASELINE_MINUTES_PER_SHEET: ${BASELINE_MINUTES_PER_SHEET:-12}
   # POC 2 (PO matching): watched folder for customer PO scans, reviewers, manual baseline.
   PO_INTAKE_DIR: /data/inbox-po

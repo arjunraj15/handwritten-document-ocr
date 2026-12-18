@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Application User Guide: Billing Reconciliation and PO Matching</title>
+<style>
+  @page { size: A4; margin: 22mm 20mm; }
+  :root { --ink:#1f2933; --muted:#5b6770; --accent:#1f4e79; --rule:#c9d3dc; --soft:#f2f6fa; }
+  * { box-sizing: border-box; }
+  html { background:#e9edf1; }
+  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size:11pt; line-height:1.5; color:var(--ink);
+         max-width:210mm; margin:0 auto; padding:22mm 20mm; background:#fff; }
+  @media screen { body { margin:24px auto; box-shadow:0 2px 14px rgba(0,0,0,.18); } }
+  @media print {
+    html { background:#fff; }
+    body { padding:0; max-width:none; margin:0; box-shadow:none; }
+    a { color:inherit; text-decoration:none; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+  h1,h2,h3 { font-family: Cambria, Georgia, "Times New Roman", serif; color:var(--accent); line-height:1.25; }
+  h2 { font-size:17pt; margin:0 0 8pt; padding-bottom:4pt; border-bottom:2px solid var(--accent); break-after:avoid; }
+  h3 { font-size:13pt; margin:16pt 0 6pt; break-after:avoid; }
+  p { margin:0 0 8pt; orphans:3; widows:3; }
+  section { break-before:page; }
+  section.flow { break-before:auto; }
+  code { font-family:Consolas,"Courier New",monospace; font-size:9.5pt; background:var(--soft); padding:1px 4px; border-radius:3px; }
+  pre { font-family:Consolas,"Courier New",monospace; font-size:9.5pt; background:#f6f8fa; border:1px solid var(--rule);
+        border-left:4px solid var(--accent); padding:8pt 10pt; margin:6pt 0 10pt; white-space:pre-wrap; break-inside:avoid; }
+  .ui { font-weight:600; color:#12395c; }
+
+  .cover { break-after:page; min-height:235mm; display:flex; flex-direction:column; justify-content:center; }
+  .cover .tag { text-transform:uppercase; letter-spacing:.18em; font-size:10pt; color:var(--muted); }
+  .cover h1 { font-size:30pt; margin:10pt 0 6pt; }
+  .cover .sub { font-size:14pt; color:var(--muted); margin-bottom:30pt; }
+  .cover .bar { height:6px; width:90px; background:var(--accent); margin:10pt 0 24pt; }
+  .meta { border-collapse:collapse; font-size:10.5pt; }
+  .meta td { padding:4pt 18pt 4pt 0; vertical-align:top; }
+  .meta td:first-child { color:var(--muted); width:110pt; }
+
+  .toc { break-after:page; }
+  .toc ol { list-style:none; padding:0; margin:0; }
+  .toc li { display:flex; padding:5pt 0; border-bottom:1px dotted var(--rule); }
+  .toc li span.n { width:28pt; color:var(--accent); font-weight:700; }
+  .toc a { color:var(--ink); text-decoration:none; }
+
+  table.grid { width:100%; border-collapse:collapse; margin:6pt 0 12pt; font-size:10pt; }
+  table.grid th { background:var(--accent); color:#fff; text-align:left; padding:5pt 7pt; font-weight:600; }
+  table.grid td { border:1px solid var(--rule); padding:4.5pt 7pt; vertical-align:top; }
+  table.grid tr:nth-child(even) td { background:var(--soft); }
+  table.grid tr { break-inside:avoid; }
+  table.grid td.r, table.grid th.r { text-align:right; }
+  table.grid tr.total td { font-weight:700; background:#e3ecf5; }
+  thead { display:table-header-group; }
+
+  ol.steps { list-style:none; counter-reset:s; padding:0; margin:6pt 0 10pt; }
+  ol.steps > li { counter-increment:s; position:relative; padding:0 0 8pt 34pt; break-inside:avoid; }
+  ol.steps > li::before { content:counter(s); position:absolute; left:0; top:1px; width:23pt; height:23pt; border-radius:50%;
+    background:var(--accent); color:#fff; font-weight:700; font-size:10.5pt; text-align:center; line-height:23pt; }
+  ol.steps ul { margin:3pt 0 0; padding-left:16pt; }
+
+  .note,.tip,.warn,.expect { border-left:4px solid; padding:6pt 10pt; margin:8pt 0 12pt; break-inside:avoid; font-size:10.5pt; }
+  .note { border-color:#2f7fc1; background:#eef5fb; }
+  .tip { border-color:#2e8b57; background:#eef8f2; }
+  .warn { border-color:#c77d0a; background:#fdf4e4; }
+  .expect { border-color:#6b4fa0; background:#f3effa; }
+  .l { text-transform:uppercase; letter-spacing:.06em; font-size:9pt; display:block; margin-bottom:2pt; font-weight:700; }
+
+  .check { list-style:none; padding-left:0; }
+  .check li { padding-left:20pt; position:relative; margin-bottom:3pt; }
+  .check li::before { content:"\2610"; position:absolute; left:0; }
+  .footer-note { margin-top:30pt; font-size:9pt; color:var(--muted); border-top:1px solid var(--rule); padding-top:6pt; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="tag">User Guide</div>
+  <div class="bar"></div>
+  <h1>Billing Reconciliation and PO Matching</h1>
+  <div class="sub">A step-by-step walkthrough using the synthetic sample data</div>
+  <table class="meta">
+    <tr><td>Application</td><td>Handwriting OCR POC (local, read-only)</td></tr>
+    <tr><td>Audience</td><td>Reviewers, testers and demo presenters</td></tr>
+    <tr><td>Sample data</td><td>Two routing sheets (POC 1) and two purchase orders (POC 2)</td></tr>
+    <tr><td>Web address</td><td>http://localhost:5173</td></tr>
+    <tr><td>Version</td><td>2.0</td></tr>
+  </table>
+</div>
+
+<div class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><span class="n">1</span><a href="#s1">Overview</a></li>
+    <li><span class="n">2</span><a href="#s2">Getting started</a></li>
+    <li><span class="n">3</span><a href="#s3">The sample data</a></li>
+    <li><span class="n">4</span><a href="#s4">POC 1: Billing reconciliation walkthrough</a></li>
+    <li><span class="n">5</span><a href="#s5">POC 2: PO matching walkthrough</a></li>
+    <li><span class="n">6</span><a href="#s6">Checking your results</a></li>
+    <li><span class="n">7</span><a href="#s7">Resetting and troubleshooting</a></li>
+  </ol>
+</div>
+
+<section class="flow" id="s1">
+  <h2>1. Overview</h2>
+  <p>This guide walks you through the application from start to finish using the synthetic sample data supplied with the project. All companies, people, part numbers and amounts are invented.</p>
+  <p>The application contains two read-only pilots that share one backend, database, worker and web interface.</p>
+  <table class="grid">
+    <thead><tr><th style="width:27%">Pilot</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><b>POC 1: Billing Reconciliation</b></td><td>Reads handwritten routing sheets with OCR and compares them with the <b>job data CSV</b>. Every difference becomes an exception that a named reviewer decides before hours are approved for billing.</td></tr>
+      <tr><td><b>POC 2: PO Matching</b></td><td>Reads scanned customer purchase orders and compares them line by line with the <b>sales order CSV</b>. Every difference is decided by a named reviewer before the order is approved.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><span class="l">Read-only</span>The application never writes back to your business systems. It reads the CSV exports you import and produces reports you can download.</div>
+
+  <h3>The four-step workflow</h3>
+  <p>Both pilots use the same four steps, shown as a status bar at the top of the pilot.</p>
+  <table class="grid">
+    <thead><tr><th>Step</th><th>POC 1</th><th>POC 2</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Add sheets</td><td>Add POs</td><td>Upload scans or fetch them from a shared folder</td></tr>
+      <tr><td>2</td><td>Check extraction</td><td>Check reading</td><td>See what OCR read, beside the original scan</td></tr>
+      <tr><td>3</td><td>Review</td><td>Review</td><td>Decide every exception, with a reason</td></tr>
+      <tr><td>4</td><td>Billing</td><td>Approved orders</td><td>Approve each document and export the result</td></tr>
+    </tbody>
+  </table>
+  <p>The matching CSV data is imported separately from the top bar (<span class="ui">Job data</span> for POC 1, <span class="ui">Sales orders</span> for POC 2) before the Review step can compare anything.</p>
+</section>
+
+<section id="s2">
+  <h2>2. Getting started</h2>
+
+  <h3>2.1 Start the application</h3>
+  <ol class="steps">
+    <li>Open a terminal in the project folder (<code>poc-handwriting-ocr</code>).</li>
+    <li>Start the stack. The first run is slow because images and OCR models are downloaded once.
+<pre>docker compose up --build</pre></li>
+    <li>Wait until the worker reports it is ready. To follow its log:
+<pre>docker compose logs -f worker</pre></li>
+    <li>Open <b>http://localhost:5173</b>. The Dashboard appears.</li>
+  </ol>
+  <div class="tip"><span class="l">Check</span>http://localhost:8000/health should respond. The API documentation is at http://localhost:8000/docs.</div>
+  <div class="warn"><span class="l">No NVIDIA GPU?</span>Set <code>OCR_DEVICE=cpu</code> in <code>.env</code> and follow the "Running on CPU only" section of the README, otherwise the worker will not start. CPU reading works but takes longer.</div>
+
+  <h3>2.2 The top bar</h3>
+  <table class="grid">
+    <thead><tr><th style="width:30%">Item</th><th>Use it to</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">Dashboard</span></td><td>See progress and metrics.</td></tr>
+      <tr><td><span class="ui">Billing Reconciliation</span></td><td>Open the POC 1 workflow.</td></tr>
+      <tr><td><span class="ui">PO Matching</span></td><td>Open the POC 2 workflow.</td></tr>
+      <tr><td><span class="ui">Job data</span></td><td>Import and inspect the job data CSV. A status dot shows whether data is loaded.</td></tr>
+      <tr><td><span class="ui">Sales orders</span></td><td>Import and inspect the sales order CSV. A status dot shows whether data is loaded.</td></tr>
+      <tr><td><span class="ui">Reviewing as</span></td><td>Choose your reviewer name. Decisions and approvals are recorded under it.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.3 Reviewer name</h3>
+  <p>Choose a name under <span class="ui">Reviewing as</span> before deciding or approving anything. The default is <i>Billing Reviewer</i> for POC 1 and <i>Order Reviewer</i> for POC 2, and each pilot remembers its own reviewer.</p>
+</section>
+
+<section id="s3">
+  <h2>3. The sample data</h2>
+  <p>The sample data in <code>synthetic_data/</code> is deliberately small: two documents for each pilot. One is clean and one contains known differences, so you can see both outcomes.</p>
+
+  <table class="grid">
+    <thead><tr><th style="width:20%">Pilot</th><th style="width:30%">Documents to upload</th><th>CSV to import</th></tr></thead>
+    <tbody>
+      <tr><td>POC 1</td><td><code>poc1_billing_reconciliation/routing_sheets/</code><br><code>routing_48180.jpg</code><br><code>routing_48216.jpg</code></td><td>All six files in <code>poc1_billing_reconciliation/job_data/</code>, imported together: <code>jobs.csv</code>, <code>job_operations.csv</code>, <code>time_scans.csv</code>, <code>rate_card.csv</code>, <code>operators.csv</code>, <code>customers.csv</code></td></tr>
+      <tr><td>POC 2</td><td><code>poc2_po_matching/purchase_orders/</code><br><code>PO-9101.jpg</code><br><code>PO-9102.jpg</code></td><td><code>poc2_po_matching/sales_data/sales_orders.csv</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>What each document is for</h3>
+  <table class="grid">
+    <thead><tr><th style="width:16%">Document</th><th style="width:16%">Type</th><th>Scenario</th></tr></thead>
+    <tbody>
+      <tr><td>Sheet 48180</td><td>Clean</td><td>Five operations, 16 hours in total. Every value agrees with the job data.</td></tr>
+      <tr><td>Sheet 48216</td><td>With differences</td><td>A quantity difference at OP 30 and an hours difference at OP 60.</td></tr>
+      <tr><td>PO-9101</td><td>Clean</td><td>Three lines that match quote QT-2101 exactly.</td></tr>
+      <tr><td>PO-9102</td><td>With differences</td><td>A changed quantity on PN-27 and a changed delivery date on PN-63, against quote QT-2102.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><span class="l">About the answer keys</span>The <code>expected/</code> folders and <code>ground_truth/</code> files describe these four documents. The files in <code>expected/</code> are the correct outcome to compare against (section 6). Real OCR can occasionally read a value with low confidence, which raises an extra reading exception for you to confirm. That is normal and is exactly what the review step is for.</div>
+</section>
+
+<section id="s4">
+  <h2>4. POC 1: Billing reconciliation walkthrough</h2>
+  <p><b>Goal:</b> process one clean sheet and one sheet with differences, record decisions, approve the sheets and export billing.</p>
+
+  <h3>Step 1: Import the job data</h3>
+  <ol class="steps">
+    <li>Click <span class="ui">Job data</span> in the top bar.</li>
+    <li>Under <span class="ui">New import</span>, choose all six CSV files from <code>poc1_billing_reconciliation/job_data/</code> at the same time.</li>
+    <li>Optionally add a note, for example <i>Demo data</i>.</li>
+    <li>Click <span class="ui">Import files</span>.</li>
+  </ol>
+  <div class="expect"><span class="l">Expected result</span>The import appears under <span class="ui">Imports</span> with no problems reported, and the status dot on <span class="ui">Job data</span> shows data is in use. The <span class="ui">Jobs</span> tab lists two jobs: 48180 and 48216. Open a job to see its operations and time scans.</div>
+  <div class="warn"><span class="l">Import all six files</span>Job data is only usable when jobs, operations, time scans and operators are all present. If the import is missing a file, the application keeps it but does not use it.</div>
+
+  <h3>Step 2: Add the routing sheets</h3>
+  <ol class="steps">
+    <li>Click <span class="ui">Billing Reconciliation</span>. The <span class="ui">Add sheets</span> step opens.</li>
+    <li>Leave <span class="ui">Extraction engine</span> on its default (OCR).</li>
+    <li>Click <span class="ui">Upload from this computer</span> (or drop the files in the box) and select <code>routing_48180.jpg</code> and <code>routing_48216.jpg</code>.</li>
+    <li>Wait while the status bar shows <i>Reading…</i>. It changes to <i>2 routing sheets</i> when finished.</li>
+  </ol>
+  <div class="tip"><span class="l">Alternative: shared folder</span>Copy the two JPG files into the <code>inbox/</code> folder and click <span class="ui">Fetch new documents</span>. This simulates a scanner dropping files into a shared folder.</div>
+
+  <h3>Step 3: Check the extraction</h3>
+  <ol class="steps">
+    <li>Click <span class="ui">Check extraction</span>.</li>
+    <li>Select a sheet. The scan appears beside the values OCR read: job number, operations, hours, quantities and sign-offs.</li>
+    <li>Click a value to highlight where it came from on the scan. Values OCR is unsure about are listed under <span class="ui">Fields to review</span>.</li>
+  </ol>
+
+  <h3>Step 4: Review sheet 48180 (clean)</h3>
+  <ol class="steps">
+    <li>Click <span class="ui">Review</span> and confirm your name is selected under <span class="ui">Reviewing as</span>.</li>
+    <li>Select sheet <b>48180</b>.</li>
+  </ol>
+  <div class="expect"><span class="l">Expected result</span>The sheet shows <i>No differences to decide.</i> If any information-only items appear, click <span class="ui">Accept n information item(s)</span> to accept them under your name. If OCR flagged a reading doubt, compare it with the scan and confirm the value.</div>
+
+  <h3>Step 5: Review sheet 48216 (with differences)</h3>
+  <p>Select sheet <b>48216</b>. Two differences are expected.</p>
+  <table class="grid">
+    <thead><tr><th>Operation</th><th>Exception</th><th>On the sheet</th><th>In the job data</th><th>Decision</th></tr></thead>
+    <tbody>
+      <tr><td>OP 30 (CNC machining)</td><td>QTY_MISMATCH</td><td>95 good + 5 scrap</td><td>100 good</td><td>Keep the sheet value: <b>95</b></td></tr>
+      <tr><td>OP 60 (Finishing)</td><td>HOURS_MISMATCH</td><td>2.0 h</td><td>1.5 h</td><td>Keep the sheet value: <b>2.0 h</b></td></tr>
+    </tbody>
+  </table>
+  <p>For each exception:</p>
+  <ol class="steps">
+    <li>Select the item in the list on the left.</li>
+    <li>Compare <span class="ui">On the sheet</span> with <span class="ui">In the job data</span>, and look at the scan around the value.</li>
+    <li>Choose a decision. The four options are:
+      <ul>
+        <li><b>Use the sheet value</b>: accept what was written on the sheet.</li>
+        <li><b>Use the job data value</b>: accept the system value.</li>
+        <li><b>Enter a different value</b>: type the value you read on the scan.</li>
+        <li><b>Put on hold</b>: keep it out of billing until someone decides.</li>
+      </ul>
+      For this demonstration choose <b>Use the sheet value</b> for both.</li>
+    <li>Type a reason, for example <i>Checked against the scan: the operator wrote 95 good and 5 scrap</i>. You can also click a suggested reason.</li>
+    <li>Confirm. Ctrl+Enter in the reason box also confirms. The next open item is selected automatically.</li>
+  </ol>
+  <div class="note"><span class="l">Changing your mind</span>A decision can be reopened until the sheet is approved. A reason is required to reopen, and the earlier decision stays in the audit history.</div>
+
+  <h3>Step 6: Approve for billing</h3>
+  <ol class="steps">
+    <li>Click <span class="ui">Billing</span>. Both sheets are listed under <span class="ui">Ready to approve</span>.</li>
+    <li>Optionally add an approval note and approve sheet <b>48180</b>, then sheet <b>48216</b>.</li>
+    <li>Check the table: <span class="ui">Sheet h</span>, <span class="ui">Job data h</span>, <span class="ui">Approved h</span>, <span class="ui">Rate ($)</span> and <span class="ui">Amount ($)</span>.</li>
+    <li>Export using <span class="ui">Excel report</span> (every exception with its decision, reviewer and reason) or <span class="ui">Billing (CSV)</span> (approved lines).</li>
+  </ol>
+
+  <h3>Expected billing result</h3>
+  <table class="grid">
+    <thead><tr><th>Job</th><th>OP</th><th>Work centre</th><th class="r">Approved h</th><th class="r">Rate ($)</th><th class="r">Amount ($)</th></tr></thead>
+    <tbody>
+      <tr><td>48180</td><td>10</td><td>SAW</td><td class="r">1.5</td><td class="r">85</td><td class="r">127.50</td></tr>
+      <tr><td>48180</td><td>30</td><td>CNC-M</td><td class="r">6.0</td><td class="r">145</td><td class="r">870.00</td></tr>
+      <tr><td>48180</td><td>50</td><td>WELD</td><td class="r">4.5</td><td class="r">118</td><td class="r">531.00</td></tr>
+      <tr><td>48180</td><td>60</td><td>FINISH</td><td class="r">3.0</td><td class="r">96</td><td class="r">288.00</td></tr>
+      <tr><td>48180</td><td>90</td><td>QA</td><td class="r">1.0</td><td class="r">110</td><td class="r">110.00</td></tr>
+      <tr><td>48216</td><td>10</td><td>SAW</td><td class="r">1.0</td><td class="r">85</td><td class="r">85.00</td></tr>
+      <tr><td>48216</td><td>30</td><td>CNC-M</td><td class="r">6.5</td><td class="r">145</td><td class="r">942.50</td></tr>
+      <tr><td>48216</td><td>60</td><td>FINISH</td><td class="r">2.0</td><td class="r">96</td><td class="r">192.00</td></tr>
+      <tr><td>48216</td><td>90</td><td>QA</td><td class="r">1.0</td><td class="r">110</td><td class="r">110.00</td></tr>
+      <tr class="total"><td colspan="3">Total (9 lines)</td><td class="r">26.5</td><td></td><td class="r">3,256.00</td></tr>
+    </tbody>
+  </table>
+  <div class="expect"><span class="l">Expected result</span>Both sheets approved, nine billing lines, total <b>$3,256.00</b>.</div>
+</section>
+
+<section id="s5">
+  <h2>5. POC 2: PO matching walkthrough</h2>
+  <p><b>Goal:</b> match one clean and one changed purchase order against the sales orders, decide the differences, approve both and export the reconciled orders.</p>
+
+  <h3>Step 1: Import the sales orders</h3>
+  <ol class="steps">
+    <li>Click <span class="ui">Sales orders</span> in the top bar.</li>
+    <li>Under <span class="ui">New import</span>, choose <code>poc2_po_matching/sales_data/sales_orders.csv</code>.</li>
+    <li>Click <span class="ui">Import file</span>.</li>
+  </ol>
+  <div class="expect"><span class="l">Expected result</span>The import appears under <span class="ui">Imports</span> with no problems reported and the status dot on <span class="ui">Sales orders</span> shows data in use. The file holds two quotes: QT-2101 (three lines) and QT-2102 (two lines).</div>
+
+  <h3>Step 2: Add the purchase orders</h3>
+  <ol class="steps">
+    <li>Click <span class="ui">PO Matching</span>. The <span class="ui">Add POs</span> step opens.</li>
+    <li>Upload <code>PO-9101.jpg</code> and <code>PO-9102.jpg</code> from <code>poc2_po_matching/purchase_orders/</code>.</li>
+    <li>Wait for the reading to finish.</li>
+  </ol>
+  <div class="tip"><span class="l">Alternative: shared folder</span>Copy the two files into <code>inbox-po/</code> and click <span class="ui">Fetch new POs</span>.</div>
+
+  <h3>Step 3: Check the reading</h3>
+  <p>Click <span class="ui">Check reading</span>. For each PO, compare the PO number, quote number, terms and each line (part number, quantity, unit price, requested date) with the scan shown beside the values.</p>
+
+  <h3>Step 4: Review</h3>
+  <ol class="steps">
+    <li>Click <span class="ui">Review</span> and confirm your name is selected under <span class="ui">Reviewing as</span>.</li>
+    <li><b>PO-9101</b> matches quote QT-2101 on all three lines (PN-44, PN-18, PN-71). Expect no differences to decide.</li>
+    <li>Select <b>PO-9102</b>, matched to quote QT-2102. Two differences are expected:</li>
+  </ol>
+  <table class="grid">
+    <thead><tr><th>Line</th><th>Exception</th><th>On the PO</th><th>In the sales order</th><th>Decision</th></tr></thead>
+    <tbody>
+      <tr><td>1: PN-27</td><td>QTY_CHANGED</td><td>25</td><td>20</td><td>Use the PO value: <b>25</b></td></tr>
+      <tr><td>2: PN-63</td><td>DATE_CHANGED</td><td>12 Jan 2027</td><td>15 Jan 2027</td><td>Use the PO value: <b>2027-01-12</b></td></tr>
+    </tbody>
+  </table>
+  <ol class="steps">
+    <li>Select each item and compare <span class="ui">On the PO</span> with <span class="ui">In the sales order</span>.</li>
+    <li>Choose the decision from the table. The other options are to keep the sales order value, enter a different value, or put the item on hold.</li>
+    <li>Enter a reason, for example <i>Verified on the scan: customer increased the quantity to 25</i>, and confirm.</li>
+  </ol>
+
+  <h3>Step 5: Approve and export</h3>
+  <ol class="steps">
+    <li>Click <span class="ui">Approved orders</span>. Both POs are listed under <span class="ui">Ready to approve</span>.</li>
+    <li>Approve <b>PO-9101</b> and then <b>PO-9102</b>.</li>
+    <li>Export using <span class="ui">Excel report</span> or <span class="ui">Approved orders (CSV)</span>.</li>
+  </ol>
+
+  <h3>Expected approved orders</h3>
+  <table class="grid">
+    <thead><tr><th>Quote</th><th>Line</th><th>Part</th><th class="r">Qty</th><th class="r">Unit price ($)</th><th>Requested</th><th class="r">Line total ($)</th></tr></thead>
+    <tbody>
+      <tr><td>QT-2101</td><td>1</td><td>PN-44</td><td class="r">10</td><td class="r">1,250</td><td>2026-12-22</td><td class="r">12,500.00</td></tr>
+      <tr><td>QT-2101</td><td>2</td><td>PN-18</td><td class="r">6</td><td class="r">740</td><td>2026-12-27</td><td class="r">4,440.00</td></tr>
+      <tr><td>QT-2101</td><td>3</td><td>PN-71</td><td class="r">4</td><td class="r">1,480</td><td>2027-01-05</td><td class="r">5,920.00</td></tr>
+      <tr class="total"><td colspan="6">Order total, QT-2101 (PO-9101)</td><td class="r">22,860.00</td></tr>
+      <tr><td>QT-2102</td><td>1</td><td>PN-27</td><td class="r">25</td><td class="r">310</td><td>2027-01-10</td><td class="r">7,750.00</td></tr>
+      <tr><td>QT-2102</td><td>2</td><td>PN-63</td><td class="r">2</td><td class="r">2,100</td><td>2027-01-12</td><td class="r">4,200.00</td></tr>
+      <tr class="total"><td colspan="6">Order total, QT-2102 (PO-9102)</td><td class="r">11,950.00</td></tr>
+      <tr class="total"><td colspan="6">Total, both orders (5 lines)</td><td class="r">34,810.00</td></tr>
+    </tbody>
+  </table>
+  <div class="expect"><span class="l">Expected result</span>Both POs approved, five lines, total <b>$34,810.00</b>. Terms on both orders are Net 30.</div>
+</section>
+
+<section id="s6">
+  <h2>6. Checking your results</h2>
+  <p>Compare what you see in the application with the answer keys in each pilot's <code>expected/</code> folder.</p>
+  <table class="grid">
+    <thead><tr><th style="width:40%">File</th><th>What it contains</th></tr></thead>
+    <tbody>
+      <tr><td><code>poc1_billing_reconciliation/expected/expected_exceptions.csv</code></td><td>The two exceptions on sheet 48216, with the expected resolution and value.</td></tr>
+      <tr><td><code>poc1_billing_reconciliation/expected/expected_billing.csv</code></td><td>Every job and operation: sheet hours, job data hours, approved hours, rate, amount and status. Differences show as REVIEW before decisions are made.</td></tr>
+      <tr><td><code>poc2_po_matching/expected/expected_exceptions.csv</code></td><td>The two exceptions on PO-9102.</td></tr>
+      <tr><td><code>poc2_po_matching/expected/expected_matches.csv</code></td><td>The line-by-line match result for both POs.</td></tr>
+      <tr><td><code>poc2_po_matching/expected/expected_orders.csv</code></td><td>The reconciled order lines and totals after approval.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Acceptance checklist</h3>
+  <ul class="check">
+    <li>Job data and sales orders imported with no problems reported.</li>
+    <li>All four documents read, none stuck on <i>pending</i>.</li>
+    <li>Sheet 48180 and PO-9101 show no differences.</li>
+    <li>Sheet 48216 shows a quantity difference at OP 30 and an hours difference at OP 60.</li>
+    <li>PO-9102 shows a quantity change on PN-27 and a date change on PN-63.</li>
+    <li>Every decision has a reviewer name and a reason.</li>
+    <li>POC 1 billing totals $3,256.00 across nine lines.</li>
+    <li>POC 2 approved orders total $34,810.00 across five lines.</li>
+    <li>The Excel and CSV exports download and open correctly.</li>
+  </ul>
+</section>
+
+<section id="s7">
+  <h2>7. Resetting and troubleshooting</h2>
+
+  <h3>7.1 Starting again</h3>
+  <p>To remove all documents, imports and decisions, stop the stack and delete its volumes:</p>
+<pre>docker compose down -v
+docker compose up -d</pre>
+  <div class="warn"><span class="l">This deletes everything</span><code>-v</code> removes the database, uploaded files <b>and the downloaded OCR models</b>, so the next start needs internet access again. To stop the application and keep your data, use <code>docker compose down</code>.</div>
+
+  <h3>7.2 Common problems</h3>
+  <table class="grid">
+    <thead><tr><th style="width:38%">Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Documents stay <i>pending</i></td><td>The worker is down or still downloading models. Run <code>docker compose logs -f worker</code>.</td></tr>
+      <tr><td>Review says it needs job data or sales orders</td><td>Import the CSV files first (steps 1 of sections 4 and 5).</td></tr>
+      <tr><td>Job not found on a sheet</td><td>The job data was not imported, or the import is missing a file. Re-import all six files together.</td></tr>
+      <tr><td>Cannot confirm a decision or approve</td><td>Choose your name under <span class="ui">Reviewing as</span> and enter a reason.</td></tr>
+      <tr><td>An extra reading exception appears</td><td>OCR was unsure of a value. Compare it with the scan, then confirm or correct it. This is expected behaviour.</td></tr>
+      <tr><td>Worker will not start (<code>could not select device driver "nvidia"</code>)</td><td>No GPU runtime. Switch to CPU mode as described in the README.</td></tr>
+      <tr><td>Port already in use</td><td>Change <code>FRONTEND_PORT</code>, <code>BACKEND_PORT</code> or <code>DB_PORT</code> in <code>.env</code> and restart.</td></tr>
+      <tr><td>Import reports skipped rows</td><td>Open the import under <span class="ui">Imports</span> and read the <span class="ui">Problem</span> column.</td></tr>
+    </tbody>
+  </table>
+
+  <p class="footer-note">All data in this guide is synthetic. Company names, people, part numbers and amounts are invented and do not refer to any real organisation.</p>
+</section>
+
+</body>
+</html>

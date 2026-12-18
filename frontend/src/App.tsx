@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import Toaster from "./components/Toast";
 import TopNav from "./components/TopNav";
+import Home from "./pages/Home";
 import OcrWorkbench from "./pages/OcrWorkbench";
 import AddSheets from "./pages/poc1/AddSheets";
 import Audit from "./pages/poc1/Audit";
@@ -26,7 +27,8 @@ export default function App() {
       <Toaster />
       <div className="app-body">
         <Routes>
-          <Route path="/" element={<OcrWorkbench />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/ocr" element={<OcrWorkbench />} />
           {/* data coming from outside the application: its own top-bar section, not a wizard step */}
           <Route path="/job-data" element={<main className="page"><JobData /></main>} />
           <Route path="/poc1" element={<Poc1Layout />}>

@@ -32,7 +32,7 @@ function statusOf(m: Metrics | null): StepStatus[] {
         : { state: "done", text: `${m.routing_sheets.total} routing sheet${m.routing_sheets.total === 1 ? "" : "s"}` },
     read === 0 ? { state: total ? "active" : "todo", text: total ? "Waiting for the reader" : "Nothing read yet" }
       : q.failed ? { state: "attention", text: `${read} read · ${q.failed} failed` }
-        : { state: "done", text: `${read} read · ${Math.round((m.values.auto_matched_share ?? 0) * 100)}% accuracy` },
+        : { state: "done", text: `${read} read` },
     !hasJobData ? { state: "blocked", text: "Needs job data (top bar)" }
       : read === 0 ? { state: "todo", text: "No sheets to review" }
         : m.exceptions.open ? { state: "attention", text: `${m.exceptions.open} open` }

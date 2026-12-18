@@ -15,6 +15,9 @@ Checks:
 from __future__ import annotations
 
 import argparse
+import os
+
+os.environ.setdefault("AMBIGUOUS_CHARACTER_REVIEW_ENABLED", "true")  # answer keys expect these findings
 import csv
 import json
 import re

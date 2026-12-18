@@ -5,6 +5,8 @@ import tempfile
 _tmp = tempfile.mkdtemp()
 os.environ["DATABASE_URL"] = f"sqlite:///{_tmp}/test.db"
 os.environ["UPLOAD_DIR"] = f"{_tmp}/uploads"
+# The answer keys expect the ambiguous-character findings; the flag is off by default in production.
+os.environ["AMBIGUOUS_CHARACTER_REVIEW_ENABLED"] = "true"
 
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402

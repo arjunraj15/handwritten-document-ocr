@@ -200,3 +200,20 @@ input.valid { border-color: var(--success) !important; }
   .hbars .hb { grid-template-columns: 7.5rem 1fr 2rem; }
 }
 @media (prefers-reduced-motion: reduce) { .spin, .tag.pulse::before { animation: none; } }
+
+/* wizard footer (POC 1 and POC 2): compact Back / Next buttons at the edges, status centred between them */
+.wizard-footer > :first-child { justify-self: start; }
+.wizard-footer > :last-child { justify-self: end; }
+.wizard-footer .wbtn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 34px; padding: 0 .95rem;
+  border-radius: var(--r-sm); font-size: .84rem; font-weight: 500; white-space: nowrap; border-color: var(--input); transition: background .15s, border-color .15s; }
+.wizard-footer .wbtn:hover { background: var(--secondary); border-color: #cfcfcf; }
+.wizard-footer .wbtn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+.wizard-footer .wbtn.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+.wizard-footer .wbtn.primary.soft { background: #fff; color: var(--fg); border-color: var(--fg); }
+.wizard-footer .wbtn.primary.soft:hover { background: var(--secondary); }
+.wizard-footer .wbtn:focus-visible { outline: none; box-shadow: var(--ring); }
+.wizard-here { font-size: .84rem; }
+@media (max-width: 700px) {
+  .wizard-footer { grid-template-columns: 1fr 1fr; }
+  .wizard-here { grid-column: 1 / -1; grid-row: 1; }
+}

@@ -7,6 +7,7 @@ import { store } from "./store";
 import "./styles.css";
 import "./styles/ui.css";
 import "./styles/workbench.css";
+import "./styles/home.css";
 import "./styles/job-data.css";
 import "./styles/sales-orders.css";
 import "./styles/poc1-dashboard.css";

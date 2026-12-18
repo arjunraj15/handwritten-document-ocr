@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session, selectinload
 
+from app.config import get_settings
 from app.connectors.salesorders.lookup import current_batch, load_view
 from app.match.engine import match_po
 from app.match.model import RANK
@@ -49,7 +50,10 @@ def match_document(db: Session, doc: Document, batch=None, quote_override: str |
     po_id = po.po_no.value
     earlier = _earlier_copy(db, doc, po_id)
     m = match_po(po, order_lines(view.quotes), earlier.filename if earlier else None, quote_override or doc.quote_override)
-    findings = sorted(m.findings, key=lambda f: (f.row is not None, f.row or 0, -RANK[f.severity], f.code))
+    kept = m.findings
+    if not get_settings().ambiguous_character_review_enabled:
+        kept = [f for f in kept if f.code != "AMBIGUOUS_CHARACTER"]
+    findings = sorted(kept, key=lambda f: (f.row is not None, f.row or 0, -RANK[f.severity], f.code))
 
     db.execute(delete(PoException).where(PoException.document_id == doc.id))
     db.execute(delete(PoMatchRow).where(PoMatchRow.document_id == doc.id))

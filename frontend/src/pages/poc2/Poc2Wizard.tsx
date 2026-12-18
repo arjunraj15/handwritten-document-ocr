@@ -25,7 +25,7 @@ function statusOf(m: Poc2Metrics | null): StepStatus[] {
       : reading ? { state: "active", text: `Reading ${reading}…` } : { state: "done", text: `${m.purchase_orders.total} PO${m.purchase_orders.total === 1 ? "" : "s"}` },
     read === 0 ? { state: total ? "active" : "todo", text: total ? "Waiting for the reader" : "Nothing read yet" }
       : q.failed ? { state: "attention", text: `${read} read · ${q.failed} failed` }
-        : { state: "done", text: `${read} read · ${Math.round((m.values.auto_matched_share ?? 0) * 100)}% accuracy` },
+        : { state: "done", text: `${read} read` },
     !hasOrders ? { state: "blocked", text: "Needs sales orders (top bar)" }
       : read === 0 ? { state: "todo", text: "No POs to review" }
         : m.exceptions.open ? { state: "attention", text: `${m.exceptions.open} open` } : { state: "done", text: "All decided" },

@@ -1,17 +1,3 @@
 job_no,customer_id,part_no,rev,description,qty_ordered,quote_no,date_opened,due_date,billing_type,status,salesperson
 48180,C100,SEAT-2207,A,"Seat frame, swivel base",24,Q-19802,2026-12-07,2026-12-18,T&M,In process,D. Reyes
-48185,C100,LAT-0412,C,"Galley latch, push-to-open",200,Q-19815,2026-12-07,2026-12-16,T&M,In process,D. Reyes
-48188,C101,LAT-0412,C,"Galley latch, push-to-open",60,Q-19799,2026-12-04,2026-12-15,T&M,In process,M. Okafor
-48190,C101,PNL-3301,B,"Bulkhead panel, carbon / veneer",6,Q-19790,2026-12-07,2026-12-21,T&M,In process,M. Okafor
-48195,C100,HNG-0330,A,"Piano hinge, polished SS",40,Q-19806,2026-12-05,2026-12-16,T&M,In process,D. Reyes
-48199,C100,BRK-0951,A,"Mounting bracket, 6061-T6",300,Q-19820,2026-12-08,2026-12-15,T&M,In process,D. Reyes
-48201,C101,DRW-2280,A,"Drawer, galley, soft-close",30,Q-19795,2026-12-09,2026-12-22,T&M,In process,M. Okafor
-48203,C102,TRM-7710,D,"Window shade trim, leather wrap",40,Q-19808,2026-12-08,2026-12-22,T&M,In process,D. Reyes
-48207,C100,ARM-5520,B,"Armrest assembly, walnut",16,Q-19811,2026-12-08,2026-12-23,T&M,In process,D. Reyes
-48213,C100,CAB-1140,B,"Galley cabinet door, veneer",120,Q-19818,2026-12-09,2026-12-18,T&M,In process,D. Reyes
 48216,C102,HNG-0330,A,"Piano hinge, polished SS",100,Q-19822,2026-12-09,2026-12-17,T&M,In process,D. Reyes
-48220,C100,TBL-6610,C,Fold-out table leaf,12,Q-19824,2026-12-09,2026-12-23,T&M,In process,D. Reyes
-48224,C101,SPK-1209,B,"Speaker grille, perforated",50,Q-19801,2026-12-10,2026-12-18,T&M,In process,M. Okafor
-48228,C100,LGT-4402,A,Reading light bezel,80,Q-19826,2026-12-10,2026-12-19,T&M,In process,D. Reyes
-48231,C102,VNR-8840,B,"Veneer side ledge, burl",10,Q-19829,2026-12-10,2026-12-23,T&M,In process,D. Reyes
-48235,C100,CHR-1001,A,Divan chair base,4,Q-19831,2026-12-07,2026-12-18,T&M,In process,D. Reyes

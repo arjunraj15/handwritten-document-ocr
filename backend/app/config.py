@@ -66,6 +66,11 @@ class Settings(BaseSettings):
     reviewers: Annotated[list[str], NoDecode] = Field(default_factory=lambda: ["Billing Reviewer"])
     vlm_confidence: float = 0.9  # VLMs give no calibrated score; values it marks unclear get 0.5
 
+    # Review step, both POCs: raise AMBIGUOUS_CHARACTER findings (a character that can be read two ways,
+    # e.g. 12O / l.7 / PN-7l) for a reviewer to resolve. Off by default: the value as read is used and
+    # no finding is created. Existing results change on the next reconcile / match run.
+    ambiguous_character_review_enabled: bool = False
+
     # Worker
     worker_poll_interval: float = 2.0
     worker_max_attempts: int = 3

@@ -1,12 +1,6 @@
 work_center,description,rate_per_hour_usd,effective_from,approved_by
 SAW,Saw / cut-off,85,2026-10-01,Phase 0 rate-card workshop
-BENCH,Bench / deburr,78,2026-10-01,Phase 0 rate-card workshop
 CNC-M,CNC machining - mill,145,2026-10-01,Phase 0 rate-card workshop
-CNC-L,CNC machining - lathe,135,2026-10-01,Phase 0 rate-card workshop
 WELD,Weld / braze,118,2026-10-01,Phase 0 rate-card workshop
 FINISH,Paint & finish,96,2026-10-01,Phase 0 rate-card workshop
-TRIM,Upholstery & trim,105,2026-10-01,Phase 0 rate-card workshop
-ASSY,Assembly,98,2026-10-01,Phase 0 rate-card workshop
 QA,Quality inspection,110,2026-10-01,Phase 0 rate-card workshop
-SHIP,Packaging & labelling,65,2026-10-01,Phase 0 rate-card workshop
-REWORK,Rework (internal),98,2026-10-01,Phase 0 rate-card workshop

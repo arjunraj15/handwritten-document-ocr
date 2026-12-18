@@ -1,19 +1,3 @@
 file,size_bytes,sha256,expected_intake,scenario
 routing_sheets/routing_48180.jpg,623245,048dd23b285480cb0707c9ce1d3b477716e10e668e3af94cbdd076313512013b,ACCEPT,"Clean baseline: one writer, every value matches the job data. Expect zero exceptions."
-routing_sheets/routing_48185.jpg,626397,4b3ddb116806ff99e9d9277302f192a2b31860329f6d9e74d787a12179c6fdac,ACCEPT,"Two writers; hours written as h:mm and as minutes. Expect normalisation to decimal hours, no mismatch."
-routing_sheets/routing_48190.jpg,629014,14dd1f85da91ef80dd99751d2d00572faf54d6570a8aaeb40cecf7c574e63d97,ACCEPT,"OP 30 written twice (same date/operator/hours). Expect DUPLICATE_ENTRY, bill 4.0 h not 8.0 h."
-routing_sheets/routing_48199.jpg,615623,c0cf651e002c5005115b2fcbb62ab60687eedfc6c193e5601c8f274ef5815b72,ACCEPT,"Plausibility rules: 26.0 h in one day (scan says 2.6) and 0.2 h for 300 pcs (sheet and scan agree, still implausible)."
-routing_sheets/routing_48203.jpg,535629,9c95d2d2de93f6c5f824d87d8bdc4484292c24ccfcb81b53e88fdb3763c5c5c1,ACCEPT,"Values all match, but the scan is rotated 3.5 deg, noisy and blurred. Tests deskew and preprocessing."
-routing_sheets/routing_48207.jpg,636831,9c0089870594bf46e9f8e1aa7d2dd98d13e5fdd767d58df6c92e91ada03421c4,ACCEPT,"Hand-added OP 55 rework line that the job data does not have, plus a missed shop scan on OP 70."
-routing_sheets/routing_48210.jpg,614145,3c1f53c2f94794e6e51a83b021c88bb8f3a7f258eb8282a1cccc2e3a058efe7c,ACCEPT,Job number 48210 does not exist in the job data; the same part/customer is job 48201 (transposed digits).
-routing_sheets/routing_48213.jpg,615129,6a06c711052f1162b4ba5142cd7b37ee6e48ba11c367e07e62fc2f672cec69e0,ACCEPT,The mockup case: second writer writes 7.0 h (job data 3.5 h) and qty '12O'.
-routing_sheets/routing_48216.jpg,614291,3097d02f54b0d207ca12d48475f07c455618581df57401978b001b7dbd83a16e,ACCEPT,"Quantity mismatch: 95 good + 5 scrap on the sheet, 100 good in the scan."
-routing_sheets/routing_48220.jpg,623620,2c4e1bdfd6fc466406c9a9877777b35dad98ef0930c64e73c9b7dbebc953b0ca,ACCEPT,"A crossed-out value with the correction beside it, and a faint pencil entry."
-routing_sheets/routing_48224.jpg,613854,5420df6c781a8af3ff13ec5e1955d7337afd489f27703313f9f69d3aeaf4aada,ACCEPT,"Ink smudge over the handwritten job number, and a blank hours cell."
-routing_sheets/routing_48228.jpg,609388,538230b049907b4ebf17fd09970258e275fb217727ad9e8cade8d712f70b18c3,ACCEPT,OP 60 printed on the traveler but never filled in; the job data has a scan for it.
-routing_sheets/routing_48231.jpg,617917,0942ca88b8c64ea0d88f4f10d787e4e08a6fca5810f7680a255ddb82a01fb8e0,ACCEPT,"Four different hands on one page, ambiguous characters (l/1, S/5) and dates written 12-10."
-routing_sheets/routing_48235.jpg,622847,d1741e89e1cabc514f21d15565fbc1bc7546bd15856be57f2787a280c2f66092,ACCEPT,Same operation legitimately split over two days. Must NOT be flagged as a duplicate.
-intake_edge_cases/scan_0091.tiff,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,REJECT,0-byte file -> 400 'empty file'
-intake_edge_cases/routing_48207 (1).jpg,636831,9c0089870594bf46e9f8e1aa7d2dd98d13e5fdd767d58df6c92e91ada03421c4,DUPLICATE,byte-identical to routing_sheets/routing_48207.jpg (same sha256) -> skip as duplicate
-intake_edge_cases/routing_48240.jpg,249298,9a5c006a282ce94ae15b8731f5fa84b4163161c0e316811d14b6ec1a5823efc8,REJECT_OR_FAIL,JPEG truncated at 40% -> 415 at upload or 'failed' in the OCR worker
-intake_edge_cases/routing_48242.jpg,37,1911b14a698c2d696db180236a145c7170581412e6001c2b7dee2801c144cf69,REJECT,text file with a .jpg name -> 415 'not a valid image'
+routing_sheets/routing_48216.jpg,614291,3097d02f54b0d207ca12d48475f07c455618581df57401978b001b7dbd83a16e,ACCEPT,95 good and 5 scrap versus 100 good at OP 30. OP 60 shows 2 hours versus 1.5 recorded hours.

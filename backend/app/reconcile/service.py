@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session, selectinload
 
+from app.config import get_settings
 from app.models import Document, DocumentStatus, JobDataBatch, ReconException
 from app.models.document import SheetCell
 from app.connectors.jobdata.lookup import current_batch, load_view
@@ -39,6 +40,8 @@ def reconcile_document(db: Session, doc: Document, batch: JobDataBatch | None = 
     view = load_view(db, batch)
     record = build_sheet_record(doc, _cells(db, doc), view)
     findings = reconcile(sheet_from_record(record), JobDataFinder(db, batch.id), view.suggest, doc.job_no_override)
+    if not get_settings().ambiguous_character_review_enabled:
+        findings = [f for f in findings if f.code != "AMBIGUOUS_CHARACTER"]
     findings.sort(key=lambda f: (f.row is not None, f.row or 0, SEVERITY_ORDER[f.severity], f.code))
 
     db.execute(delete(ReconException).where(ReconException.document_id == doc.id))

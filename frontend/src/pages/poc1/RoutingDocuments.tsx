@@ -233,7 +233,7 @@ export default function RoutingDocuments() {
       )}
       {cellsError && <div className="panel-body"><div className="alert bad" role="alert">{cellsError}</div></div>}
       {doc && data && data.document_type !== "routing_sheet" && (
-        <div className="panel-body">{doc.filename} was not recognised as a routing sheet. Open it in the <Link to="/">OCR Workbench</Link>.</div>
+        <div className="panel-body">{doc.filename} was not recognised as a routing sheet. Open it in the <Link to="/ocr">OCR Workbench</Link>.</div>
       )}
 
       {doc && data?.document_type === "routing_sheet" && (

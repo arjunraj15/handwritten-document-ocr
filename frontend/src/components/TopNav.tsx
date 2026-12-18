@@ -6,6 +6,7 @@ import chouffaniLogo from "./chouffani-air.svg";
 
 /** 16px stroke icons (inline so no icon dependency is needed). */
 const ICONS = {
+  dashboard: <><rect x="4" y="4" width="7" height="8" rx="1" /><rect x="13" y="4" width="7" height="5" rx="1" /><rect x="13" y="12" width="7" height="8" rx="1" /><rect x="4" y="15" width="7" height="5" rx="1" /></>,
   scan: <><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2" /><path d="M8 9h8M8 12h8M8 15h5" /></>,
   billing: <><path d="M7 3h10a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1Z" /><path d="M9.5 8h5M9.5 12h5" /></>,
   match: <><path d="M4 7h11l-3-3M20 17H9l3 3" /></>,
@@ -22,6 +23,7 @@ function Icon({ name }: { name: keyof typeof ICONS }) {
 }
 
 const LINKS: { to: string; label: string; end: boolean; icon: keyof typeof ICONS }[] = [
+  { to: "/", label: "Dashboard", end: true, icon: "dashboard" },
   { to: "/poc1", label: "Billing Reconciliation", end: false, icon: "billing" },
   { to: "/poc2", label: "PO Matching", end: false, icon: "match" },
 ];

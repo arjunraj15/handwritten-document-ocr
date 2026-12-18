@@ -4,68 +4,7 @@ job_no,op_seq,op_description,work_center,est_hours
 48180,50,Weld / braze,WELD,4.5
 48180,60,Paint / finish,FINISH,3.0
 48180,90,Final inspection,QA,1.0
-48185,10,Saw cut,SAW,1.0
-48185,40,CNC lathe,CNC-L,5.5
-48185,20,Deburr,BENCH,3.0
-48185,80,Assembly,ASSY,3.5
-48185,90,Final inspection,QA,1.0
-48185,100,Pack & label,SHIP,0.5
-48190,10,Saw cut,SAW,0.5
-48190,30,CNC mill,CNC-M,3.5
-48190,60,Paint / finish,FINISH,2.5
-48190,70,Upholstery / trim,TRIM,6.0
-48190,90,Final inspection,QA,1.0
-48199,10,Saw cut,SAW,2.5
-48199,40,CNC lathe,CNC-L,3.0
-48199,20,Deburr,BENCH,5.0
-48199,90,Final inspection,QA,1.5
-48203,10,Saw cut,SAW,1.0
-48203,30,CNC mill,CNC-M,4.0
-48203,70,Upholstery / trim,TRIM,7.0
-48203,80,Assembly,ASSY,2.0
-48203,90,Final inspection,QA,0.5
-48207,10,Saw cut,SAW,1.0
-48207,30,CNC mill,CNC-M,5.5
-48207,60,Paint / finish,FINISH,3.5
-48207,70,Upholstery / trim,TRIM,3.0
-48207,80,Assembly,ASSY,2.5
-48207,90,Final inspection,QA,0.5
-48201,10,Saw cut,SAW,1.0
-48201,30,CNC mill,CNC-M,5.5
-48201,80,Assembly,ASSY,3.5
-48201,90,Final inspection,QA,0.5
-48213,10,Saw cut,SAW,2.0
-48213,20,Deburr,BENCH,6.5
-48213,30,CNC mill,CNC-M,10.0
-48213,90,Final inspection,QA,1.5
 48216,10,Saw cut,SAW,1.0
 48216,30,CNC mill,CNC-M,6.5
 48216,60,Paint / finish,FINISH,2.0
 48216,90,Final inspection,QA,1.0
-48220,10,Saw cut,SAW,0.5
-48220,30,CNC mill,CNC-M,4.5
-48220,60,Paint / finish,FINISH,5.5
-48220,70,Upholstery / trim,TRIM,4.0
-48220,80,Assembly,ASSY,6.0
-48220,90,Final inspection,QA,0.5
-48224,10,Saw cut,SAW,0.5
-48224,30,CNC mill,CNC-M,3.0
-48224,60,Paint / finish,FINISH,2.0
-48224,90,Final inspection,QA,0.5
-48228,10,Saw cut,SAW,1.0
-48228,30,CNC mill,CNC-M,5.5
-48228,60,Paint / finish,FINISH,2.5
-48228,90,Final inspection,QA,1.0
-48231,10,Saw cut,SAW,1.5
-48231,30,CNC mill,CNC-M,6.0
-48231,70,Upholstery / trim,TRIM,7.5
-48231,90,Final inspection,QA,1.0
-48235,10,Saw cut,SAW,1.0
-48235,30,CNC mill,CNC-M,9.0
-48235,50,Weld / braze,WELD,3.0
-48235,90,Final inspection,QA,0.5
-48188,10,Saw cut,SAW,0.5
-48188,40,CNC lathe,CNC-L,2.0
-48195,10,Saw cut,SAW,0.5
-48195,30,CNC mill,CNC-M,3.5
-48195,90,Final inspection,QA,0.5
